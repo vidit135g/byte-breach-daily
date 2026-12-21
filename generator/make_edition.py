@@ -8,7 +8,10 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 HANDLE = "@theabsolutecorporation"
 REQ_STORY = ["tag", "pill", "head", "big", "body", "why", "src", "art"]
-ARTS = {"robots", "wall", "controller", "reviews", "puzzle", "shield"}
+import importlib.util
+_sp = importlib.util.spec_from_file_location("bb_build", os.path.join(HERE, "build.py")); _b = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_b)
+ARTS = set(_b.ART) | set(_b.OBJ)
+THEMES = set(_b.THEMES)
 
 
 def plain(s):
@@ -21,7 +24,10 @@ def validate(d):
     for i, s in enumerate(st, 1):
         miss = [k for k in REQ_STORY if k not in s]
         assert not miss, f"story {i} missing {miss}"
-        assert s["art"] in ARTS, f"story {i}: unknown art {s['art']!r}"
+        parts = s["art"].split("+") if isinstance(s["art"], str) else s["art"]
+        assert 1 <= len(parts) <= 4 and all(a in ARTS for a in parts), f"story {i}: unknown art {s['art']!r}; use 1-4 of {sorted(ARTS)} joined by +"
+        assert s.get("theme", "default") in THEMES, f"story {i}: unknown theme {s.get('theme')!r}; use one of {sorted(THEMES)}"
+        assert s.get("layout", "right") in ("right", "flip"), f"story {i}: layout must be right or flip"
         assert s["src"].count(",") >= 1, f"story {i}: needs 2+ sources in 'src' (comma separated)"
     p = d.get("post", {})
     assert p.get("hook") and p.get("closer") and p.get("hashtags"), "post.hook/closer/hashtags required"

@@ -125,44 +125,159 @@ def padlock(x, y, s, rot=0):
     return g + '</g>'
 
 
+def bug(x, y, s, col='red'):
+    g = f'<g transform="translate({x} {y}) scale({s})">' + shadow(0, 170, 140)
+    for sg in (-1, 1):
+        for k, yy in enumerate((-40, 20, 80)):
+            g += f'<path d="M{sg*100} {yy} L{sg*190} {yy-30+k*30} L{sg*220} {yy+10+k*30}" stroke="#2d3040" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+        g += f'<path d="M{sg*30} -150 Q{sg*90} -230 {sg*140} -250" stroke="#2d3040" stroke-width="10" fill="none" stroke-linecap="round"/>'
+    g += f'<ellipse cy="40" rx="130" ry="165" fill="url(#g{col})" filter="url(#soft)"/><circle cy="-130" r="68" fill="url(#gink)"/>'
+    g += '<line x1="0" y1="-110" x2="0" y2="205" stroke="#2a1a12" stroke-width="8" opacity=".6"/>'
+    for (cx, cy, r) in ((-55, -10, 26), (55, 30, 26), (-45, 100, 22), (50, -50, 18)):
+        g += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#2a1a12" opacity=".8"/>'
+    g += '<circle cx="-24" cy="-140" r="10" fill="#fff"/><circle cx="24" cy="-140" r="10" fill="#fff"/>' + gloss(-50, -40, 30, 12)
+    return g + '</g>'
+
+
+def cloud(x, y, s, col='cream'):
+    g = f'<g transform="translate({x} {y}) scale({s})">' + shadow(0, 150, 200)
+    g += f'<g fill="url(#g{col})" filter="url(#soft)"><circle cx="-110" cy="30" r="80"/><circle cx="-20" cy="-30" r="110"/><circle cx="100" cy="10" r="90"/><rect x="-190" y="30" width="380" height="80" rx="40"/></g>'
+    g += gloss(-60, -60, 50, 18, -20, .6)
+    return g + '</g>'
+
+
+def key(x, y, s, col='gold'):
+    g = f'<g transform="translate({x} {y}) rotate(-35) scale({s})">' + shadow(0, 150, 150)
+    g += f'<circle cx="-110" r="90" fill="url(#g{col})" filter="url(#soft)"/><circle cx="-110" r="36" fill="#f6ecdf"/>'
+    g += f'<rect x="-30" y="-24" width="300" height="48" rx="22" fill="url(#g{col})"/><rect x="190" y="10" width="34" height="80" rx="12" fill="url(#g{col})"/><rect x="130" y="10" width="34" height="60" rx="12" fill="url(#g{col})"/>'
+    g += gloss(-130, -40, 40, 14)
+    return g + '</g>'
+
+
+def chip(x, y, s, col='purple'):
+    g = f'<g transform="translate({x} {y}) scale({s})">' + shadow(0, 190, 170)
+    for k in range(5):
+        o = -100 + k * 50
+        g += f'<rect x="{o-10}" y="-190" width="20" height="60" rx="8" fill="url(#gsteel)"/><rect x="{o-10}" y="130" width="20" height="60" rx="8" fill="url(#gsteel)"/>'
+        g += f'<rect x="-190" y="{o-10}" width="60" height="20" rx="8" fill="url(#gsteel)"/><rect x="130" y="{o-10}" width="60" height="20" rx="8" fill="url(#gsteel)"/>'
+    g += f'<rect x="-140" y="-140" width="280" height="280" rx="48" fill="url(#g{col})" filter="url(#soft)"/><rect x="-80" y="-80" width="160" height="160" rx="28" fill="#1c2030"/>'
+    g += '<text y="24" text-anchor="middle" font-size="84" font-weight="800" fill="#7ff0ff" font-family="M">AI</text>' + gloss(-80, -100, 40, 14)
+    return g + '</g>'
+
+
+def mail(x, y, s, col='cream'):
+    g = f'<g transform="translate({x} {y}) rotate(-8) scale({s})">' + shadow(0, 150, 200)
+    g += f'<rect x="-200" y="-120" width="400" height="260" rx="34" fill="url(#g{col})" filter="url(#soft)"/>'
+    g += '<path d="M-190 -105 L0 40 L190 -105" stroke="#8a6150" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"/>'
+    g += '<g transform="translate(150 -120)"><circle r="56" fill="url(#gred)" filter="url(#soft)"/><text y="20" text-anchor="middle" font-size="64" font-weight="800" fill="#fff" font-family="M">!</text></g>'
+    return g + '</g>'
+
+
+def globe(x, y, s, col='blue'):
+    g = f'<g transform="translate({x} {y}) scale({s})">' + shadow(0, 200, 170)
+    g += f'<circle r="170" fill="url(#g{col})" filter="url(#soft)"/>'
+    g += '<g fill="none" stroke="#fff" stroke-width="7" opacity=".55"><ellipse rx="170" ry="60"/><ellipse rx="70" ry="170"/><line x1="-170" x2="170"/><line y1="-170" y2="170"/></g>'
+    g += '<circle cx="80" cy="-70" r="14" fill="#ffd36b"/><circle cx="-60" cy="60" r="14" fill="#ffd36b"/><circle cx="20" cy="110" r="14" fill="#ffd36b"/>' + gloss(-70, -90, 50, 18)
+    return g + '</g>'
+
+
+def doc(x, y, s, col='cream'):
+    g = f'<g transform="translate({x} {y}) rotate(6) scale({s})">' + shadow(0, 210, 160)
+    g += f'<rect x="-140" y="-190" width="280" height="380" rx="30" fill="url(#g{col})" filter="url(#soft)"/>'
+    for k, w in enumerate((200, 160, 200, 120, 180)):
+        g += f'<rect x="-100" y="{-130+k*46}" width="{w}" height="18" rx="9" fill="#8a6150" opacity=".35"/>'
+    g += '<g transform="translate(70 130) rotate(-12)"><circle r="62" fill="url(#ggold)" filter="url(#soft)"/><text y="20" text-anchor="middle" font-size="60" font-weight="800" fill="#6b3d12" font-family="M">&#167;</text></g>'
+    return g + '</g>'
+
+
+def coin(x, y, s, col='gold'):
+    g = f'<g transform="translate({x} {y}) scale({s})">' + shadow(0, 150, 140)
+    g += f'<circle r="130" fill="url(#g{col})" filter="url(#soft)"/><circle r="98" fill="none" stroke="#fff" stroke-width="8" opacity=".5"/>'
+    g += '<text y="34" text-anchor="middle" font-size="110" font-weight="800" fill="#7a4a10" font-family="M">$</text>' + gloss(-50, -60, 40, 14)
+    return g + '</g>'
+
+
+def skull_flag(x, y, s):
+    g = f'<g transform="translate({x} {y}) scale({s})">' + shadow(0, 190, 150)
+    g += '<rect x="-12" y="-210" width="24" height="400" rx="12" fill="url(#gsteel)"/>'
+    g += '<path d="M12 -200 Q110 -240 200 -190 L200 -30 Q110 -80 12 -40 Z" fill="url(#gink)" filter="url(#soft)"/>'
+    g += '<circle cx="105" cy="-120" r="30" fill="#f6ecdf"/><circle cx="95" cy="-126" r="6" fill="#11131c"/><circle cx="116" cy="-126" r="6" fill="#11131c"/>'
+    return g + '</g>'
+
+
 ART = {'robots': lambda: robot(380, 820, 1.25) + robot(140, 980, .55, 'purple') + robot(600, 1010, .5, 'green'),
        'wall': lambda: wall(420, 860, 1.25), 'controller': lambda: controller(400, 900, 1.25),
        'reviews': lambda: reviews(400, 860, 1.3), 'puzzle': lambda: puzzle(420, 870, 1.35),
        'shield': lambda: shield(420, 850, 1.3, 'blue')}
 
 
+OBJ = {'robot': lambda x, y, k: robot(x, y, k), 'robot2': lambda x, y, k: robot(x, y, k, 'purple'), 'wall': lambda x, y, k: wall(x, y, k),
+       'controller': lambda x, y, k: controller(x, y, k), 'reviews': lambda x, y, k: reviews(x, y, k), 'puzzle': lambda x, y, k: puzzle(x, y, k),
+       'shield': lambda x, y, k: shield(x, y, k, 'blue'), 'shield_green': lambda x, y, k: shield(x, y, k, 'green', False),
+       'padlock': lambda x, y, k: padlock(x, y, k), 'bug': lambda x, y, k: bug(x, y, k), 'cloud': lambda x, y, k: cloud(x, y, k),
+       'cloud_blue': lambda x, y, k: cloud(x, y, k, 'blue'), 'key': lambda x, y, k: key(x, y, k), 'chip': lambda x, y, k: chip(x, y, k),
+       'mail': lambda x, y, k: mail(x, y, k), 'globe': lambda x, y, k: globe(x, y, k), 'doc': lambda x, y, k: doc(x, y, k),
+       'coin': lambda x, y, k: coin(x, y, k), 'flag': lambda x, y, k: skull_flag(x, y, k),
+       'star': lambda x, y, k: star(x, y, 60 * k, 'gold', 12), 'star_broken': lambda x, y, k: star(x, y, 60 * k, 'gold', 12, True)}
+# (x, y, scale) slots: first object is the hero, others orbit it
+SLOTS = {1: [(400, 880, 1.3)], 2: [(360, 880, 1.1), (610, 1020, .55)], 3: [(380, 870, 1.0), (640, 1010, .5), (140, 1040, .45)],
+         4: [(370, 860, .9), (630, 1000, .5), (130, 1040, .42), (610, 700, .4)]}
+
+
 def art_svg(kind):
-    return f'<svg class="art" viewBox="0 540 780 620" xmlns="http://www.w3.org/2000/svg">{defs()}{ART[kind]()}</svg>'
+    if isinstance(kind, str):
+        kind = kind.split('+')
+        if len(kind) == 1 and kind[0] in ART:
+            return f'<svg class="art" viewBox="0 540 780 620" xmlns="http://www.w3.org/2000/svg">{defs()}{ART[kind[0]]()}</svg>'
+    kind = kind[:4]
+    body = ''.join(OBJ[k](*SLOTS[len(kind)][i]) for i, k in reversed(list(enumerate(kind))))
+    return f'<svg class="art" viewBox="0 540 780 620" xmlns="http://www.w3.org/2000/svg">{defs()}{body}</svg>'
+
+
+THEMES = {  # accent, mute, bg1, bg2, bg3, chip bg
+    'default': ('#c2461c', '#8a6150', '#f6efe6', '#ead9c6', '#dcc2a8'),
+    'breach': ('#b3261e', '#8a5048', '#fbeee9', '#f0d3c9', '#e2b4a6'),
+    'vuln': ('#b86a00', '#86642e', '#fbf2dc', '#f2dfae', '#e4c47a'),
+    'ai': ('#6a3fd1', '#6b5a8e', '#f3eefb', '#e1d6f4', '#c9b8ea'),
+    'policy': ('#1f55c4', '#566a8f', '#edf2fb', '#d5e1f4', '#b6c9e8'),
+    'privacy': ('#0e7c6b', '#4f7a72', '#ecf6f3', '#d0e8e1', '#aed3c8'),
+    'gaming': ('#2a8a3e', '#5b7d5f', '#eef6ea', '#d8ebcf', '#b9d9a8'),
+    'cloud': ('#1a73b8', '#527a99', '#eaf4fb', '#cfe5f4', '#a9cfe9'),
+    'money': ('#9a6a00', '#80672e', '#fbf4df', '#f0e0a8', '#dcc272'),
+    'night': ('#e8663c', '#b9a898', '#2b211c', '#1f1713', '#140e0b'),
+}
 
 
 # ------------------------------------------------------------------ slides
 CSS = f'''@font-face{{font-family:M;src:url(data:font/woff2;base64,{FONT}) format("woff2");font-weight:200 800}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{background:#ccc}}
-.s{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M,sans-serif;color:{INK};
-  background:radial-gradient(120% 90% at 30% 10%,#f6efe6 0%,#ead9c6 60%,#dcc2a8 100%)}}
+.s{{--acc:#c2461c;--mute:#8a6150;--b1:#f6efe6;--b2:#ead9c6;--b3:#dcc2a8;width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M,sans-serif;color:{INK};
+  background:radial-gradient(120% 90% at 30% 10%,var(--b1) 0%,var(--b2) 60%,var(--b3) 100%)}}
 .s.light{{background:radial-gradient(110% 90% at 50% 40%,#fbf7f1 0%,#f3ebe0 70%,#e8dccd 100%)}}
 .brand{{position:absolute;top:56px;left:72px;font-weight:800;font-size:26px;letter-spacing:.14em}}
-.brand i{{font-style:normal;color:{ACC}}}
-.date{{position:absolute;top:58px;right:72px;font-size:24px;font-weight:600;color:{MUTE}}}
-.pill{{display:inline-block;border:2.5px solid {MUTE};border-radius:999px;padding:10px 26px;font-size:30px;font-weight:600;color:{INK};background:rgba(255,255,255,.35)}}
-.tag{{display:inline-flex;gap:12px;align-items:center;font-size:24px;font-weight:800;letter-spacing:.12em;color:{ACC};margin-bottom:22px}}
-.tag b{{background:{ACC};color:#fff;border-radius:10px;padding:4px 12px;letter-spacing:.04em}}
+.brand i{{font-style:normal;color:var(--acc)}}
+.date{{position:absolute;top:58px;right:72px;font-size:24px;font-weight:600;color:var(--mute)}}
+.pill{{display:inline-block;border:2.5px solid var(--mute);border-radius:999px;padding:10px 26px;font-size:30px;font-weight:600;color:{INK};background:rgba(255,255,255,.35)}}
+.tag{{display:inline-flex;gap:12px;align-items:center;font-size:24px;font-weight:800;letter-spacing:.12em;color:var(--acc);margin-bottom:22px}}
+.tag b{{background:var(--acc);color:#fff;border-radius:10px;padding:4px 12px;letter-spacing:.04em}}
 .txt{{position:absolute;left:72px;top:150px;width:600px;z-index:2}}
-h2{{font-size:56px;line-height:1.08;font-weight:600;color:{MUTE};margin-top:26px}}
+h2{{font-size:56px;line-height:1.08;font-weight:600;color:var(--mute);margin-top:26px}}
 h2 strong{{color:{INK};font-weight:800}}
 .big{{font-size:118px;line-height:.95;font-weight:800;letter-spacing:-.03em;margin:14px 0 22px;color:{INK}}}
 .body{{font-size:33px;line-height:1.38;font-weight:500;color:#3d2a20}}
 .body b{{font-weight:800;color:{INK}}}
 .why{{display:flex;gap:18px;align-items:flex-start;margin-top:30px}}
-.why .ic{{flex:0 0 66px;height:66px;border-radius:50%;background:rgba(255,255,255,.45);border:2.5px solid {MUTE};display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:{ACC}}}
+.why .ic{{flex:0 0 66px;height:66px;border-radius:50%;background:rgba(255,255,255,.45);border:2.5px solid var(--mute);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:var(--acc)}}
 .why p{{max-width:500px;font-size:29px;line-height:1.3;font-weight:700;color:{INK}}}
-.note{{font-size:22px;color:{MUTE};font-weight:600;margin-top:14px}}
+.note{{font-size:22px;color:var(--mute);font-weight:600;margin-top:14px}}
 .art{{position:absolute;right:10px;bottom:70px;width:500px;z-index:1}}
-.src{{position:absolute;left:72px;bottom:64px;font-size:22px;font-weight:600;color:{MUTE};z-index:3;max-width:560px}}
-.handle{{position:absolute;right:72px;bottom:64px;font-size:22px;font-weight:700;color:{MUTE};z-index:3}}
+.flip .txt{{left:408px}}.flip .art{{right:auto;left:10px}}.flip .src{{left:auto;right:72px;text-align:right}}
+.night{{color:#f6efe6}}.night h2 strong,.night .big,.night .body b,.night .why p,.night .pill{{color:#f6efe6}}.night .body{{color:#e6d9cb}}.night .pill{{background:rgba(255,255,255,.08)}}.night .why .ic{{background:rgba(255,255,255,.1)}}
+.src{{position:absolute;left:72px;bottom:64px;font-size:22px;font-weight:600;color:var(--mute);z-index:3;max-width:560px}}
+.handle{{position:absolute;right:72px;bottom:64px;font-size:22px;font-weight:700;color:var(--mute);z-index:3}}
 .dots{{position:absolute;bottom:30px;left:0;right:0;display:flex;gap:10px;justify-content:center;z-index:3}}
-.dots span{{width:11px;height:11px;border-radius:50%;background:{MUTE};opacity:.3}}
+.dots span{{width:11px;height:11px;border-radius:50%;background:var(--mute);opacity:.3}}
 .dots span.on{{opacity:1;width:30px;border-radius:6px}}
 .cover .center{{position:absolute;top:400px;left:0;right:0;text-align:center;z-index:3}}
 .cover .center p{{font-size:52px;font-weight:500;line-height:1.2}}
@@ -171,7 +286,7 @@ h2 strong{{color:{INK};font-weight:800}}
 .arrow{{display:inline-flex;margin-top:22px;width:84px;height:84px;border-radius:50%;border:3px solid {INK};align-items:center;justify-content:center;font-size:44px}}
 .layer{{position:absolute;inset:0;z-index:1}}
 .end h2{{text-align:center;font-size:72px;color:{INK};margin:0}}
-.end h2 span{{color:{MUTE}}}
+.end h2 span{{color:var(--mute)}}
 .end .lead{{text-align:center;font-size:34px;font-weight:500;margin-top:26px;color:#3d2a20}}
 .checks{{position:absolute;top:640px;left:0;right:0;display:flex;justify-content:center;gap:28px;z-index:3}}
 .chk{{width:220px;text-align:center}}
@@ -187,16 +302,27 @@ def dots(i, n):
 
 
 def cover(d, n):
-    objs = (padlock(140, 260, .75, -14) + robot(930, 250, .55, 'purple') + controller(170, 1210, .6) +
+    if d['cover'].get('objs'):
+        sl = [(140, 260, .7), (930, 250, .55), (170, 1210, .6), (950, 1080, .6), (960, 1260, .45), (80, 760, .45)]
+        objs = ''.join(OBJ[k](*sl[j]) for j, k in enumerate(d['cover']['objs'][:6]))
+    else:
+        objs = (padlock(140, 260, .75, -14) + robot(930, 250, .55, 'purple') + controller(170, 1210, .6) +
             star(950, 1080, 70, 'gold', 15) + shield(960, 1260, .45, 'blue') + puzzle(80, 760, .45))
-    return f'''<section class="s light cover"><div class="brand">BYTE <i>&amp;</i> BREACH</div><div class="date">{d["date"]}</div>
+    return f'''<section class="s light cover" style="{theme_style(d['cover'].get('theme', 'default'))}"><div class="brand">BYTE <i>&amp;</i> BREACH</div><div class="date">{d["date"]}</div>
 <svg class="layer" viewBox="0 0 1080 1350">{defs()}{objs}</svg>
 <div class="center"><p>{d["cover"]["pre"]}</p><div class="big">{d["cover"]["big"]}</div></div>
 <div class="sub">{d["cover"]["sub"]}<br><span class="arrow">&rarr;</span></div>{dots(0, n)}</section>'''
 
 
+def theme_style(name):
+    a, m, b1, b2, b3 = THEMES.get(name, THEMES['default'])
+    return f'--acc:{a};--mute:{m};--b1:{b1};--b2:{b2};--b3:{b3}'
+
+
 def story(st, i, n):
-    return f'''<section class="s"><div class="brand">BYTE <i>&amp;</i> BREACH</div><div class="date">{i:02d} / {n - 2:02d}</div>
+    th = st.get('theme', 'default')
+    cls = ('s ' + ('flip ' if st.get('layout') == 'flip' else '') + ('night' if th == 'night' else '')).strip()
+    return f'''<section class="{cls}" style="{theme_style(th)}"><div class="brand" style="color:inherit">BYTE <i>&amp;</i> BREACH</div><div class="date">{i:02d} / {n - 2:02d}</div>
 <div class="txt"><div class="tag"><b>{i:02d}</b>{st["tag"]}</div><span class="pill">{st["pill"]}</span>
 <h2>{st["head"]}</h2><div class="big" style="font-size:{st.get("bigsize", 118)}px">{st["big"]}</div>
 <div class="body">{st["body"]}</div>
