@@ -1,0 +1,16 @@
+This week's tech news should make you nervous 😬 Here's what actually matters 👇
+
+01 One hacker, ~200 prompts, ~290 targets: AI agents now run cyberattacks at scale
+02 Cisco firewalls: CVSS 10.0 flaw under active attack. Patch now
+03 Konami's online store leaked up to ~8M customer & shipping records
+04 One reviews vendor (Yotpo) hacked → 50+ brands' shoppers exposed, incl. IKEA
+05 4,000+ malicious AI coding "skills" pushing a Windows infostealer
+06 Google's strongest cyber AI, Gemini Titanium, is invite-only for defenders
+
+Save this. Share it with the one friend who installs every plugin. 🔐
+
+Follow @theabsolutecorporation for daily security & AI news. No fluff, just the signal.
+
+Sources: CrowdStrike, CSO Online, BleepingComputer, SecurityWeek, Automaton Media, Infosecurity Magazine, SBS News, EFTM, CyberSecurityNews, JFrog via CyberSecurityNews, CSA, Google, CyberScoop
+
+#cybersecurity #infosec #technews #ainews #databreach #cyberattack #hacking #ransomware #artificialintelligence #cisco #privacy #securitynews #bytenbreach #techindia #cybersecurityawareness

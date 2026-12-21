@@ -1,0 +1,3 @@
+__pycache__/
+*.pyc
+editions/*/carousel.html

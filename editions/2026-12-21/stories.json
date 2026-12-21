@@ -1,0 +1,114 @@
+{
+ "date": "21 Dec 2026",
+ "cover": {
+  "pre": "This week's tech news<br>should make you",
+  "big": "NERVOUS",
+  "sub": "But which headlines<br>actually matter?"
+ },
+ "stories": [
+  {
+   "tag": "AI &times; ATTACKS",
+   "pill": "No hacker team needed",
+   "head": "One operator.<br><strong>~200 prompts.</strong>",
+   "big": "290<br>TARGETS",
+   "body": "CrowdStrike says China-linked <b>VAPOR PANDA</b> used the <b>ARTEX</b> AI-agent framework to target ~290 organisations in ~60 countries, with AI agents doing the hands-on work.",
+   "why": "Attacks now scale like software.",
+   "note": "Targets, not all confirmed breaches.",
+   "src": "CrowdStrike, CSO Online",
+   "art": "robots"
+  },
+  {
+   "tag": "PATCH NOW",
+   "pill": "No workaround exists",
+   "head": "Cisco firewalls are<br><strong>under active</strong>",
+   "big": "ATTACK",
+   "body": "A <b>CVSS 10.0</b> flaw in Cisco Secure Firewall ASA &amp; FTD (CVE-2026-131524) lets remote attackers run code as root. Exploited since November; CISA added it to KEV on 16 Dec.",
+   "why": "Upgrade, then check for compromise.",
+   "src": "BleepingComputer, SecurityWeek",
+   "art": "wall"
+  },
+  {
+   "tag": "DATA BREACH",
+   "pill": "Game over for privacy?",
+   "head": "Konami's online store<br><strong>leaked up to</strong>",
+   "big": "~8M<br>RECORDS",
+   "bigsize": 112,
+   "body": "Konami Style (Japan) was breached on 16 Dec: up to <b>2.24M customer registrations</b> and <b>~6M shipping records</b> going back to 2003. Passwords and cards weren't affected.",
+   "why": "Expect phishing that uses real names and addresses.",
+   "src": "Automaton Media, Infosecurity Magazine",
+   "art": "controller"
+  },
+  {
+   "tag": "SUPPLY CHAIN",
+   "pill": "You never signed up for them",
+   "head": "One reviews vendor hacked,<br><strong>and the fallout hits</strong>",
+   "big": "50+<br>BRANDS",
+   "body": "A breach at <b>Yotpo</b>, a reviews and loyalty platform, exposed shoppers' names, emails and order details at Barnes &amp; Noble, Kmart, Liverpool FC and, now, <b>IKEA</b>.",
+   "why": "Your data lives with vendors you've never heard of.",
+   "src": "SBS News, EFTM, CyberSecurityNews",
+   "art": "reviews"
+  },
+  {
+   "tag": "AI SUPPLY CHAIN",
+   "pill": "Careful what you install",
+   "head": "AI coding 'skills'<br><strong>are now shipping</strong>",
+   "big": "MALWARE",
+   "bigsize": 108,
+   "body": "Attackers flooded the skills.sh directory with <b>4,000+ malicious AI skills</b>, gaming its 'Hot' leaderboard to push a <b>Windows infostealer</b>, JFrog researchers report.",
+   "why": "Treat agent skills like code: review before installing.",
+   "src": "JFrog via CyberSecurityNews, CSA",
+   "art": "puzzle"
+  },
+  {
+   "tag": "AI &times; DEFENCE",
+   "pill": "Only for the good guys",
+   "head": "Google's strongest cyber AI<br><strong>is strictly</strong>",
+   "big": "INVITE<br>ONLY",
+   "body": "<b>Gemini Titanium</b> finds, tests and patches software flaws. Google is giving it only to vetted defenders: critical infrastructure, allied governments and red teams.",
+   "why": "The AI security race is now gated by trust.",
+   "src": "Google, CyberScoop",
+   "art": "shield"
+  }
+ ],
+ "end": {
+  "h1": "Don't panic at every headline.",
+  "h2": "Know your exposure.",
+  "lead": "Four habits that would have helped this week:",
+  "checks": [
+   "Patch edge devices first",
+   "Vet AI plugins &amp; skills",
+   "Expect real-looking phishing",
+   "Know which vendors hold your data"
+  ],
+  "cta": "Follow @theabsolutecorporation"
+ },
+ "post": {
+  "hook": "This week's tech news should make you nervous 😬 Here's what actually matters 👇",
+  "lines": [
+   "One hacker, ~200 prompts, ~290 targets: AI agents now run cyberattacks at scale",
+   "Cisco firewalls: CVSS 10.0 flaw under active attack. Patch now",
+   "Konami's online store leaked up to ~8M customer & shipping records",
+   "One reviews vendor (Yotpo) hacked → 50+ brands' shoppers exposed, incl. IKEA",
+   "4,000+ malicious AI coding \"skills\" pushing a Windows infostealer",
+   "Google's strongest cyber AI, Gemini Titanium, is invite-only for defenders"
+  ],
+  "closer": "Save this. Share it with the one friend who installs every plugin. 🔐",
+  "hashtags": [
+   "cybersecurity",
+   "infosec",
+   "technews",
+   "ainews",
+   "databreach",
+   "cyberattack",
+   "hacking",
+   "ransomware",
+   "artificialintelligence",
+   "cisco",
+   "privacy",
+   "securitynews",
+   "bytenbreach",
+   "techindia",
+   "cybersecurityawareness"
+  ]
+ }
+}
