@@ -91,6 +91,7 @@ def post(story_path, video):
         cid = hosted(video, caption)
         wait_ready(cid)
     media = call("POST", f"{UID}/media_publish", {"creation_id": cid})["id"]
+    os.makedirs("stories/posted", exist_ok=True)
     out = f"stories/posted/{os.path.basename(story_path)}"
     info = {"media_id": media, "posted_at": datetime.datetime.now(IST).isoformat(timespec="seconds")}
     json.dump(info, open(out, "w"))
