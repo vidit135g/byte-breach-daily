@@ -47,6 +47,7 @@ def caption(d):
     tags = " ".join("#" + h.lstrip("#") for h in p["hashtags"])
     cap = (f"{p['hook']}\n\n{lines}\n\n{p['closer']}\n\n"
            f"Follow {HANDLE} for daily security & AI news. No fluff, just the signal.\n\n"
+           f"\U0001F4F1 Also try our SecureAware app (free on Google Play): sourced security news and scam-safety guides.\n\n"
            f"Sources: {', '.join(srcs)}\n\n{tags}")
     assert len(cap) <= 2200, f"caption is {len(cap)} chars (max 2200)"
     return cap

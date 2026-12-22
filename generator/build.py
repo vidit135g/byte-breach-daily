@@ -334,7 +334,9 @@ def ending(d, n):
     e = d['end']
     arc = '<path d="M150 760 Q540 520 930 760" stroke="#8a6150" stroke-width="5" fill="none" stroke-dasharray="2 16" stroke-linecap="round"/>'
     return f'''<section class="s end"><div class="brand">BYTE <i>&amp;</i> BREACH</div><div class="date">{d["date"]}</div>
-<svg class="layer" viewBox="0 0 1080 1350">{defs()}{shield(540, 1000, .5, 'blue')}</svg>
+<div style="position:absolute;left:90px;right:90px;top:900px;height:220px;z-index:3;display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.55);border:2.5px solid var(--mute);border-radius:40px;padding:0 40px 0 14px">
+<svg width="190" height="200" viewBox="-230 -240 500 500" style="flex:0 0 190px">{defs()}{shield(0, 0, .9, 'blue')}</svg>
+<div><div style="font-size:22px;font-weight:800;letter-spacing:.14em;color:var(--acc)">ALSO ON ANDROID</div><div style="font-size:46px;font-weight:800;line-height:1.15;margin:4px 0">SecureAware app</div><div style="font-size:26px;font-weight:600;line-height:1.3">Security news with sources, plus scam-safety guides in English &amp; Hindi. Free on Google Play.</div></div></div>
 <div style="position:absolute;top:200px;left:60px;right:60px;z-index:3"><h2>{e["h1"]}<br><span>{e["h2"]}</span></h2><p class="lead">{e["lead"]}</p></div>
 <div class="checks">{''.join(f'<div class="chk"><i>&#10003;</i><p>{c}</p></div>' for c in e["checks"])}</div>
 <div class="cta"><span class="pill">{e["cta"]}</span></div>{dots(n - 1, n)}</section>'''
