@@ -1,5 +1,7 @@
 name: Post security story reel
 on:
+  push:                      # preview render only, never posts
+    paths: ["stories/queue/**", "stories/engine/**", ".github/workflows/story.yml"]
   schedule:
     - cron: "5 13 * * *"      # 18:35 IST; posts only when a story is due (at most every 2 days)
   workflow_dispatch:
@@ -16,12 +18,14 @@ jobs:
     if: ${{ vars.POSTING_ENABLED != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      DRY: ${{ github.event_name == 'push' || inputs.dry_run == true }}
     steps:
       - uses: actions/checkout@v4
       - name: Pick story
         id: pick
         run: |
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
+          if [ "$DRY" = "true" ]; then
             s=$(ls stories/queue/*.json | tail -1)
           elif [ -f stories/PAUSED ]; then
             echo "Paused (stories/PAUSED exists)"; s=""
@@ -58,14 +62,14 @@ jobs:
           path: /tmp/reel.mp4
           retention-days: 7
       - name: Publish
-        if: steps.pick.outputs.story != '' && inputs.dry_run != true
+        if: steps.pick.outputs.story != '' && env.DRY != 'true'
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: |
           python3 publisher/publish_reel.py post "${{ steps.pick.outputs.story }}" /tmp/reel.mp4
       - name: Record posted marker
-        if: steps.pick.outputs.story != '' && inputs.dry_run != true
+        if: steps.pick.outputs.story != '' && env.DRY != 'true'
         run: |
           git config user.name "byte-breach-bot"
           git config user.email "bot@users.noreply.github.com"
