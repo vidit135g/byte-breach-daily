@@ -1,7 +1,7 @@
 name: Post security story reel
 on:
-  push:                      # preview render only, never posts
-    paths: ["stories/queue/**", "stories/engine/**", ".github/workflows/story.yml"]
+  push:                      # preview only, unless the commit message has [post-now]
+    paths: ["stories/POST_NOW", "stories/queue/**", "stories/engine/**", ".github/workflows/story.yml"]
   schedule:
     - cron: "5 13 * * *"      # 18:35 IST; posts only when a story is due (at most every 2 days)
   workflow_dispatch:
@@ -19,9 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      DRY: ${{ github.event_name == 'push' || inputs.dry_run == true }}
+      DRY: ${{ (github.event_name == 'push' && !contains(github.event.head_commit.message, '[post-now]')) || inputs.dry_run == true }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Pick story
         id: pick
         run: |
