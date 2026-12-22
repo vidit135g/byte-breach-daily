@@ -1,0 +1,142 @@
+{
+ "date": "22 Dec 2026",
+ "cover": {
+  "pre": "Before 2026 closes,<br>ask one question:",
+  "big": "EXPOSED?",
+  "sub": "Six stories that<br>decide your January.",
+  "objs": [
+   "padlock",
+   "key",
+   "bug",
+   "doc",
+   "robot2",
+   "coin"
+  ],
+  "theme": "vuln"
+ },
+ "stories": [
+  {
+   "tag": "PATCH NOW",
+   "pill": "One request. No login.",
+   "head": "Windows servers were<br><strong>hit within hours of</strong>",
+   "big": "THE PATCH",
+   "bigsize": 108,
+   "body": "<b>NemesIIS (CVE-2026-142748, CVSS 9.8)</b> lets anyone run code on IIS servers running classic ASP.NET. Huntress counted <b>3,700+ servers</b> hit by 15 Dec. Patching won't evict intruders who stole machine keys.",
+   "why": "Patch, reboot, then rotate your keys.",
+   "note": "Windows Server 2012 reportedly has no fix.",
+   "src": "Huntress, CSO Online, BleepingComputer",
+   "art": "bug+key",
+   "theme": "vuln",
+   "layout": "right"
+  },
+  {
+   "tag": "BUST",
+   "pill": "Cops hit back",
+   "head": "Europol hit Akira's<br><strong>infrastructure:</strong>",
+   "big": "300+<br>SERVERS",
+   "body": "<b>Operation Dystopia</b> on 9 Dec disrupted 300+ servers and domains, seized over <b>EUR 3M</b> and led to one arrest in Romania. Akira has hit 12,000+ victims since 2023.",
+   "why": "A dent, not a defeat: its leak site stayed online.",
+   "src": "BleepingComputer, Security Affairs",
+   "art": "padlock+flag+coin",
+   "theme": "night",
+   "layout": "flip"
+  },
+  {
+   "tag": "DATA BREACH",
+   "pill": "Voice phishing, then this",
+   "head": "Abbott's cancer-testing unit<br><strong>notified up to</strong>",
+   "big": "14.5M<br>PEOPLE",
+   "bigsize": 112,
+   "body": "Hackers vished staff at <b>Abbott Cancer Diagnostics</b> (ex-Exact Sciences). Data seen: names, <b>SSNs</b>, financial and medical info. ShinyHunters claimed it. Count is from state filings.",
+   "why": "Medical identity theft lasts for years.",
+   "note": "Abbott published no total itself.",
+   "src": "SecurityWeek, Dark Reading",
+   "art": "doc+mail",
+   "theme": "breach",
+   "layout": "right"
+  },
+  {
+   "tag": "UK",
+   "pill": "A 2017 bug",
+   "head": "HMRC sat on a bug<br><strong>and hackers took</strong>",
+   "big": "8.5M<br>RECORDS",
+   "bigsize": 112,
+   "body": "A 2023 breach via an old <b>Oracle WebLogic</b> flaw copied names, addresses and call records. The UK regulator <b>reprimanded HMRC</b> on 18 Dec. Tax accounts weren't touched.",
+   "why": "Old legacy systems are today's breach.",
+   "src": "The Record, Gridinsoft, UK Gov",
+   "art": "doc+globe",
+   "theme": "policy",
+   "layout": "flip"
+  },
+  {
+   "tag": "AI &times; BUGS",
+   "pill": "Bug hunting went industrial",
+   "head": "AI flooded Microsoft's<br><strong>security inbox:</strong>",
+   "big": "17x<br>REPORTS",
+   "bigsize": 120,
+   "body": "Vulnerability reports hit <b>22,300+ in Nov 2026</b>, up from ~1,300 a year earlier, Microsoft says, crediting AI-driven research. December's Patch Tuesday was reported as its biggest ever.",
+   "why": "Defenders must now patch at AI speed.",
+   "note": "Patch Tuesday CVE counts differ by outlet.",
+   "src": "Microsoft MSRC, BleepingComputer, SecurityWeek",
+   "art": "robot2+bug",
+   "theme": "ai",
+   "layout": "right"
+  },
+  {
+   "tag": "INDIA &times; BANKING",
+   "pill": "Govt and BCCI accounts hit",
+   "head": "Bank of Maharashtra<br><strong>fraud, police say:</strong>",
+   "big": "Rs 92 CR<br>TAKEN",
+   "bigsize": 108,
+   "body": "Pune Police say fraudsters drained funds from <b>BCCI and Maharashtra government accounts</b> between 14&ndash;17 Dec via online banking. An FIR is filed; no arrests reported yet.",
+   "why": "CERT-In has warned of payment-fraud campaigns.",
+   "note": "Figures are police estimates; the bank gave none.",
+   "src": "Gulf News, Free Press Journal, Outlook India",
+   "art": "coin+shield",
+   "theme": "money",
+   "layout": "flip"
+  }
+ ],
+ "end": {
+  "h1": "Don't panic at every headline.",
+  "h2": "Know your exposure.",
+  "lead": "Four habits that would have helped this week:",
+  "checks": [
+   "Patch AND rotate keys",
+   "Retire legacy systems",
+   "Train staff against vishing",
+   "Watch payment approvals"
+  ],
+  "cta": "Follow @theabsolutecorporation"
+ },
+ "post": {
+  "hook": "Before 2026 closes: are you exposed? 😬 Here's what mattered this week 👇",
+  "lines": [
+   "NemesIIS: a Windows IIS bug exploited within hours of the patch. 3,700+ servers hit",
+   "Europol's Operation Dystopia hits Akira ransomware: 300+ servers, EUR 3M seized",
+   "Abbott's cancer-testing unit breach: up to ~14.5M people notified",
+   "HMRC reprimanded: a 2017 bug left unpatched, 8.5M records copied",
+   "AI pushes Microsoft's vuln reports up 17x in a year",
+   "India: Pune Police say ~Rs 92 crore was siphoned from govt and BCCI accounts at Bank of Maharashtra"
+  ],
+  "closer": "Save this. Send it to the one admin who still runs Server 2012. 🔐",
+  "hashtags": [
+   "cybersecurity",
+   "infosec",
+   "technews",
+   "ainews",
+   "databreach",
+   "cyberattack",
+   "ransomware",
+   "akira",
+   "microsoft",
+   "windowsserver",
+   "healthcare",
+   "privacy",
+   "securitynews",
+   "bytenbreach",
+   "indiacyber",
+   "cybersecurityawareness"
+  ]
+ }
+}

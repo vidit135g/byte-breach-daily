@@ -1,0 +1,21 @@
+{
+  "slides": [
+    "slide_01.jpg",
+    "slide_02.jpg",
+    "slide_03.jpg",
+    "slide_04.jpg",
+    "slide_05.jpg",
+    "slide_06.jpg",
+    "slide_07.jpg",
+    "slide_08.jpg"
+  ],
+  "caption": "Before 2026 closes: are you exposed? 😬 Here's what mattered this week 👇\n\n01 NemesIIS: a Windows IIS bug exploited within hours of the patch. 3,700+ servers hit\n02 Europol's Operation Dystopia hits Akira ransomware: 300+ servers, EUR 3M seized\n03 Abbott's cancer-testing unit breach: up to ~14.5M people notified\n04 HMRC reprimanded: a 2017 bug left unpatched, 8.5M records copied\n05 AI pushes Microsoft's vuln reports up 17x in a year\n06 India: Pune Police say ~Rs 92 crore was siphoned from govt and BCCI accounts at Bank of Maharashtra\n\nSave this. Send it to the one admin who still runs Server 2012. 🔐\n\nFollow @theabsolutecorporation for daily security & AI news. No fluff, just the signal.\n\nSources: Huntress, CSO Online, BleepingComputer, Security Affairs, SecurityWeek, Dark Reading, The Record, Gridinsoft, UK Gov, Microsoft MSRC, Gulf News, Free Press Journal, Outlook India\n\n#cybersecurity #infosec #technews #ainews #databreach #cyberattack #ransomware #akira #microsoft #windowsserver #healthcare #privacy #securitynews #bytenbreach #indiacyber #cybersecurityawareness",
+  "stories": [
+    "Windows servers were hit within hours of",
+    "Europol hit Akira's infrastructure:",
+    "Abbott's cancer-testing unit notified up to",
+    "HMRC sat on a bug and hackers took",
+    "AI flooded Microsoft's security inbox:",
+    "Bank of Maharashtra fraud, police say:"
+  ]
+}

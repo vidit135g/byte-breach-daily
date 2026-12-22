@@ -1,0 +1,16 @@
+Before 2026 closes: are you exposed? 😬 Here's what mattered this week 👇
+
+01 NemesIIS: a Windows IIS bug exploited within hours of the patch. 3,700+ servers hit
+02 Europol's Operation Dystopia hits Akira ransomware: 300+ servers, EUR 3M seized
+03 Abbott's cancer-testing unit breach: up to ~14.5M people notified
+04 HMRC reprimanded: a 2017 bug left unpatched, 8.5M records copied
+05 AI pushes Microsoft's vuln reports up 17x in a year
+06 India: Pune Police say ~Rs 92 crore was siphoned from govt and BCCI accounts at Bank of Maharashtra
+
+Save this. Send it to the one admin who still runs Server 2012. 🔐
+
+Follow @theabsolutecorporation for daily security & AI news. No fluff, just the signal.
+
+Sources: Huntress, CSO Online, BleepingComputer, Security Affairs, SecurityWeek, Dark Reading, The Record, Gridinsoft, UK Gov, Microsoft MSRC, Gulf News, Free Press Journal, Outlook India
+
+#cybersecurity #infosec #technews #ainews #databreach #cyberattack #ransomware #akira #microsoft #windowsserver #healthcare #privacy #securitynews #bytenbreach #indiacyber #cybersecurityawareness
