@@ -1,0 +1,22 @@
+{
+ "id": "colonial-pipeline",
+ "title": "One password shut down a fuel pipeline",
+ "tone": "slate",
+ "caption": "One old VPN password. No second factor. And the biggest fuel pipeline on the US East Coast went dark.\n\nColonial Pipeline, May 2021: the company paid about $4.4 million in bitcoin, and the US Justice Department later recovered about $2.3 million of it.\n\nThe lesson: turn on multi-factor authentication and delete accounts nobody uses.\n\nTrue stories, told in cartoons. Follow @theabsolutecorporation\n\n#cybersecurity #ransomware #infosec #mfa #cyberattack #databreach #cyberawareness #security",
+ "sources": ["https://www.darkreading.com/attacks-breaches/colonial-pipeline-ceo-ransomware-attack-started-via-pilfered-legacy-vpn-account/d/d-id/1341237", "https://cybersecuritydive.com/news/colonial-Joseph-Blount-ransomware-legacy-vpn/601523", "https://www.pbs.org/newshour/politics/watch-live-colonial-pipeline-ceo-testifies-on-cyber-attack-as-u-s-recovers-ransom-payment"],
+ "beats": [
+  {"say": "One forgotten password shut down the biggest fuel pipeline on America's East Coast.", "scenes": [{"type": "title", "icon": "pump", "lines": ["THE PASSWORD", "THAT STOPPED FUEL"]}]},
+  {"say": "Colonial Pipeline moved almost half of the fuel the East Coast used.", "scenes": [{"type": "counter", "value": 45, "suffix": "%", "label": "OF EAST COAST FUEL", "pills": ["5,500 MILES OF PIPE"]}]},
+  {"say": "It had an old remote login, a VPN account that nobody was supposed to be using anymore.", "scenes": [{"type": "card", "title": "REMOTE ACCESS VPN", "lines": ["Profile: legacy", "Status: still active", "Second factor: none"], "highlight": 2, "button": "LOG IN"}]},
+  {"say": "It was protected by just one password. No second code. No phone prompt.", "scenes": [{"type": "checklist", "title": "TO GET IN YOU NEED", "items": [{"text": "A PASSWORD", "ok": true}, {"text": "A ONE-TIME CODE", "ok": false}, {"text": "A PHONE APPROVAL", "ok": false}]}]},
+  {"say": "A ransomware gang called DarkSide got hold of that password and walked straight in.", "scenes": [{"type": "character", "room": "lair", "who": "hacker", "mood": "grin", "pose": "folded", "screen": "skull", "sign": "DARKSIDE"}]},
+  {"say": "On May seventh, 2021, a ransom note appeared inside the company.", "scenes": [{"type": "calendar", "month": "MAY", "day": 7, "year": 2021, "note": "RANSOM NOTE FOUND"}]},
+  {"say": "To stop the attack from spreading, Colonial shut down the entire pipeline.", "scenes": [{"type": "stamp", "title": "PIPELINE STATUS", "word": "SHUT DOWN"}]},
+  {"say": "Drivers rushed to gas stations. Pumps ran dry across several states.", "scenes": [{"type": "character", "room": "office", "who": "guest", "mood": "shock", "pose": "up", "sign": "NO FUEL"}]},
+  {"say": "The company paid the hackers about four point four million dollars in bitcoin.", "scenes": [{"type": "counter", "value": 4400000, "prefix": "$", "label": "PAID IN BITCOIN", "rain": "coins"}]},
+  {"say": "A month later, the Justice Department clawed back around two point three million.", "scenes": [{"type": "bars", "title": "THE MONEY", "items": [{"label": "PAID", "value": 4.4, "display": "$4.4M"}, {"label": "RECOVERED", "value": 2.3, "display": "$2.3M"}]}]},
+  {"say": "The password was not even a weak one. It was just the only lock on the door.", "scenes": [{"type": "icon", "icon": "key", "label": "ONE LOCK ONLY", "tone": "green"}]},
+  {"say": "The fix? Turn on multi factor authentication, and delete the accounts you no longer use.", "scenes": [{"type": "checklist", "title": "THE FIX", "items": [{"text": "TURN ON MFA", "ok": true}, {"text": "DELETE OLD ACCOUNTS", "ok": true}, {"text": "WATCH REMOTE LOGINS", "ok": true}]}]},
+  {"say": "Follow for more security disasters.", "scenes": [{"type": "outro"}]}
+ ]
+}

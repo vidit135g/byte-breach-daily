@@ -16,3 +16,7 @@ Re-enable by deleting the variable or setting it to `true`.
 **Manual test:** Actions > "Post daily carousel" > Run workflow (tick "dry run" to validate without posting).
 
 Repo must stay **public**: Instagram fetches the slide images from raw.githubusercontent.com.
+
+## Security story Reels
+Claude (scheduled task, every 2 days) writes `stories/queue/<date>-<id>.json`; `story.yml` renders it and posts it as a Reel at 18:35 IST.
+Delete `stories/PAUSED` to start posting; add it back to stop. See `stories/STORY_GUIDE.md`.

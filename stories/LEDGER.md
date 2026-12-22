@@ -1,0 +1,6 @@
+# Incidents already covered (never repeat)
+- Target (2013 breach via HVAC vendor login)
+- MGM Resorts (2023 help desk social engineering)
+- Maersk (2017 NotPetya)
+- Uber (2016 breach cover-up)
+- Colonial Pipeline (2021 ransomware via legacy VPN password)
