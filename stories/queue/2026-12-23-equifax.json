@@ -1,0 +1,23 @@
+{
+ "id": "equifax",
+ "title": "The patch that was never installed",
+ "tone": "purple",
+ "caption": "A fix was available. It never reached one web portal.\n\nEquifax, 2017: attackers took data on about 147 million people, and the company later agreed to pay at least $575 million in a US settlement.\n\nThe lesson: know every system you run, patch it fast, and check that the patch really landed.\n\nTrue stories, told in cartoons. Follow @theabsolutecorporation\n\n#cybersecurity #databreach #infosec #patchmanagement #equifax #cyberattack #cyberawareness #security",
+ "sources": ["https://www.gao.gov/assets/700/694347.pdf", "https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf", "https://www.ftc.gov/news-events/blogs/business-blog/2019/07/575-million-equifax-settlement-illustrates-security-basics", "https://www.justice.gov/archives/opa/pr/chinese-military-personnel-charged-computer-fraud-economic-espionage-and-wire-fraud-hacking", "https://www.techtarget.com/cybersecurity/news/252467172/Equifax-to-pay-up-to-700-million-in-data-breach-settlement"],
+ "beats": [
+  {"say": "One missed update exposed the personal data of about 147 million people.", "scenes": [{"type": "title", "icon": "server", "lines": ["THE PATCH", "NOBODY INSTALLED"]}]},
+  {"say": "Equifax is a credit bureau. It holds financial files on people who may never have signed up.", "scenes": [{"type": "icon", "icon": "vault", "label": "CREDIT FILES", "tone": "green"}]},
+  {"say": "In March 2017, a serious flaw was revealed in Apache Struts, software behind many websites.", "scenes": [{"type": "alarm", "text": "CRITICAL FLAW"}]},
+  {"say": "Equifax sent an email telling staff to patch it within two days.", "scenes": [{"type": "card", "title": "SECURITY ALERT", "lines": ["Flaw: Apache Struts", "Action: patch now", "Deadline: 48 hours"], "highlight": 2, "button": "SEND"}]},
+  {"say": "But one online dispute portal was missed, and a scan failed to spot the hole.", "scenes": [{"type": "checklist", "title": "WAS IT FIXED?", "items": [{"text": "ALERT SENT", "ok": true}, {"text": "SCAN FOUND IT", "ok": false}, {"text": "PORTAL PATCHED", "ok": false}]}]},
+  {"say": "Attackers found it, got in, and from May began quietly pulling out data.", "scenes": [{"type": "character", "room": "lair", "who": "attacker", "mood": "smirk", "pose": "folded", "screen": "code", "sign": "INSIDE"}]},
+  {"say": "A tool meant to inspect that traffic was blind, because its certificate had expired months earlier.", "scenes": [{"type": "stamp", "title": "CERTIFICATE", "word": "EXPIRED"}]},
+  {"say": "The theft went unnoticed for seventy six days.", "scenes": [{"type": "counter", "value": 76, "suffix": " DAYS", "label": "UNNOTICED", "pills": ["ABOUT 9,000 QUERIES"]}]},
+  {"say": "On July twenty ninth, the certificate was renewed. Suspicious traffic showed up almost at once.", "scenes": [{"type": "character", "room": "office", "who": "engineer", "mood": "shock", "pose": "point", "screen": "warning", "sign": "JULY 29"}]},
+  {"say": "Names, birth dates and about 145 million Social Security numbers were taken.", "scenes": [{"type": "bars", "title": "RECORDS TAKEN", "items": [{"label": "BIRTH DATES", "value": 147, "display": "147M"}, {"label": "SSNs", "value": 145, "display": "145M"}]}]},
+  {"say": "Equifax later agreed to pay at least 575 million dollars in a settlement.", "scenes": [{"type": "counter", "value": 575, "prefix": "$", "suffix": "M", "label": "AT LEAST", "pills": ["UP TO $700M"], "rain": "money"}]},
+  {"say": "In 2020, the United States charged four members of China's military over the hack.", "scenes": [{"type": "calendar", "month": "FEB", "day": 10, "year": 2020, "note": "CHARGES ANNOUNCED"}]},
+  {"say": "The fix? Know every system you run, patch it fast, and then check that it worked.", "scenes": [{"type": "checklist", "title": "THE FIX", "items": [{"text": "LIST EVERY SYSTEM", "ok": true}, {"text": "PATCH FAST", "ok": true}, {"text": "VERIFY THE PATCH", "ok": true}, {"text": "RENEW CERTIFICATES", "ok": true}]}]},
+  {"say": "Follow for more security disasters.", "scenes": [{"type": "outro"}]}
+ ]
+}

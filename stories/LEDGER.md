@@ -4,3 +4,4 @@
 - Maersk (2017 NotPetya)
 - Uber (2016 breach cover-up)
 - Colonial Pipeline (2021 ransomware via legacy VPN password)
+- Equifax (2017 breach via unpatched Apache Struts)
