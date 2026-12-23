@@ -1,0 +1,168 @@
+{
+ "id": "india-chip-era",
+ "title": "India's chip era, in numbers",
+ "caption": "India's IT ministry has put out its 2026 report card, and chips are at the centre of it.\n\n12 semiconductor projects across six states, more than Rs 1.64 lakh crore committed, and electronics is now the country's third largest export.\n\nSource: MeitY year-end review 2026, via PIB.\nMap: svg-maps.com, CC BY 4.0.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#india #semiconductor #technews #ai #electronics #makeinindia #chips #news",
+ "sources": [
+  "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353332&reg=48&lang=2",
+  "https://indiantelevision.com/technology/meitys-2026-review-puts-ai-chips-and-digital-infrastructure-in-focus/"
+ ],
+ "beats": [
+  {
+   "say": "India just showed the world its chip report card.",
+   "scene": {
+    "type": "hook",
+    "headline": "INDIA'S CHIP ERA HAS BEGUN",
+    "punch": "From buying chips to making them",
+    "photo": "Haswell Chip.jpg",
+    "character": {
+     "who": "analyst",
+     "mood": "smirk",
+     "pose": "folded",
+     "room": "office"
+    }
+   }
+  },
+  {
+   "say": "On December twenty second, the IT ministry released its review of the year.",
+   "scene": {
+    "type": "date",
+    "day": "22",
+    "month": "DECEMBER"
+   },
+   "show": "On December 22, the IT ministry released its review of the year."
+  },
+  {
+   "say": "Twelve semiconductor projects are now approved, spread across six states.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {
+      "small": "approved",
+      "text": "12 projects"
+     },
+     {
+      "small": "across",
+      "text": "6 states",
+      "style": "yellow"
+     }
+    ]
+   },
+   "show": "12 semiconductor projects are now approved, spread across 6 states."
+  },
+  {
+   "say": "Together, they carry more than one point six four lakh crore rupees in investment commitments.",
+   "scene": {
+    "type": "counter",
+    "theme": "tan",
+    "kicker": "INDIA SEMICONDUCTOR MISSION",
+    "value": 1.64,
+    "decimals": 2,
+    "prefix": "₹",
+    "suffix": "lakh crore",
+    "label": "committed"
+   },
+   "show": "Together they carry more than ₹1.64 lakh crore in investment commitments."
+  },
+  {
+   "say": "Five units are already in commercial production, four in Gujarat and one in Mohali.",
+   "show": "5 units are already in commercial production: 4 in Gujarat and 1 in Mohali.",
+   "scene": {
+    "type": "map",
+    "theme": "char",
+    "title": "5 already producing",
+    "marks": [
+     {
+      "state": "gj",
+      "label": "Gujarat: 4"
+     },
+     {
+      "state": "pb",
+      "label": "Mohali: 1"
+     }
+    ]
+   }
+  },
+  {
+   "say": "This is not only about factories. It covers design, packaging, materials and talent.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "green",
+    "photos": [
+     {
+      "file": "Photoresist spin coating.jpg",
+      "label": "fabrication"
+     },
+     {
+      "file": "Multicrystalline silicon wafer with thin film iridescence.jpg",
+      "label": "materials"
+     }
+    ],
+    "tags": [
+     {
+      "text": "the whole chain"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Electronics production reached an estimated thirteen point one one lakh crore rupees in the last financial year.",
+   "scene": {
+    "type": "counter",
+    "theme": "white",
+    "kicker": "ELECTRONICS MADE IN INDIA",
+    "value": 13.11,
+    "decimals": 2,
+    "prefix": "₹",
+    "suffix": "lakh crore",
+    "label": "production"
+   },
+   "show": "Electronics production reached an estimated ₹13.11 lakh crore in the last financial year."
+  },
+  {
+   "say": "Exports touched four point two four lakh crore, making electronics India's third largest export.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "gold",
+    "tags": [
+     {
+      "small": "exports",
+      "text": "₹4.24 lakh cr"
+     },
+     {
+      "small": "now India's",
+      "text": "No. 3 export",
+      "style": "dark"
+     }
+    ]
+   },
+   "show": "Exports touched ₹4.24 lakh crore, making electronics India's third largest export."
+  },
+  {
+   "say": "Behind it all, forty three supercomputers now deliver a hundred petaflops of computing power.",
+   "show": "Behind it all, 43 supercomputers now deliver 100 petaflops of computing power.",
+   "scene": {
+    "type": "dots",
+    "theme": "tan",
+    "value": 43,
+    "label": "supercomputers, 100 petaflops"
+   }
+  },
+  {
+   "say": "Because in this century, whoever makes the chips gets a say in what comes next.",
+   "scene": {
+    "type": "network",
+    "theme": "green",
+    "word": "power"
+   }
+  },
+  {
+   "say": "And India wants a seat at that table.",
+   "scene": {
+    "type": "closer",
+    "line": "And India wants a seat at that table.",
+    "tag": "INDIA"
+   }
+  }
+ ]
+}

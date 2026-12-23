@@ -1,0 +1,90 @@
+name: Post breaking news reel
+on:
+  push:                      # preview only, unless the commit message has [post-now]
+    paths: ["news/queue/**", "news/engine/**", ".github/workflows/news.yml"]
+  schedule:                  # 12:53 and 20:53 IST, each with a retry an hour later
+    - cron: "23 7 * * *"
+    - cron: "23 8 * * *"
+    - cron: "23 15 * * *"
+    - cron: "23 16 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Render only, do not post"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency: post-news
+jobs:
+  news:
+    if: ${{ vars.POSTING_ENABLED != 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DRY: ${{ (github.event_name == 'push' && !contains(github.event.head_commit.message, '[post-now]')) || inputs.dry_run == true }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Pick story
+        id: pick
+        run: |
+          if [ "$DRY" = "true" ]; then
+            s=$(ls news/queue/*.json | tail -1)
+          elif [ -f news/PAUSED ]; then
+            echo "Paused (news/PAUSED exists)"; s=""
+          else
+            s=$(python3 publisher/publish_reel.py next-news)
+          fi
+          echo "story=$s" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.pick.outputs.story != ''
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        if: steps.pick.outputs.story != ''
+        with:
+          path: ~/tts
+          key: kokoro-v1.0
+      - name: Install
+        if: steps.pick.outputs.story != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r news/requirements.txt
+          python -m playwright install --with-deps chromium
+          mkdir -p ~/tts && cd ~/tts
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -f $f ] || curl -sSfLo $f $base/$f; done
+          echo "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  kokoro-v1.0.onnx" | sha256sum -c
+          echo "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  voices-v1.0.bin" | sha256sum -c
+      - name: Render
+        if: steps.pick.outputs.story != ''
+        run: TTS_DIR=$HOME/tts python3 news/engine/news.py "${{ steps.pick.outputs.story }}" --out /tmp/reel.mp4
+      - uses: actions/upload-artifact@v4
+        if: steps.pick.outputs.story != ''
+        with:
+          name: news-reel
+          path: /tmp/reel.mp4
+          retention-days: 7
+      - name: Save preview to the preview branch
+        if: steps.pick.outputs.story != '' && env.DRY == 'true'
+        run: |
+          d=$(mktemp -d); cp /tmp/reel.mp4 $d/reel.mp4
+          header=$(git config --get http.https://github.com/.extraheader)
+          cd $d && git init -q && git config user.name byte-breach-bot && git config user.email bot@users.noreply.github.com
+          git config http.https://github.com/.extraheader "$header"
+          git add reel.mp4 && git commit -qm preview && git push -qf https://github.com/$GITHUB_REPOSITORY HEAD:preview
+      - name: Publish
+        if: steps.pick.outputs.story != '' && env.DRY != 'true'
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 publisher/publish_reel.py post "${{ steps.pick.outputs.story }}" /tmp/reel.mp4
+      - name: Record posted marker
+        if: steps.pick.outputs.story != '' && env.DRY != 'true'
+        run: |
+          git config user.name "byte-breach-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add news/posted
+          git diff --cached --quiet || { git commit -m "Mark news reel as posted"; git pull --rebase; git push; }

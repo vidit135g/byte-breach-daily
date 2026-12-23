@@ -2,7 +2,8 @@
 """Render-then-post for security story Reels. Stdlib only.
 
   publish_reel.py next            print the next queued story to post (empty if nothing is due)
-  publish_reel.py post S.json V.mp4   upload V.mp4 as a Reel and write stories/posted/<name>.json
+  publish_reel.py next-news       same for news/queue (2 a day, stale items are skipped)
+  publish_reel.py post S.json V.mp4   upload V.mp4 as a Reel and write <root>/posted/<name>.json
 
 env for post: IG_USER_ID, IG_TOKEN, GITHUB_REPOSITORY
 """
@@ -24,6 +25,26 @@ def next_story():
     names = {os.path.basename(p) for p in done}
     for p in sorted(glob.glob("stories/queue/*.json")):
         if os.path.basename(p) not in names:
+            return p
+    return ""
+
+
+NEWS_PER_DAY, NEWS_GAP_HOURS, NEWS_MAX_AGE_DAYS = 2, 5, 1
+
+
+def next_news():
+    done = glob.glob("news/posted/*.json")
+    now = datetime.datetime.now(IST)
+    times = [datetime.datetime.fromisoformat(json.load(open(p))["posted_at"]) for p in done]
+    if any((now - t).total_seconds() < NEWS_GAP_HOURS * 3600 for t in times):
+        return ""
+    if sum(t.astimezone(IST).date() == now.date() for t in times) >= NEWS_PER_DAY:
+        return ""
+    names = {os.path.basename(p) for p in done}
+    for p in sorted(glob.glob("news/queue/*.json")):
+        name = os.path.basename(p)
+        age = (now.date() - datetime.date.fromisoformat(name[:10])).days
+        if name not in names and 0 <= age <= NEWS_MAX_AGE_DAYS:
             return p
     return ""
 
@@ -91,8 +112,9 @@ def post(story_path, video):
         cid = hosted(video, caption)
         wait_ready(cid)
     media = call("POST", f"{UID}/media_publish", {"creation_id": cid})["id"]
-    os.makedirs("stories/posted", exist_ok=True)
-    out = f"stories/posted/{os.path.basename(story_path)}"
+    folder = os.path.join(os.path.dirname(os.path.dirname(story_path)) or "stories", "posted")
+    os.makedirs(folder, exist_ok=True)
+    out = os.path.join(folder, os.path.basename(story_path))
     info = {"media_id": media, "posted_at": datetime.datetime.now(IST).isoformat(timespec="seconds")}
     json.dump(info, open(out, "w"))
     try:
@@ -107,6 +129,8 @@ if __name__ == "__main__":
     try:
         if sys.argv[1] == "next":
             print(next_story())
+        elif sys.argv[1] == "next-news":
+            print(next_news())
         else:
             post(sys.argv[2], sys.argv[3])
     except SystemExit:
