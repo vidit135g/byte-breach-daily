@@ -1,0 +1,140 @@
+{
+ "date": "23 Dec 2026",
+ "cover": {
+  "pre": "Christmas week,<br>and the hackers are",
+  "big": "WORKING",
+  "sub": "Six stories to read<br>before you shop or travel.",
+  "objs": [
+   "flag",
+   "padlock",
+   "bug",
+   "coin",
+   "robot2",
+   "doc"
+  ],
+  "theme": "night"
+ },
+ "stories": [
+  {
+   "tag": "RANSOMWARE",
+   "pill": "Fuel stopped flowing",
+   "head": "Poland's biggest firm<br><strong>was hit by</strong>",
+   "big": "RANSOMWARE",
+   "bigsize": 96,
+   "body": "On 17 Dec a cyberattack froze card payments and fuel pumps at <b>Orlen</b> stations across Poland and neighbouring countries. Poland's digital minister said <b>ransomware</b> was used. Refineries and power plants kept running.",
+   "why": "Critical infrastructure is a ransomware target now.",
+   "note": "Russia link suspected by Orlen, not confirmed.",
+   "src": "Notes from Poland, The Record",
+   "art": "padlock+flag",
+   "theme": "night",
+   "layout": "right"
+  },
+  {
+   "tag": "PATCH",
+   "pill": "Update now",
+   "head": "iPhone flaw fixed,<br><strong>possibly used in</strong>",
+   "big": "TARGETED<br>ATTACKS",
+   "bigsize": 92,
+   "body": "<b>iOS 27.3.1</b> patches a MobileBackup bug where a crafted SQLite database could run code. Apple says it <b>may have been exploited</b> against specific people. Reported by OpenAI and Citizen Lab.",
+   "why": "Update now, even if you're not a likely target.",
+   "src": "MacRumors, AppleInsider",
+   "art": "shield_green+bug",
+   "theme": "vuln",
+   "layout": "flip"
+  },
+  {
+   "tag": "DATA BREACH",
+   "pill": "Fashion retail, again",
+   "head": "Japan's United Arrows<br><strong>confirms a leak hitting</strong>",
+   "big": "5.4M<br>PEOPLE",
+   "body": "Intruders got into its <b>e-commerce management and analytics systems</b> on 5-6 Dec. Exposed: contact details, hashed passwords, purchase history and <b>partial card data</b>. Full card numbers weren't held.",
+   "why": "Expect phishing that quotes real purchases.",
+   "note": "Figures are the company's own.",
+   "src": "ITmedia, Nikkei",
+   "art": "doc+mail",
+   "theme": "breach",
+   "layout": "right"
+  },
+  {
+   "tag": "CARD DATA",
+   "pill": "Found 27 Nov, disclosed 16 Dec",
+   "head": "Guitar Center:<br><strong>card numbers of</strong>",
+   "big": "4.4M<br>PEOPLE",
+   "body": "Filings with Oregon, Massachusetts and Vermont list <b>4,372,397 people</b> whose <b>credit and debit card numbers</b> were exposed. The company has not said how it happened.",
+   "why": "Watch your statements; replace the card if notified.",
+   "note": "Cause not disclosed in filings.",
+   "src": "Oregon AG, Massachusetts OCABR filings",
+   "art": "coin+key",
+   "theme": "money",
+   "layout": "flip"
+  },
+  {
+   "tag": "AI",
+   "pill": "Cover your hands",
+   "head": "An AI watched thumbs<br><strong>and guessed hidden</strong>",
+   "big": "PASSCODES",
+   "bigsize": 100,
+   "body": "In a viral test, OpenAI's <b>GPT-6.3 Astra</b> found the right iPhone passcode within 10 tries in <b>4 of 5</b> webcam videos with the screen hidden. A proof of concept, not a proven attack.",
+   "why": "Shield the keypad in public.",
+   "note": "Tiny test: 5 videos, run by a third party.",
+   "src": "9to5Mac, Cybernews",
+   "art": "robot+padlock",
+   "theme": "ai",
+   "layout": "right"
+  },
+  {
+   "tag": "INDIA &middot; BANKING",
+   "pill": "Regulator turns up the heat",
+   "head": "RBI tells banks to<br><strong>speed up action on</strong>",
+   "big": "CYBER<br>FRAUD",
+   "body": "At a bankers' meeting in Rajasthan on 21 Dec, <b>Governor Sanjay Malhotra</b> asked banks to handle cyber-fraud complaints on priority, work with cyber police and fix gaps in digital banking. <b>Mule accounts</b> were discussed.",
+   "why": "Report fraud fast: call 1930.",
+   "src": "Outlook Money, The420",
+   "art": "shield+doc",
+   "theme": "policy",
+   "layout": "flip"
+  }
+ ],
+ "end": {
+  "h1": "Don't panic at every headline.",
+  "h2": "Know your exposure.",
+  "lead": "Four habits for the holiday rush:",
+  "checks": [
+   "Update your phone today",
+   "Watch card statements closely",
+   "Distrust mails quoting real orders",
+   "Report fraud fast: 1930 in India"
+  ],
+  "cta": "Follow @theabsolutecorporation"
+ },
+ "post": {
+  "hook": "Christmas week and the hackers are working 🎄😬 Six stories to read before you shop 👇",
+  "lines": [
+   "Orlen (Poland): ransomware froze fuel pumps and card payments across borders",
+   "iOS 27.3.1 fixes an iPhone flaw Apple says may have been used in targeted attacks",
+   "Japan's United Arrows: ~5.4M people hit via its e-commerce and analytics systems",
+   "Guitar Center: card numbers of ~4.4M people exposed, filings show",
+   "GPT-6.3 Astra guessed hidden iPhone passcodes in 4 of 5 test videos",
+   "India: RBI tells banks to act faster on cyber-fraud complaints. Dial 1930"
+  ],
+  "closer": "Save this. Share it with the one friend who never updates their phone. 🔐",
+  "hashtags": [
+   "cybersecurity",
+   "infosec",
+   "technews",
+   "ainews",
+   "databreach",
+   "cyberattack",
+   "ransomware",
+   "iphone",
+   "apple",
+   "privacy",
+   "cyberfraud",
+   "rbi",
+   "securitynews",
+   "bytenbreach",
+   "techindia",
+   "cybersecurityawareness"
+  ]
+ }
+}
