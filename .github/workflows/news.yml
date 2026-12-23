@@ -1,7 +1,7 @@
 name: Post breaking news reel
 on:
   push:                      # preview only, unless the commit message has [post-now]
-    paths: ["news/queue/**", "news/engine/**", ".github/workflows/news.yml"]
+    paths: ["news/POST_NOW", "news/queue/**", "news/engine/**", ".github/workflows/news.yml"]
   schedule:                  # 12:53 and 20:53 IST, each with a retry an hour later
     - cron: "23 7 * * *"
     - cron: "23 8 * * *"
