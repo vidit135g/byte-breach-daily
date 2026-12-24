@@ -1,0 +1,130 @@
+{
+ "id": "fujifilm-cloud-tokens",
+ "title": "Fujifilm cloud breach: access tokens may have leaked",
+ "caption": "Fujifilm Business Innovation says a third party got into the authentication system behind its cloud services.\n\nIt says 15,761 authentication tokens, 684 client secrets, 354 ID federation settings and 15 customer email addresses may have leaked. It has not confirmed any public disclosure or misuse.\n\nIf you are an affected admin: revoke or replace the tokens and secrets as Fujifilm instructs. A password reset alone may not cover them.\n\nSource: FUJIFILM Business Innovation notices (updated December 23 and 24), Cyber Security News.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#cybersecurity #databreach #fujifilm #cloudsecurity #infosec #technews #identitysecurity #news",
+ "sources": [
+  "https://www.fujifilm.com/fb/en/news/14943",
+  "https://www.fujifilm.com/uk/en/news/Regarding-Unauthorized-Access-to-FUJIFILM-Business-Innovation-Corp-Cloud-Services",
+  "https://cybersecuritynews.com/fujifilm-cloud-breach/"
+ ],
+ "beats": [
+  {
+   "say": "Someone got into the sign in system behind Fujifilm's cloud.",
+   "show": "Someone got into the sign-in system behind Fujifilm's cloud.",
+   "scene": {
+    "type": "hook",
+    "headline": "FUJIFILM CLOUD BREACHED",
+    "punch": "The keys to other apps may be out",
+    "character": {
+     "who": "analyst",
+     "mood": "focus",
+     "pose": "folded",
+     "room": "slate"
+    }
+   }
+  },
+  {
+   "say": "On December eighteenth, Fujifilm Business Innovation began suspending or restricting several cloud services.",
+   "show": "On December 18, Fujifilm Business Innovation began suspending or restricting several cloud services.",
+   "scene": {
+    "type": "date",
+    "day": "18",
+    "month": "DECEMBER"
+   }
+  },
+  {
+   "say": "It says a third party accessed the authentication system those services rely on.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {"small": "a third party", "text": "got in"},
+     {"small": "the target", "text": "authentication", "style": "yellow"}
+    ]
+   }
+  },
+  {
+   "say": "Fifteen thousand seven hundred and sixty one authentication tokens may have leaked.",
+   "show": "15,761 authentication tokens may have leaked.",
+   "scene": {
+    "type": "counter",
+    "theme": "tan",
+    "kicker": "MAY HAVE LEAKED",
+    "value": 15761,
+    "label": "access tokens"
+   }
+  },
+  {
+   "say": "So may six hundred and eighty four client secrets, which work like passwords for connected apps.",
+   "show": "So may 684 client secrets, which work like passwords for connected apps.",
+   "scene": {
+    "type": "dots",
+    "theme": "white",
+    "value": 684,
+    "label": "client secrets"
+   }
+  },
+  {
+   "say": "Also on the list, three hundred and fifty four federated login settings, and fifteen customer email addresses.",
+   "show": "Also on the list: 354 federated login settings and 15 customer email addresses.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "green",
+    "tags": [
+     {"small": "login settings", "text": "354"},
+     {"small": "customer emails", "text": "15", "style": "dark"}
+    ]
+   }
+  },
+  {
+   "say": "So far, the company has not confirmed that any of it was published or misused.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "gold",
+    "tags": [
+     {"small": "misuse", "text": "not confirmed", "style": "dark"}
+    ]
+   }
+  },
+  {
+   "say": "Affected customers' admins will be asked to revoke or update those secrets and tokens.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {"small": "for admins", "text": "revoke"},
+     {"small": "or", "text": "update", "style": "yellow"}
+    ]
+   }
+  },
+  {
+   "say": "Some services resumed on December twenty fourth. Others are still being restored.",
+   "show": "Some services resumed on December 24. Others are still being restored.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "tan",
+    "tags": [
+     {"small": "December 24", "text": "some are back"},
+     {"small": "others", "text": "still restoring", "style": "dark"}
+    ]
+   }
+  },
+  {
+   "say": "The lesson for IT teams. Resetting a password may not kill an app's token.",
+   "show": "The lesson for IT teams: resetting a password may not kill an app's token.",
+   "scene": {
+    "type": "network",
+    "theme": "green",
+    "word": "tokens"
+   }
+  },
+  {
+   "say": "So check what still holds a key to your systems.",
+   "scene": {
+    "type": "closer",
+    "line": "So check what still holds a key to your systems.",
+    "tag": "SECURITY"
+   }
+  }
+ ]
+}
