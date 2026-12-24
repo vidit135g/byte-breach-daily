@@ -1,7 +1,10 @@
 name: Post daily carousel
 on:
+  push:                      # posts as soon as the edition is pushed (GitHub cron runs hours late)
+    branches: [main]
+    paths: ["editions/**/manifest.json"]
   schedule:
-    - cron: "35 2 * * *"      # 08:05 IST every day
+    - cron: "35 2 * * *"      # backup only; posted.json prevents a second post
   workflow_dispatch:
     inputs:
       edition:
@@ -21,6 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main           # a queued run must see the latest posted.json
       - name: Publish
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}

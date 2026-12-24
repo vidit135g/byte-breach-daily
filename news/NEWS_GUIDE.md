@@ -1,7 +1,7 @@
 # Daily news Reels: how to write one story
 
-Two Reels a day. GitHub renders and posts them at about 12:53 and 20:53 IST (`.github/workflows/news.yml`).
-The writer only adds story files. It never posts, and never touches workflows, secrets or `publisher/`.
+Two Reels a day. The writer runs at 12:44 and 20:44 IST; its push makes GitHub render and post at once (`.github/workflows/news.yml`).
+GitHub's own cron there is only a late backup. The writer only adds story files. It never calls Instagram, and never touches workflows, secrets or `publisher/`.
 
 ## File
 `news/queue/YYYY-MM-DD-<slot>-<short-id>.json`: date is today (IST); slot 1 = lunchtime, 2 = evening.
@@ -49,4 +49,4 @@ When a `map` scene is used add: "Map: svg-maps.com, CC BY 4.0."
 1. `python3 news/engine/news.py <file> --check`
 2. `python3 news/engine/news.py <file> --stills /tmp/s.jpg`, look at it, fix overlap or clipped text.
    (needs `pip install --break-system-packages -r news/requirements.txt`; photos may not load locally)
-3. Add one line to `news/LEDGER.md`, commit with a message that does NOT contain "[post-now]", push to main.
+3. Add one line to `news/LEDGER.md`, commit with a message that ends with " [post-now]" (this publishes it), push to main.

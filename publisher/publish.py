@@ -6,7 +6,7 @@ env: IG_USER_ID, IG_TOKEN  (required unless DRY_RUN=1)
      EDITION=YYYY-MM-DD (default: today in IST), DRY_RUN=1, IG_API_VERSION (default: unversioned), IG_API_HOST (default https://graph.facebook.com)
 Exit codes: 0 posted/skipped-already-posted, 2 no edition for today, 1 any failure.
 """
-import os, sys, json, time, datetime, urllib.request, urllib.parse, urllib.error
+import os, sys, json, time, datetime, subprocess, urllib.request, urllib.parse, urllib.error
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 VER = os.environ.get("IG_API_VERSION", "").strip()
@@ -63,7 +63,8 @@ def main():
         p = f"{folder}/{s}"
         assert os.path.isfile(p) and os.path.getsize(p) < 8 * 1024 * 1024, f"bad slide {p}"
 
-    repo, sha = os.environ.get("GITHUB_REPOSITORY", "OWNER/REPO"), os.environ.get("GITHUB_SHA", "main")
+    repo = os.environ.get("GITHUB_REPOSITORY", "OWNER/REPO")
+    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()  # the checked-out commit holds the slides
     base = f"https://raw.githubusercontent.com/{repo}/{sha}/{folder}"
     print(f"Edition {date}: {len(slides)} slides, caption {len(cap)} chars")
     if DRY:
