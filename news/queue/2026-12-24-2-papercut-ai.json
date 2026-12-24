@@ -1,0 +1,166 @@
+{
+ "id": "papercut-ai-attacks",
+ "title": "PaperCut servers hit by AI-built attacks",
+ "caption": "PaperCut says complex, AI-generated multi-step attacks are targeting its NG and MF print servers, and it knows of targeted exploitation of internet-facing ones.\n\nFixed versions 26.0.8 and 25.0.15 are due at 23:00 UTC on December 28 (4:30 AM IST, December 29). Version 24 and earlier will not get the fix.\n\nAdmins: consider taking exposed servers off the internet now, check for signs of compromise, and be ready to update. Hive, Pocket, Mobility Print and Print Deploy are not affected.\n\nSource: PaperCut advisory (December 24, 2026), BleepingComputer.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#cybersecurity #papercut #zeroday #ai #infosec #sysadmin #technews #news",
+ "sources": [
+  "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+  "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+ ],
+ "beats": [
+  {
+   "say": "Hackers are using AI built attacks on PaperCut print servers, and the fix is not out yet.",
+   "scene": {
+    "type": "hook",
+    "headline": "PRINT SERVERS UNDER ATTACK",
+    "punch": "The patch is still days away",
+    "character": {
+     "who": "analyst",
+     "mood": "focus",
+     "pose": "folded",
+     "room": "office"
+    }
+   },
+   "show": "Hackers are using AI-built attacks on PaperCut print servers, and the fix is not out yet."
+  },
+  {
+   "say": "On December twenty fourth, PaperCut issued an urgent advance warning.",
+   "scene": {
+    "type": "date",
+    "day": "24",
+    "month": "DECEMBER"
+   },
+   "show": "On December 24, PaperCut issued an urgent advance warning."
+  },
+  {
+   "say": "It says it knows of targeted exploitation of servers that can be reached from the internet.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {
+      "small": "under attack",
+      "text": "targeted servers"
+     },
+     {
+      "small": "if reachable from",
+      "text": "the internet",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The briefings came from security intelligence groups and Anthropic's security research lab.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "white",
+    "tags": [
+     {
+      "small": "tipped off by",
+      "text": "intel groups"
+     },
+     {
+      "small": "and",
+      "text": "Anthropic's lab",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "This affects PaperCut N G and M F, software that organisations use to manage printing.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "tan",
+    "tags": [
+     {
+      "small": "affected",
+      "text": "PaperCut NG"
+     },
+     {
+      "small": "and",
+      "text": "PaperCut MF",
+      "style": "yellow"
+     }
+    ]
+   },
+   "show": "This affects PaperCut NG and MF, software that organisations use to manage printing."
+  },
+  {
+   "say": "Fixed versions are due early on December twenty ninth, at four thirty in the morning India time.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "gold",
+    "tags": [
+     {
+      "small": "December 29",
+      "text": "4:30 AM IST"
+     },
+     {
+      "small": "fixes",
+      "text": "26.0.8 / 25.0.15",
+      "style": "dark"
+     }
+    ]
+   },
+   "show": "Fixed versions 26.0.8 and 25.0.15 are due December 29 at 4:30 AM IST."
+  },
+  {
+   "say": "Until then, PaperCut says to consider taking exposed servers off the internet.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "green",
+    "tags": [
+     {
+      "small": "until the fix",
+      "text": "go offline",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "And check for warning signs, like unknown admin accounts, unfamiliar plugin files, or missing logs.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {
+      "small": "look for",
+      "text": "unknown admins"
+     },
+     {
+      "small": "and",
+      "text": "strange plugins",
+      "style": "yellow"
+     },
+     {
+      "small": "or",
+      "text": "missing logs",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The company also warns that bots can turn a new patch into an attack within twenty four to forty eight hours.",
+   "scene": {
+    "type": "counter",
+    "theme": "tan",
+    "kicker": "PATCH TO ATTACK, AS FAST AS",
+    "value": 24,
+    "suffix": "to 48 hrs",
+    "label": "says PaperCut"
+   },
+   "show": "The company also warns that bots can turn a new patch into an attack within 24 to 48 hours."
+  },
+  {
+   "say": "So block internet access now, and update the moment the fix lands.",
+   "scene": {
+    "type": "closer",
+    "line": "Block access now. Patch the moment it lands.",
+    "tag": "SECURITY"
+   }
+  }
+ ]
+}
