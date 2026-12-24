@@ -15,6 +15,21 @@ FPS, W, H, SR = 30, 1080, 1920, 24000
 THEMES = ('green', 'tan', 'char', 'white', 'gold')
 NEED = {'hook': ['headline', 'punch'], 'date': ['day', 'month'], 'cutouts': [], 'counter': ['value', 'label'],
         'dots': ['value', 'label'], 'map': ['marks'], 'network': ['word'], 'closer': ['line']}
+LOOKS = ('collage', 'terminal', 'frontpage', 'poster')
+# music per look: tempo, pitch ratio
+SOUND = {'collage': (92, 1.0), 'terminal': (112, 0.89), 'frontpage': (80, 1.19), 'poster': (124, 1.335)}
+
+
+def pick_look(path, st):
+    """A story may name its look; otherwise the looks take turns in queue order, so no two neighbours match."""
+    if st.get('look'):
+        return st['look']
+    queue = os.path.join(HERE, '..', 'queue')
+    names = sorted(set(os.listdir(queue)) | {os.path.basename(path)})
+    names = [n for n in names if n.endswith('.json')]
+    return LOOKS[names.index(os.path.basename(path)) % len(LOOKS)]
+
+
 STATES = 'an ap ar as br ch ct dn dd dl ga gj hr hp jk jh ka kl ld mp mh mn ml mz nl or py pb rj sk tn tg tr up ut wb'.split()
 
 
@@ -25,6 +40,8 @@ def validate(st):
     if len(st.get('caption', '')) > 2200 or st.get('caption', '').count('#') > 30:
         err.append('caption too long or too many hashtags')
     beats = st.get('beats', [])
+    if st.get('look') and st['look'] not in LOOKS:
+        err.append(f'look must be one of {LOOKS}')
     words = sum(len(b.get('say', '').split()) for b in beats)
     if not 90 <= words <= 190:
         err.append(f'narration is {words} words; keep 90-190')
@@ -94,13 +111,14 @@ def narrate(beats):
     return [np.asarray(k.create(b['say'], voice='am_michael', speed=1.06, lang='en-us')[0], np.float32) for b in beats]
 
 
-def music(total):
+def music(total, look='collage'):
     """Original ambient pulse, generated here so there is nothing to license."""
     n = int(total * SR)
     t = np.arange(n) / SR
-    bpm = 92
+    bpm, pitch = SOUND[look]
     beat = 60 / bpm
     chords = [(110.0, 130.81, 164.81), (87.31, 130.81, 174.61), (98.0, 146.83, 196.0), (82.41, 123.47, 164.81)]
+    chords = [tuple(f * pitch for f in c) for c in chords]
     out = np.zeros(n, np.float32)
     bar = beat * 4
     for i in range(int(total / bar) + 1):
@@ -124,7 +142,7 @@ def music(total):
     return (out * fade).astype(np.float32)
 
 
-def mixdown(audio, starts, total):
+def mixdown(audio, starts, total, look='collage'):
     voice = np.zeros(int(total * SR), np.float32)
     rs = np.random.RandomState(5)
     n = int(0.26 * SR)
@@ -136,7 +154,7 @@ def mixdown(audio, starts, total):
         i = max(0, int((s - 0.05) * SR))
         voice[i:i + n] += swish[:len(voice) - i]
     speaking = np.convolve((np.abs(voice) > 0.02).astype(np.float32), np.ones(SR // 5) / (SR // 5), 'same')
-    return np.clip(voice + music(total) * (1 - 0.55 * np.clip(speaking * 3, 0, 1)), -1, 1)
+    return np.clip(voice + music(total, look) * (1 - 0.55 * np.clip(speaking * 3, 0, 1)), -1, 1)
 
 
 def timeline(st, audio):
@@ -157,11 +175,11 @@ def timeline(st, audio):
     return scenes, t
 
 
-def prepare(scenes):
+def prepare(scenes, look='collage'):
     for s in scenes:
         sc, credits = s['scene'], []
         if sc['type'] == 'hook':
-            sc['character'] = character(sc.get('character', {}))
+            sc['character'] = character(sc.get('character', {})) if look == 'collage' else None
             if sc.get('photo'):
                 sc['photo_url'], c = commons(sc['photo'])
                 credits.append(c)
@@ -193,20 +211,21 @@ def main():
     if mode == '--out' and audio is None:
         sys.exit('TTS model not found; set TTS_DIR')
     scenes, total = timeline(st, audio)
-    prepare(scenes)
+    look = pick_look(path, st)
+    prepare(scenes, look)
     grain()
     india = open(os.path.join(HERE, 'india.svg')).read()
     india = india[india.index('<path'):india.rindex('</svg>')]
-    print(f'{len(scenes)} scenes, {total:.1f}s')
+    print(f'{len(scenes)} scenes, {total:.1f}s, look: {look}')
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         br = pw.chromium.launch(args=['--allow-file-access-from-files', '--font-render-hinting=none'])
         pg = br.new_page(viewport={'width': W, 'height': H})
         errors = []
         pg.on('pageerror', lambda e: errors.append(str(e)))
-        pg.goto('file://' + os.path.join(HERE, 'news.html'))
+        pg.goto('file://' + os.path.join(HERE, 'news.html' if look == 'collage' else 'looks.html'))
         pg.evaluate('s => { window.INDIA = s }', india)
-        pg.evaluate('s => window.setup(s)', {'scenes': scenes})
+        pg.evaluate('s => window.setup(s)', {'scenes': scenes, 'look': look})
         if errors:
             sys.exit('page error: ' + errors[0])
 
@@ -225,7 +244,7 @@ def main():
             w.setnchannels(1)
             w.setsampwidth(2)
             w.setframerate(SR)
-            w.writeframes((mixdown(audio, [s['start'] for s in scenes], total) * 32767).astype(np.int16).tobytes())
+            w.writeframes((mixdown(audio, [s['start'] for s in scenes], total, look) * 32767).astype(np.int16).tobytes())
         ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'image2pipe', '-framerate', str(FPS), '-i', '-', '-i', wav,
                                '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', '-maxrate', '8M', '-bufsize', '16M',
                                '-g', '60', '-pix_fmt', 'yuv420p', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000',
