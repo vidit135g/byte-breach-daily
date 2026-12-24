@@ -13,6 +13,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from publish import call, die, HOST, VER, TOKEN, UID, IST
 
 MIN_GAP_HOURS = 40  # never more than one story every two days
+# GitHub cron runs hours late. It is only a backup, so it waits longer than a push and cannot take the next push's turn.
+if os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+    MIN_GAP_HOURS = 60
 
 
 def next_story():
