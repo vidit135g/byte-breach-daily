@@ -45,6 +45,9 @@ Leave it out when unsure: a drawing is used instead.
 2-4 short paragraphs, a "Source:" line naming the publishers, "Follow @theabsolutecorporation", 5-10 hashtags.
 When a `map` scene is used add: "Map: svg-maps.com, CC BY 4.0."
 
+## Looks
+There are four: `collage`, `terminal`, `frontpage`, `poster`. Leave `look` out of the story: the engine rotates them by queue order, so back-to-back Reels differ. Set a top-level `"look"` only when the owner asks for one. Check the stills in whichever look the story gets; the same text can fit one look and not another.
+
 ## Before pushing
 1. `python3 news/engine/news.py <file> --check`
 2. `python3 news/engine/news.py <file> --stills /tmp/s.jpg`, look at it, fix overlap or clipped text.
