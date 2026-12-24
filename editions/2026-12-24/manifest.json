@@ -1,0 +1,23 @@
+{
+  "slides": [
+    "slide_01.jpg",
+    "slide_02.jpg",
+    "slide_03.jpg",
+    "slide_04.jpg",
+    "slide_05.jpg",
+    "slide_06.jpg",
+    "slide_07.jpg",
+    "slide_08.jpg",
+    "slide_09.jpg"
+  ],
+  "caption": "Before you switch off for the holidays, check your keys 🔑 Here's what mattered in security today 👇\n\n01 Ivanti's cloud helpdesk went offline after stolen integration credentials hit some Microsoft 365 tenants\n02 US unseals charges vs two alleged ShinyHunters members: 60+ companies, 30+ extortion victims\n03 Sompo Japan: a survey vendor's breach may expose up to 27.6M records\n04 Redis dev systems breached via stolen GitHub tokens; signing key replaced\n05 Anthropic and OpenAI ship cyber-capable AI, with vetting gates for defenders\n06 India's weather office (IMD) website hit by a week of cyberattacks, no data loss reported\n07 WhatsApp begins rolling out post-quantum protection for one-to-one chats\n\nSave this and share it with the person who owns your team's API keys. 🔐\n\nFollow @theabsolutecorporation for daily security & AI news. No fluff, just the signal.\n\n📱 Also try our SecureAware app (free on Google Play): sourced security news and scam-safety guides.\n\nSources: The Hacker News, Crypto Briefing, The Record, SecurityWeek, SmartScope, BleepingComputer, Anthropic, Shattered, MediaNama, WION, Meta Engineering, Interesting Engineering\n\n#cybersecurity #infosec #technews #ainews #databreach #cyberattack #ransomware #shinyhunters #ivanti #redis #whatsapp #postquantum #privacy #securitynews #bytenbreach #techindia #cybersecurityawareness #cloudsecurity #supplychainsecurity",
+  "stories": [
+    "Ivanti's cloud helpdesk went dark after",
+    "US unseals charges against two alleged",
+    "A survey vendor's hack may expose up to",
+    "Redis' dev systems were breached via",
+    "AI labs gate their strongest",
+    "India's weather office fought a week of",
+    "WhatsApp starts guarding chats from"
+  ]
+}

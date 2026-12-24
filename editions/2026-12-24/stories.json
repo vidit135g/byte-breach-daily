@@ -1,0 +1,159 @@
+{
+ "date": "24 Dec 2026",
+ "cover": {
+  "pre": "Before you switch off<br>for the holidays, check",
+  "big": "YOUR KEYS",
+  "sub": "Stolen secrets, hijacked pipelines<br>and one big indictment.",
+  "objs": [
+   "cloud_blue",
+   "key",
+   "coin",
+   "flag",
+   "robot2",
+   "bug"
+  ],
+  "theme": "cloud"
+ },
+ "stories": [
+  {
+   "tag": "CLOUD BREACH",
+   "pill": "Helpdesk tool, taken offline",
+   "head": "Ivanti's cloud helpdesk<br><strong>went dark after</strong>",
+   "big": "STOLEN<br>KEYS",
+   "body": "Attackers reached a database of <b>integration credentials</b> that customers had shared with Ivanti's cloud ITSM. The secrets were then used to sign in to some customers' <b>Microsoft 365</b> tenants. Ivanti says only a handful of customers were affected.",
+   "why": "Rotate integration secrets, then hunt odd sign-ins.",
+   "note": "Ivanti says no zero-day was involved.",
+   "src": "The Hacker News, Crypto Briefing",
+   "art": "cloud_blue+key",
+   "theme": "cloud",
+   "layout": "right"
+  },
+  {
+   "tag": "LAW &amp; ORDER",
+   "pill": "Allegations, not verdicts",
+   "head": "US unseals charges<br><strong>against two alleged</strong>",
+   "big": "SHINY<br>HUNTERS",
+   "bigsize": 112,
+   "body": "Prosecutors say two French men hacked <b>60+ companies</b> and ran BreachForums. One is accused of extorting <b>30+ victims</b>, demanding over <b>$30M</b> and collecting about $6.9M.",
+   "why": "Extortion crews do get caught, slowly.",
+   "note": "Arrested in France in 2025; both await prosecution there.",
+   "src": "The Record, The Hacker News",
+   "art": "coin+flag",
+   "theme": "night",
+   "layout": "flip"
+  },
+  {
+   "tag": "VENDOR BREACH",
+   "pill": "Not Sompo's own systems",
+   "head": "A survey vendor's hack<br><strong>may expose up to</strong>",
+   "big": "27.6M<br>RECORDS",
+   "body": "Hackers got into <b>Scala Communications'</b> i-entry survey system on 4 Dec. Sompo Japan says records may include names, contacts and policy numbers, with up to <b>11.6M</b> holding birth dates. Bank and card data weren't included.",
+   "why": "Your data sits with vendors you never chose.",
+   "note": "Categories overlap; counts are maximums.",
+   "src": "SecurityWeek, SmartScope",
+   "art": "puzzle+doc",
+   "theme": "breach",
+   "layout": "right"
+  },
+  {
+   "tag": "SUPPLY CHAIN",
+   "pill": "Build pipeline hijacked",
+   "head": "Redis' dev systems<br><strong>were breached via</strong>",
+   "big": "STOLEN<br>TOKENS",
+   "bigsize": 104,
+   "body": "Stolen <b>GitHub tokens</b> let attackers push <b>27 commits</b> across 9 repos that dumped CI/CD secrets. About <b>8.4 MB</b> of backups from 26 entry-level customer databases was taken. Redis replaced its signing key.",
+   "why": "Swap in Redis' new package signing key.",
+   "note": "Redis: no tampered packages found so far.",
+   "src": "SecurityWeek, BleepingComputer",
+   "art": "padlock+bug",
+   "theme": "vuln",
+   "layout": "flip"
+  },
+  {
+   "tag": "AI &times; SECURITY",
+   "pill": "Power, with a gatekeeper",
+   "head": "AI labs gate their<br><strong>strongest</strong>",
+   "big": "CYBER<br>MODELS",
+   "body": "Anthropic's <b>Opus 5.6</b> keeps exploit-blocking classifiers with a faster vetting path for defenders. OpenAI's <b>GPT-6.2 Cyber</b>, built to find and patch exploits, goes to vetted <b>Daybreak Red</b> customers.",
+   "why": "Cyber-skilled AI now comes with a gate.",
+   "note": "Benchmark claims are the vendors' own.",
+   "src": "The Hacker News, Anthropic, Shattered",
+   "art": "chip+robot2",
+   "theme": "ai",
+   "layout": "right"
+  },
+  {
+   "tag": "INDIA &middot; GOVT",
+   "pill": "Forecasts caught in the crossfire",
+   "head": "India's weather office<br><strong>fought a week of</strong>",
+   "big": "CYBER<br>ATTACKS",
+   "body": "<b>IMD's</b> website faced repeated attacks for nearly a week, with parts offline from 22 Dec. IMD says <b>no data was lost</b>, asked <b>NIC</b> to fix it and told <b>CERT-In</b>. Attacker and method are undisclosed.",
+   "why": "Public-sector sites are targets too.",
+   "note": "Services are being restored in stages.",
+   "src": "MediaNama, WION",
+   "art": "globe+shield",
+   "theme": "policy",
+   "layout": "flip"
+  },
+  {
+   "tag": "PRIVACY",
+   "pill": "Future-proofing your chats",
+   "head": "WhatsApp starts<br><strong>guarding chats from</strong>",
+   "big": "QUANTUM<br>HACKS",
+   "bigsize": 104,
+   "body": "Meta says <b>hybrid post-quantum</b> protection is rolling out in WhatsApp's end-to-end encryption, starting with <b>one-to-one chats</b> on mobile and web. More surfaces follow in H1 2027; full migration targets end-2027.",
+   "why": "Aimed at 'store now, decrypt later' spying.",
+   "note": "Meta: today's encryption isn't broken.",
+   "src": "Meta Engineering, Interesting Engineering",
+   "art": "shield_green+key",
+   "theme": "privacy",
+   "layout": "right"
+  }
+ ],
+ "end": {
+  "h1": "Holidays don't pause attackers.",
+  "h2": "Audit your keys.",
+  "lead": "Four habits from this week's news:",
+  "checks": [
+   "Rotate shared integration secrets",
+   "Lock down CI/CD tokens",
+   "Ask which vendors hold your data",
+   "Update apps for new encryption"
+  ],
+  "cta": "Follow @theabsolutecorporation"
+ },
+ "post": {
+  "hook": "Before you switch off for the holidays, check your keys 🔑 Here's what mattered in security today 👇",
+  "lines": [
+   "Ivanti's cloud helpdesk went offline after stolen integration credentials hit some Microsoft 365 tenants",
+   "US unseals charges vs two alleged ShinyHunters members: 60+ companies, 30+ extortion victims",
+   "Sompo Japan: a survey vendor's breach may expose up to 27.6M records",
+   "Redis dev systems breached via stolen GitHub tokens; signing key replaced",
+   "Anthropic and OpenAI ship cyber-capable AI, with vetting gates for defenders",
+   "India's weather office (IMD) website hit by a week of cyberattacks, no data loss reported",
+   "WhatsApp begins rolling out post-quantum protection for one-to-one chats"
+  ],
+  "closer": "Save this and share it with the person who owns your team's API keys. 🔐",
+  "hashtags": [
+   "cybersecurity",
+   "infosec",
+   "technews",
+   "ainews",
+   "databreach",
+   "cyberattack",
+   "ransomware",
+   "shinyhunters",
+   "ivanti",
+   "redis",
+   "whatsapp",
+   "postquantum",
+   "privacy",
+   "securitynews",
+   "bytenbreach",
+   "techindia",
+   "cybersecurityawareness",
+   "cloudsecurity",
+   "supplychainsecurity"
+  ]
+ }
+}

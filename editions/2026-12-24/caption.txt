@@ -1,0 +1,19 @@
+Before you switch off for the holidays, check your keys 🔑 Here's what mattered in security today 👇
+
+01 Ivanti's cloud helpdesk went offline after stolen integration credentials hit some Microsoft 365 tenants
+02 US unseals charges vs two alleged ShinyHunters members: 60+ companies, 30+ extortion victims
+03 Sompo Japan: a survey vendor's breach may expose up to 27.6M records
+04 Redis dev systems breached via stolen GitHub tokens; signing key replaced
+05 Anthropic and OpenAI ship cyber-capable AI, with vetting gates for defenders
+06 India's weather office (IMD) website hit by a week of cyberattacks, no data loss reported
+07 WhatsApp begins rolling out post-quantum protection for one-to-one chats
+
+Save this and share it with the person who owns your team's API keys. 🔐
+
+Follow @theabsolutecorporation for daily security & AI news. No fluff, just the signal.
+
+📱 Also try our SecureAware app (free on Google Play): sourced security news and scam-safety guides.
+
+Sources: The Hacker News, Crypto Briefing, The Record, SecurityWeek, SmartScope, BleepingComputer, Anthropic, Shattered, MediaNama, WION, Meta Engineering, Interesting Engineering
+
+#cybersecurity #infosec #technews #ainews #databreach #cyberattack #ransomware #shinyhunters #ivanti #redis #whatsapp #postquantum #privacy #securitynews #bytenbreach #techindia #cybersecurityawareness #cloudsecurity #supplychainsecurity
