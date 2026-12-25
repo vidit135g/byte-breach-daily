@@ -1,0 +1,148 @@
+{
+ "date": "25 Dec 2026",
+ "cover": {
+  "pre": "Merry Christmas. One AI<br>attack campaign cost about",
+  "big": "$30",
+  "sub": "Cheap AI, fake skills<br>and a court that said no.",
+  "objs": [
+   "robot2",
+   "coin",
+   "cloud",
+   "bug",
+   "puzzle",
+   "shield_green"
+  ],
+  "theme": "ai"
+ },
+ "stories": [
+  {
+   "tag": "AI &times; SECURITY",
+   "pill": "Cheap, fast and clumsy",
+   "head": "Microsoft says an AI<br><strong>attack on banks cost</strong>",
+   "big": "ABOUT<br>$30",
+   "body": "An attacker pointed AI agents at <b>25 web addresses</b> of financial firms for nearly <b>five days</b>. Microsoft estimates the model bill at about $30. Some agents also blundered, like <b>emptying a merchant's wallet</b>.",
+   "why": "Attacks are cheap now. Patch the boring stuff.",
+   "note": "Microsoft doesn't say if the attacker broke in.",
+   "src": "Microsoft, The Next Web, Economic Times",
+   "art": "robot2+coin",
+   "theme": "ai",
+   "layout": "right"
+  },
+  {
+   "tag": "CLOUD",
+   "pill": "Calls to incident team surge",
+   "head": "Cloudflare's response<br><strong>team says calls rose</strong>",
+   "big": "3,000%",
+   "bigsize": 120,
+   "body": "Cloudflare says calls to its <b>REACT</b> incident team are up about 3,000% since 1 Dec, as attackers use <b>autonomous AI tools</b>. They hit weak spots first: <b>staging, dev and test sites</b>.",
+   "why": "Treat non-production like production.",
+   "note": "Cloudflare hasn't shared absolute call counts.",
+   "src": "Cloudflare, TechCrunch, Firstpost",
+   "art": "cloud+shield",
+   "theme": "cloud",
+   "layout": "flip"
+  },
+  {
+   "tag": "SUPPLY CHAIN",
+   "pill": "Malware posing as skills",
+   "head": "Fake AI agent skills<br><strong>topped a skills list:</strong>",
+   "big": "8,000+<br>SKILLS",
+   "bigsize": 112,
+   "body": "JFrog found <b>8,000+ malicious skills</b> on skills.sh that drop a <b>Windows infostealer</b>. The operator faked popularity to rank on the Hot list. Vercel delisted them; JFrog says new ones stopped appearing by 24 Dec.",
+   "why": "Vet a skill before your agent runs it.",
+   "note": "Anyone who installed one may still be infected.",
+   "src": "JFrog, StepSecurity",
+   "art": "puzzle+bug",
+   "theme": "night",
+   "layout": "right"
+  },
+  {
+   "tag": "ZERO-DAY",
+   "pill": "Exploited before the fix",
+   "head": "ServiceNow's AI<br><strong>Platform had a</strong>",
+   "big": "9.3<br>ZERO-DAY",
+   "bigsize": 112,
+   "body": "<b>CVE-2026-138442</b> lets an unauthenticated attacker escape a script sandbox and run code. ServiceNow saw <b>limited exploitation</b> before its fix and told affected customers directly.",
+   "why": "Self-hosted? Apply ServiceNow's fixes now.",
+   "note": "Rated 9.3 on CVSS 4.0.",
+   "src": "ServiceNow, Cloud Security Alliance",
+   "art": "robot+bug",
+   "theme": "vuln",
+   "layout": "flip"
+  },
+  {
+   "tag": "PRIVACY",
+   "pill": "Interim ruling; Meta will appeal",
+   "head": "A Dutch court halts<br><strong>sales of Meta's</strong>",
+   "big": "SMART<br>GLASSES",
+   "bigsize": 112,
+   "body": "Amsterdam judges say covert filming is too easy. Meta faces <b>&euro;100,000 a day</b> in fines from 18 Jan, capped at <b>&euro;10M</b>, and can't use Dutch residents' recordings to train AI without a legal basis.",
+   "why": "Cameras you wear are now a privacy fight.",
+   "note": "Owners keep the glasses they already have.",
+   "src": "Reuters, AFP, The Next Web",
+   "art": "doc+shield_green",
+   "theme": "privacy",
+   "layout": "right"
+  },
+  {
+   "tag": "INDIA &middot; FRAUD",
+   "pill": "Reported to Parliament",
+   "head": "UPI fraud in 8 months<br><strong>already beats last year:</strong>",
+   "big": "&#8377;1,701<br>CRORE",
+   "bigsize": 112,
+   "body": "The government told the Lok Sabha that <b>19.45 lakh</b> UPI fraud cases were reported from April to November, worth <b>&#8377;1,701.29 crore</b>. All of FY26 was about &#8377;1,300 crore across 17.25 lakh cases.",
+   "why": "Never share a UPI PIN or approve unknown requests.",
+   "note": "Figures are reported cases, April to November.",
+   "src": "Business Standard, Indian Express, Moneycontrol",
+   "art": "mail+coin",
+   "theme": "money",
+   "layout": "flip"
+  }
+ ],
+ "post": {
+  "hook": "Merry Christmas 🎄 One AI-run attack campaign cost about $30. Here's what mattered in security today 👇",
+  "lines": [
+   "Microsoft: an AI-run attack on 25 financial targets cost about $30 in model fees",
+   "Cloudflare says incident-response calls are up ~3,000% since 1 Dec as AI tools spread",
+   "JFrog: 8,000+ fake agent skills on skills.sh dropped a Windows infostealer",
+   "ServiceNow AI Platform zero-day (CVSS 9.3) was exploited before the fix",
+   "Dutch court halts Meta smart-glasses sales over covert-filming privacy risks",
+   "India: UPI fraud hits ₹1,701 crore in 8 months of FY27, per Lok Sabha data"
+  ],
+  "closer": "Save this and share it with whoever installs agent skills on your team. 🔐",
+  "hashtags": [
+   "cybersecurity",
+   "infosec",
+   "technews",
+   "ainews",
+   "databreach",
+   "cyberattack",
+   "aisecurity",
+   "zeroday",
+   "servicenow",
+   "cloudflare",
+   "microsoft",
+   "meta",
+   "smartglasses",
+   "privacy",
+   "upifraud",
+   "indiacyber",
+   "securitynews",
+   "bytenbreach",
+   "supplychainsecurity",
+   "cloudsecurity"
+  ]
+ },
+ "end": {
+  "h1": "AI made attacks cheap.",
+  "h2": "Make yours costly.",
+  "lead": "Four habits from today's news:",
+  "checks": [
+   "Vet agent skills before installing",
+   "Patch ServiceNow fast",
+   "Secure staging like production",
+   "Never share your UPI PIN"
+  ],
+  "cta": "Follow @theabsolutecorporation"
+ }
+}

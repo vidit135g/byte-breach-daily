@@ -1,0 +1,21 @@
+{
+  "slides": [
+    "slide_01.jpg",
+    "slide_02.jpg",
+    "slide_03.jpg",
+    "slide_04.jpg",
+    "slide_05.jpg",
+    "slide_06.jpg",
+    "slide_07.jpg",
+    "slide_08.jpg"
+  ],
+  "caption": "Merry Christmas 🎄 One AI-run attack campaign cost about $30. Here's what mattered in security today 👇\n\n01 Microsoft: an AI-run attack on 25 financial targets cost about $30 in model fees\n02 Cloudflare says incident-response calls are up ~3,000% since 1 Dec as AI tools spread\n03 JFrog: 8,000+ fake agent skills on skills.sh dropped a Windows infostealer\n04 ServiceNow AI Platform zero-day (CVSS 9.3) was exploited before the fix\n05 Dutch court halts Meta smart-glasses sales over covert-filming privacy risks\n06 India: UPI fraud hits ₹1,701 crore in 8 months of FY27, per Lok Sabha data\n\nSave this and share it with whoever installs agent skills on your team. 🔐\n\nFollow @theabsolutecorporation for daily security & AI news. No fluff, just the signal.\n\n📱 Also try our SecureAware app (free on Google Play): sourced security news and scam-safety guides.\n\nSources: Microsoft, The Next Web, Economic Times, Cloudflare, TechCrunch, Firstpost, JFrog, StepSecurity, ServiceNow, Cloud Security Alliance, Reuters, AFP, Business Standard, Indian Express, Moneycontrol\n\n#cybersecurity #infosec #technews #ainews #databreach #cyberattack #aisecurity #zeroday #servicenow #cloudflare #microsoft #meta #smartglasses #privacy #upifraud #indiacyber #securitynews #bytenbreach #supplychainsecurity #cloudsecurity",
+  "stories": [
+    "Microsoft says an AI attack on banks cost",
+    "Cloudflare's response team says calls rose",
+    "Fake AI agent skills topped a skills list:",
+    "ServiceNow's AI Platform had a",
+    "A Dutch court halts sales of Meta's",
+    "UPI fraud in 8 months already beats last year:"
+  ]
+}
