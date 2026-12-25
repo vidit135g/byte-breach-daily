@@ -1,0 +1,199 @@
+{
+ "id": "capital-one",
+ "title": "The cloud firewall that let a stranger in",
+ "tone": "blue",
+ "caption": "One cloud setting was wrong. Data on about 106 million people walked out.\n\nCapital One, 2019: about 100 million people in the United States and 6 million in Canada were affected. The bank was fined $80 million by a US regulator and later agreed to a $190 million class action settlement.\n\nThe lesson: check your cloud settings and give every system only the access it needs.\n\nTrue stories, told in cartoons. Follow @theabsolutecorporation\n\n#cybersecurity #cloudsecurity #databreach #infosec #aws #capitalone #cyberawareness #security",
+ "sources": [
+  "https://www.capitalone.com/digital/facts2019/",
+  "https://www.justice.gov/usao-wdwa/united-states-v-paige-thompson",
+  "https://www.justice.gov/usao-wdwa/pr/former-hacker-sentenced-stealing-computer-power-mine-cryptocurrency-and-stealing",
+  "https://www.occ.gov/news-issuances/news-releases/2020/nr-occ-2020-101.html",
+  "https://www.reuters.com/article/business/capital-one-to-pay-80-million-fine-after-data-breach-idUSKCN2522D8/",
+  "https://www.law360.com/cases/5d9f6cdab5c60609266cfa03/articles"
+ ],
+ "beats": [
+  {
+   "say": "One wrong setting in the cloud opened the door to a giant American bank.",
+   "scenes": [
+    {
+     "type": "title",
+     "icon": "shield",
+     "lines": [
+      "ONE WRONG",
+      "CLOUD SETTING"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Capital One held details from credit card applications going back to two thousand and five.",
+   "scenes": [
+    {
+     "type": "card",
+     "title": "CARD APPLICATION",
+     "lines": [
+      "Name and address",
+      "Date of birth",
+      "Self reported income",
+      "Kept since 2005"
+     ],
+     "highlight": 3,
+     "button": "SUBMIT"
+    }
+   ]
+  },
+  {
+   "say": "The weak point was a web application firewall that was not set up correctly.",
+   "scenes": [
+    {
+     "type": "alarm",
+     "text": "FIREWALL MISCONFIGURED"
+    }
+   ]
+  },
+  {
+   "say": "A former tech company engineer was scanning cloud accounts, looking for exactly that kind of mistake.",
+   "scenes": [
+    {
+     "type": "character",
+     "room": "lair",
+     "who": "hacker",
+     "mood": "smirk",
+     "pose": "folded",
+     "screen": "code",
+     "sign": "SCANNING"
+    }
+   ]
+  },
+  {
+   "say": "In March 2019, the intruder got through and copied the data.",
+   "scenes": [
+    {
+     "type": "calendar",
+     "month": "MARCH",
+     "day": 22,
+     "year": 2019,
+     "note": "DATA COPIED"
+    }
+   ]
+  },
+  {
+   "say": "About one hundred million people in the United States, and six million in Canada, were affected.",
+   "scenes": [
+    {
+     "type": "bars",
+     "title": "PEOPLE AFFECTED",
+     "items": [
+      {
+       "label": "USA",
+       "value": 100,
+       "display": "100M"
+      },
+      {
+       "label": "CANADA",
+       "value": 6,
+       "display": "6M"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "For some, it included Social Security numbers, about one hundred and forty thousand of them.",
+   "scenes": [
+    {
+     "type": "counter",
+     "value": 140000,
+     "label": "US SOCIAL SECURITY NUMBERS",
+     "pills": [
+      "80,000 BANK ACCOUNT NUMBERS"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Four months later, an outsider tipped off the bank. The stolen data was being talked about online.",
+   "scenes": [
+    {
+     "type": "character",
+     "room": "office",
+     "who": "analyst",
+     "mood": "shock",
+     "pose": "point",
+     "screen": "warning",
+     "sign": "NEW TIP"
+    }
+   ]
+  },
+  {
+   "say": "The bank confirmed it, called the FBI, and the intruder was arrested, then later convicted.",
+   "scenes": [
+    {
+     "type": "stamp",
+     "title": "CASE STATUS",
+     "word": "CONVICTED"
+    }
+   ]
+  },
+  {
+   "say": "A US regulator fined the bank eighty million dollars for weak cloud risk checks.",
+   "scenes": [
+    {
+     "type": "counter",
+     "value": 80,
+     "suffix": "M",
+     "prefix": "$",
+     "label": "REGULATOR FINE",
+     "rain": "money"
+    }
+   ]
+  },
+  {
+   "say": "It also agreed to a one hundred and ninety million dollar class action settlement.",
+   "scenes": [
+    {
+     "type": "card",
+     "title": "CLASS ACTION",
+     "lines": [
+      "Settlement: $190 million",
+      "Claims from customers",
+      "Liability: denied"
+     ],
+     "highlight": 0,
+     "button": "SETTLED"
+    }
+   ]
+  },
+  {
+   "say": "The fix? Check your cloud settings often, and give each system only the access it truly needs.",
+   "scenes": [
+    {
+     "type": "checklist",
+     "title": "THE FIX",
+     "items": [
+      {
+       "text": "REVIEW CLOUD SETTINGS",
+       "ok": true
+      },
+      {
+       "text": "LIMIT ACCESS",
+       "ok": true
+      },
+      {
+       "text": "WATCH FOR BIG DOWNLOADS",
+       "ok": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Follow for more security disasters.",
+   "scenes": [
+    {
+     "type": "outro"
+    }
+   ]
+  }
+ ]
+}
