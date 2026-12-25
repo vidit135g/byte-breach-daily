@@ -1,0 +1,195 @@
+{
+ "id": "india-bank-cyber",
+ "title": "Two Indian banks report cyber incidents",
+ "caption": "On December 24, Bank of India and CSB Bank both told the stock exchanges about cyber incidents.\n\nBank of India says credentials of a few customers are suspected to be compromised, and it paused fund transfers and beneficiary additions as a precaution. CSB Bank found unauthorised transactions in certain customer accounts and says the services it suspended have been restored.\n\nCheck your recent transactions. Report cyber fraud on 1930.\n\nSource: Bank of India and CSB Bank filings on BSE, Business Standard, The Week, The Sunday Guardian.\nMap: svg-maps.com, CC BY 4.0.\n\nFollow @theabsolutecorporation\n\n#cybersecurity #india #banking #bankofindia #csbbank #cyberattack #onlinesafety #technews",
+ "sources": [
+  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a8aa1535-fd51-4fc2-9651-989ffd36f43d.pdf",
+  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/2b326275-3b10-4dc3-bf73-974688d7f6fa.pdf",
+  "https://www.business-standard.com/industry/banking/csb-bank-detects-unauthorised-transactions-in-suspected-cyber-incident-126122401112_1.html",
+  "https://www.theweek.in/news/biz-tech/2026/12/25/bank-of-india-cyber-incident-digital-banking-outage.html",
+  "https://sundayguardianlive.com/india/bank-cyberattack-alert-bank-of-india-suspends-digital-services-csb-bank-reports-unauthorised-transactions-9254-crore-fraud-and-suspicious-logins-what-is-happening-inside-indias-banking-system-340722/",
+  "https://en.wikipedia.org/wiki/Bank_of_India"
+ ],
+ "beats": [
+  {
+   "say": "Two Indian banks reported cyber incidents on the very same day.",
+   "scene": {
+    "type": "hook",
+    "headline": "TWO BANKS, ONE CYBER SCARE",
+    "punch": "Both filed on Christmas Eve",
+    "character": {
+     "who": "analyst",
+     "mood": "focus",
+     "pose": "folded",
+     "room": "office"
+    }
+   }
+  },
+  {
+   "say": "On December twenty fourth, Bank of India and CSB Bank both told the stock exchanges.",
+   "scene": {
+    "type": "date",
+    "day": "24",
+    "month": "DECEMBER"
+   },
+   "show": "On December 24, Bank of India and CSB Bank both told the stock exchanges."
+  },
+  {
+   "say": "One is headquartered in Mumbai. The other is based in Kerala.",
+   "scene": {
+    "type": "map",
+    "theme": "char",
+    "title": "Two banks, one day",
+    "marks": [
+     {
+      "state": "mh",
+      "label": "Bank of India"
+     },
+     {
+      "state": "kl",
+      "label": "CSB Bank"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Bank of India says it detected an attempted cyber incident in the transaction flow of its app platform.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "tan",
+    "tags": [
+     {
+      "small": "Bank of India",
+      "text": "cyber attempt"
+     },
+     {
+      "small": "in the",
+      "text": "transaction flow",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "It suspects the login details of a few customers were compromised.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "green",
+    "tags": [
+     {
+      "small": "suspected compromised",
+      "text": "login details"
+     },
+     {
+      "small": "affecting",
+      "text": "a few customers",
+      "style": "dark"
+     }
+    ]
+   },
+   "show": "It suspects the login credentials of a few customers were compromised."
+  },
+  {
+   "say": "As a precaution, it paused fund transfers and adding new payees, on both internet and mobile banking.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "white",
+    "tags": [
+     {
+      "small": "paused",
+      "text": "fund transfers"
+     },
+     {
+      "small": "paused",
+      "text": "new payees",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "CSB Bank reports more. It found unauthorised transactions in certain customer accounts, and suspects a cyber incident.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {
+      "small": "CSB Bank",
+      "text": "unauthorised"
+     },
+     {
+      "small": "in some accounts",
+      "text": "transactions",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "It suspended some digital services too, and says they have since been restored.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "gold",
+    "tags": [
+     {
+      "small": "CSB says",
+      "text": "services restored"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Both banks say they have taken steps to safeguard affected customers, and say there is no material impact on them.",
+   "scene": {
+    "type": "network",
+    "theme": "green",
+    "word": "protect"
+   }
+  },
+  {
+   "say": "Neither filing says how many customers were affected, or how much money was involved.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "tan",
+    "tags": [
+     {
+      "small": "not disclosed",
+      "text": "how many?"
+     },
+     {
+      "small": "not disclosed",
+      "text": "how much?",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "So check your recent transactions. Spot one that isn't yours? Call your bank, and the cyber fraud helpline, one nine three zero.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {
+      "small": "check",
+      "text": "your statement"
+     },
+     {
+      "small": "cyber fraud helpline",
+      "text": "1930",
+      "style": "yellow"
+     }
+    ]
+   },
+   "show": "So check your recent transactions. Spot one that isn't yours? Call your bank, and the cyber fraud helpline, 1930."
+  },
+  {
+   "say": "And switch on alerts for every transaction.",
+   "scene": {
+    "type": "closer",
+    "line": "Switch on alerts for every transaction.",
+    "tag": "STAY ALERT"
+   }
+  }
+ ]
+}
