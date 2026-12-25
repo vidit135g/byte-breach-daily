@@ -1,0 +1,163 @@
+{
+ "id": "anacron-backdoor",
+ "title": "Backdoor found in Linux's anacron package",
+ "caption": "Google Security has reported a backdoor in anacron, the Linux tool that runs scheduled jobs. It entered Debian's package in December 2025, disguised as a bug fix, and could run a hidden file as root.\n\nAffected: anacron 2.3-46 to 2.3-53. Debian's fix is 2.3-53.1. Debian stable and Ubuntu 26.04 LTS are not affected; Ubuntu 26.10 and Kali rolling were reported affected, so check your distro's notice.\n\nWho planted it, and whether it was ever used, is not known.\n\nSource: Google Security's report on oss-security, The Hacker News, SecurityOnline.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#cybersecurity #linux #debian #ubuntu #backdoor #supplychain #infosec #technews",
+ "sources": [
+  "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+  "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+  "https://securityonline.info/anacron-backdoor-debian-ubuntu/"
+ ],
+ "beats": [
+  {
+   "say": "A backdoor sat inside a Linux package for about a year.",
+   "scene": {
+    "type": "hook",
+    "headline": "BACKDOOR IN LINUX",
+    "punch": "It hid for about a year",
+    "character": {
+     "who": "analyst",
+     "mood": "focus",
+     "pose": "folded",
+     "room": "office"
+    }
+   }
+  },
+  {
+   "say": "On December twenty fourth, Google Security reported it publicly.",
+   "scene": {
+    "type": "date",
+    "day": "24",
+    "month": "DECEMBER"
+   },
+   "show": "On December 24, Google Security reported it publicly."
+  },
+  {
+   "say": "The package is anacron, a tool that runs scheduled jobs, in Debian and Ubuntu.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "gold",
+    "tags": [
+     {
+      "small": "package",
+      "text": "anacron"
+     },
+     {
+      "small": "runs",
+      "text": "scheduled jobs",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The code arrived in December twenty twenty five, dressed up as a bug fix.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "green",
+    "tags": [
+     {
+      "small": "December 2025",
+      "text": "a bug fix?"
+     },
+     {
+      "small": "really",
+      "text": "a backdoor",
+      "style": "yellow"
+     }
+    ]
+   },
+   "show": "The code arrived in December 2025, dressed up as a bug fix."
+  },
+  {
+   "say": "It could run a hidden file as root, the most powerful account, and keep that job out of the logs.",
+   "scene": {
+    "type": "network",
+    "theme": "char",
+    "word": "root"
+   }
+  },
+  {
+   "say": "Affected versions run from two point three dash forty six to dash fifty three.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "white",
+    "tags": [
+     {
+      "small": "affected",
+      "text": "2.3-46"
+     },
+     {
+      "small": "up to",
+      "text": "2.3-53",
+      "style": "yellow"
+     }
+    ]
+   },
+   "show": "Affected versions: anacron 2.3-46 to 2.3-53."
+  },
+  {
+   "say": "Debian has fixed it in two point three dash fifty three point one.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "tan",
+    "tags": [
+     {
+      "small": "Debian fix",
+      "text": "2.3-53.1",
+      "style": "dark"
+     }
+    ]
+   },
+   "show": "Debian has fixed it in 2.3-53.1."
+  },
+  {
+   "say": "Debian stable and Ubuntu's latest long term release are not affected, but Ubuntu twenty six point ten is.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {
+      "small": "not affected",
+      "text": "Debian stable"
+     },
+     {
+      "small": "not affected",
+      "text": "Ubuntu 26.04 LTS"
+     },
+     {
+      "small": "affected",
+      "text": "Ubuntu 26.10",
+      "style": "yellow"
+     }
+    ]
+   },
+   "show": "Debian stable and Ubuntu 26.04 LTS are not affected, but Ubuntu 26.10 is."
+  },
+  {
+   "say": "Who planted it, and whether anyone used it, is still unknown.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "green",
+    "tags": [
+     {
+      "small": "who did it",
+      "text": "unknown"
+     },
+     {
+      "small": "was it used",
+      "text": "unknown",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "So check your anacron version today, and update as soon as your distro ships the fix.",
+   "scene": {
+    "type": "closer",
+    "line": "Check your anacron version today.",
+    "tag": "LINUX"
+   }
+  }
+ ]
+}
