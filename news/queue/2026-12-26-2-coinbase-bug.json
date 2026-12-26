@@ -1,0 +1,145 @@
+{
+ "id": "coinbase-deposit-bug",
+ "title": "Coinbase's Christmas Day exploit",
+ "caption": "Coinbase says a bug in its deposit processing was exploited on Christmas Day to take a small amount of the company's own cash. It says customer funds were not affected, its systems and accounts were not accessed, and the bug is patched.\n\nThe company has not given a figure. Blockchain tracker Lookonchain estimates about $85.6 million, which Coinbase has not confirmed.\n\nSource: Coinbase posts on X, The Hacker News, Security Affairs.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#cybersecurity #coinbase #crypto #infosec #cybernews #appsec #fintech #technews",
+ "sources": [
+  "https://x.com/JLunglhofer/status/2136448524996812950",
+  "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+  "https://securityaffairs.com/206468/cyber-crime/attackers-exploit-coinbase-software-flaw-to-steal-85-million.html"
+ ],
+ "beats": [
+  {
+   "say": "Someone took money from Coinbase on Christmas Day. It was the company's own.",
+   "scene": {
+    "type": "hook",
+    "headline": "COINBASE HIT ON CHRISTMAS",
+    "punch": "A bug, and company cash gone",
+    "character": {
+     "who": "analyst",
+     "mood": "focus",
+     "pose": "folded",
+     "room": "office"
+    }
+   }
+  },
+  {
+   "say": "On December twenty fifth, the crypto exchange said it had detected a bug in its deposit processing.",
+   "show": "On December 25, the crypto exchange said it had detected a bug in its deposit processing.",
+   "scene": {
+    "type": "date",
+    "day": "25",
+    "month": "DECEMBER"
+   }
+  },
+  {
+   "say": "That bug was exploited to take what Coinbase calls a small amount of its corporate cash.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {
+      "small": "Coinbase calls it",
+      "text": "a small amount"
+     },
+     {
+      "small": "taken from",
+      "text": "company cash",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The company says customer funds were not affected, and its systems and accounts were not accessed.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "green",
+    "tags": [
+     {
+      "small": "customer funds",
+      "text": "not affected"
+     },
+     {
+      "small": "accounts",
+      "text": "not accessed",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Coinbase has not given a figure. The blockchain tracker Lookonchain estimates about eighty five point six million dollars.",
+   "show": "Coinbase has not given a figure. The blockchain tracker Lookonchain estimates about $85.6 million.",
+   "scene": {
+    "type": "counter",
+    "theme": "tan",
+    "kicker": "LOOKONCHAIN ESTIMATE",
+    "value": 85.6,
+    "decimals": 1,
+    "prefix": "$",
+    "suffix": "million",
+    "label": "not confirmed"
+   }
+  },
+  {
+   "say": "It says the money has been swapped into ether and DAI, two other kinds of crypto.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "gold",
+    "tags": [
+     {
+      "small": "tracker reports",
+      "text": "42,454 ETH"
+     },
+     {
+      "small": "and",
+      "text": "18.68M DAI",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Coinbase has not confirmed that those transfers are linked to its bug.",
+   "scene": {
+    "type": "network",
+    "theme": "char",
+    "word": "linked?"
+   }
+  },
+  {
+   "say": "It says the bug is patched, and it is pursuing those responsible and working to recover the funds.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "white",
+    "tags": [
+     {
+      "small": "the bug",
+      "text": "patched"
+     },
+     {
+      "small": "the funds",
+      "text": "being chased",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "A platform can lose money through a bug, even when no customer account is touched.",
+   "scene": {
+    "type": "network",
+    "theme": "green",
+    "word": "logic"
+   }
+  },
+  {
+   "say": "So test the money logic, not only the locks.",
+   "scene": {
+    "type": "closer",
+    "line": "Test the money logic, not only the locks.",
+    "tag": "COINBASE"
+   }
+  }
+ ]
+}
