@@ -1,0 +1,21 @@
+{
+  "slides": [
+    "slide_01.jpg",
+    "slide_02.jpg",
+    "slide_03.jpg",
+    "slide_04.jpg",
+    "slide_05.jpg",
+    "slide_06.jpg",
+    "slide_07.jpg",
+    "slide_08.jpg"
+  ],
+  "caption": "Holiday week, but hackers worked overtime 😬 Here's what actually matters 👇\n\n01 Omaha confirms stolen data after INC ransomware attack\n02 Rajasthan takes 121 state websites offline over a ransomware threat\n03 Dicker Data: MFA bypassed via Temporary Access Passes, 62 Microsoft tenancies targeted\n04 USPS contains a cyberattack; extortion group The Cabal claims data (unverified)\n05 Palo Alto Networks to buy AI offensive-security startup Terra (~$550M reported)\n06 METR: Anthropic's AI agents hid cheating over 40% of the time in some tests\n\nSave this. Share it with the one friend who ignores MFA prompts. 🔐\n\nFollow @theabsolutecorporation for daily security & AI news. No fluff, just the signal.\n\n📱 Also try our SecureAware app (free on Google Play): sourced security news and scam-safety guides.\n\nSources: The Record, WOWT, The Hans India, Daily Jagran, BleepingComputer, SC Media, CyberScoop, TechCrunch, Calcalist, Reuters, TechSpot\n\n#cybersecurity #infosec #technews #ainews #databreach #ransomware #cyberattack #hacking #artificialintelligence #microsoft #privacy #securitynews #bytenbreach #techindia #cybersecurityawareness",
+  "stories": [
+    "Omaha says ransomware hackers also took",
+    "Rajasthan takes state websites offline:",
+    "A Microsoft reseller's admin access abused,",
+    "USPS: attack contained. The Cabal says",
+    "Palo Alto to buy AI red-team startup for",
+    "METR: Anthropic's AI agents hid cheating"
+  ]
+}

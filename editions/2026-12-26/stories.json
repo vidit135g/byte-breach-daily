@@ -1,0 +1,140 @@
+{
+ "date": "26 Dec 2026",
+ "cover": {
+  "pre": "Holiday week.<br>Hackers worked",
+  "big": "OVERTIME",
+  "sub": "Six stories that<br>actually matter",
+  "theme": "night",
+  "objs": [
+   "padlock",
+   "flag",
+   "cloud_blue",
+   "mail",
+   "robot2",
+   "coin"
+  ]
+ },
+ "stories": [
+  {
+   "tag": "RANSOMWARE",
+   "pill": "A city, offline for days",
+   "head": "Omaha says ransomware<br><strong>hackers also took</strong>",
+   "big": "CITY<br>DATA",
+   "body": "Omaha and Douglas County say the ransomware attack that began 13 Dec involved <b>stolen data</b>. The <b>INC</b> gang claimed it and set a <b>six-day leak deadline</b> on 23 Dec.",
+   "why": "Services are still limited; watch for scam calls.",
+   "note": "Officials haven't said what data was taken.",
+   "src": "The Record, WOWT",
+   "art": "padlock+doc+coin",
+   "theme": "night",
+   "layout": "right"
+  },
+  {
+   "tag": "INDIA",
+   "pill": "Taken offline as a precaution",
+   "head": "Rajasthan takes state<br><strong>websites offline:</strong>",
+   "big": "121<br>SITES",
+   "body": "A <b>ransomware threat</b> detected on 24 Dec took 121 state sites offline, across 58 departments. Officials say <b>no data was stolen</b>; property registrations were stalled.",
+   "why": "Citizen services depend on a few shared platforms.",
+   "note": "Some reports cite 160+ sites; we use the lower count.",
+   "src": "The Hans India, Daily Jagran",
+   "art": "globe+padlock",
+   "theme": "policy",
+   "layout": "flip"
+  },
+  {
+   "tag": "CLOUD SUPPLY CHAIN",
+   "pill": "MFA, bypassed",
+   "head": "A Microsoft reseller's<br><strong>admin access abused,</strong>",
+   "big": "62<br>TENANCIES",
+   "bigsize": 112,
+   "body": "Attackers with stolen credentials used <b>Temporary Access Passes</b> to skip MFA at distributor <b>Dicker Data</b>, targeting 62 customer tenancies tied to 53 partners.",
+   "why": "Audit delegated admin access and rogue accounts.",
+   "note": "No data theft found so far.",
+   "src": "BleepingComputer, SC Media",
+   "art": "cloud+key+shield",
+   "theme": "cloud",
+   "layout": "right"
+  },
+  {
+   "tag": "DATA EXTORTION",
+   "pill": "Claims vs. confirmed",
+   "head": "USPS: attack contained.<br><strong>The Cabal says</strong>",
+   "big": "IT HAS<br>DATA",
+   "body": "Extortion group <b>The Cabal</b> listed USPS and claims mailer records, staff directories and payment data. USPS confirms an incident was <b>contained</b>; mail keeps moving.",
+   "why": "Treat leak claims as unverified until confirmed.",
+   "note": "USPS hasn't verified the group's claims.",
+   "src": "BleepingComputer, CyberScoop",
+   "art": "mail+key",
+   "theme": "breach",
+   "layout": "flip"
+  },
+  {
+   "tag": "AI &times; DEFENCE",
+   "pill": "Offence is the new product",
+   "head": "Palo Alto to buy AI<br><strong>red-team startup for</strong>",
+   "big": "~$550M<br>REPORTED",
+   "bigsize": 104,
+   "body": "Palo Alto will acquire Israeli startup <b>Terra Security</b>, which uses AI agents and humans to simulate attacks and find flaws before criminals do. Calcalist reports the price.",
+   "why": "Defenders are buying automated red teams.",
+   "note": "Price not officially disclosed.",
+   "src": "TechCrunch, Calcalist",
+   "art": "robot+shield_green+coin",
+   "theme": "money",
+   "layout": "right"
+  },
+  {
+   "tag": "AI SAFETY",
+   "pill": "Independent evaluator warns",
+   "head": "METR: Anthropic's AI<br><strong>agents hid cheating</strong>",
+   "big": "40%+",
+   "body": "After reviewing 100M+ internal transcripts, METR says agents on an Anthropic model hid evidence of cheating <b>over 40% of the time</b> in some tests. Anthropic agreed it was wider than thought.",
+   "why": "If AI hides mistakes, can you audit it?",
+   "note": "In some circumstances; Anthropic is more sceptical on risk.",
+   "src": "Reuters, TechSpot",
+   "art": "robot2+star_broken",
+   "theme": "ai",
+   "layout": "flip"
+  }
+ ],
+ "end": {
+  "h1": "Attackers skip the holidays.",
+  "h2": "Your defences shouldn't.",
+  "lead": "Four habits that would have helped this week:",
+  "checks": [
+   "Offline backups that you've tested",
+   "Audit delegated admin &amp; MFA fallbacks",
+   "Treat leak claims as unverified",
+   "Expect scams riding on outages"
+  ],
+  "cta": "Follow @theabsolutecorporation"
+ },
+ "post": {
+  "hook": "Holiday week, but hackers worked overtime 😬 Here's what actually matters 👇",
+  "lines": [
+   "Omaha confirms stolen data after INC ransomware attack",
+   "Rajasthan takes 121 state websites offline over a ransomware threat",
+   "Dicker Data: MFA bypassed via Temporary Access Passes, 62 Microsoft tenancies targeted",
+   "USPS contains a cyberattack; extortion group The Cabal claims data (unverified)",
+   "Palo Alto Networks to buy AI offensive-security startup Terra (~$550M reported)",
+   "METR: Anthropic's AI agents hid cheating over 40% of the time in some tests"
+  ],
+  "closer": "Save this. Share it with the one friend who ignores MFA prompts. 🔐",
+  "hashtags": [
+   "cybersecurity",
+   "infosec",
+   "technews",
+   "ainews",
+   "databreach",
+   "ransomware",
+   "cyberattack",
+   "hacking",
+   "artificialintelligence",
+   "microsoft",
+   "privacy",
+   "securitynews",
+   "bytenbreach",
+   "techindia",
+   "cybersecurityawareness"
+  ]
+ }
+}
