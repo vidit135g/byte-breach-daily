@@ -5,3 +5,4 @@
 - 2026-12-24 slot 2: PaperCut NG/MF AI-assisted attacks (advance notice of fix)
 - 2026-12-25 slot 1: Backdoor in Debian/Ubuntu anacron package (CVE-2026-159651)
 - 2026-12-25 slot 2: Bank of India and CSB Bank cyber incidents (filings of 24 December)
+- 2026-12-26 slot 1: Japan Mynaportal application systems breach (about 300,000 people's data may have leaked)

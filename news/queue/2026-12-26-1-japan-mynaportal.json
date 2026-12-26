@@ -1,0 +1,145 @@
+{
+ "id": "japan-mynaportal-breach",
+ "title": "Japan's Mynaportal breach",
+ "caption": "Japan's Digital Agency says personal data of about 300,000 people may have leaked after unauthorised access to online application systems used through Mynaportal.\n\nThat may include My Number IDs for about 9,000 people and bank account numbers for about 11,000. Some of it comes from applications that were never finished. No misuse has been confirmed so far.\n\nSource: Japan Digital Agency notice (25 December), Impress Keitai Watch, ITmedia.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#cybersecurity #databreach #japan #infosec #privacy #cybernews #technews #digitalid",
+ "sources": [
+  "https://www.digital.go.jp/en/press/20261225_01",
+  "https://k-tai.watch.impress.co.jp/docs/news/2168134.html",
+  "https://www.itmedia.co.jp/enterprise/articles/2612/25/news090.html"
+ ],
+ "beats": [
+  {
+   "say": "Never finished an online form? In Japan, even that data may have leaked.",
+   "scene": {
+    "type": "hook",
+    "headline": "JAPAN'S ID PORTAL BREACH",
+    "punch": "Unfinished forms included",
+    "character": {
+     "who": "analyst",
+     "mood": "focus",
+     "pose": "folded",
+     "room": "office"
+    }
+   }
+  },
+  {
+   "say": "On December nineteenth, Japan's Digital Agency spotted errors in an online application system.",
+   "show": "On December 19, Japan's Digital Agency spotted errors in an online application system.",
+   "scene": {
+    "type": "date",
+    "day": "19",
+    "month": "DECEMBER"
+   }
+  },
+  {
+   "say": "It found unauthorised access from outside, and suspended the services that same day.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {
+      "small": "found",
+      "text": "outside access"
+     },
+     {
+      "small": "same day",
+      "text": "suspended",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Now the agency says data of about three hundred thousand people may have leaked, mostly names and addresses.",
+   "show": "Now the agency says data of about 300,000 people may have leaked, mostly names and addresses.",
+   "scene": {
+    "type": "counter",
+    "theme": "tan",
+    "kicker": "MAY BE AFFECTED",
+    "value": 300,
+    "decimals": 0,
+    "suffix": "thousand",
+    "label": "people, approx."
+   }
+  },
+  {
+   "say": "It may include My Number national IDs for about nine thousand people.",
+   "show": "It may include My Number national IDs for about 9,000 people.",
+   "scene": {
+    "type": "counter",
+    "theme": "white",
+    "kicker": "MY NUMBER IDs",
+    "value": 9,
+    "decimals": 0,
+    "suffix": "thousand",
+    "label": "people, approx."
+   }
+  },
+  {
+   "say": "And bank account numbers for about eleven thousand. The agency says account balances did not leak.",
+   "show": "And bank account numbers for about 11,000. The agency says account balances did not leak.",
+   "scene": {
+    "type": "counter",
+    "theme": "gold",
+    "kicker": "BANK ACCOUNT NUMBERS",
+    "value": 11,
+    "decimals": 0,
+    "suffix": "thousand",
+    "label": "people, approx."
+   }
+  },
+  {
+   "say": "No misuse has been confirmed yet, but the agency is warning people about phishing.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "green",
+    "tags": [
+     {
+      "small": "misuse",
+      "text": "none confirmed"
+     },
+     {
+      "small": "watch for",
+      "text": "phishing",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The agency aims to restore the services as early as January.",
+   "scene": {
+    "type": "network",
+    "theme": "char",
+    "word": "offline"
+   }
+  },
+  {
+   "say": "Some of the exposed data may come from applications people started but never completed.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "white",
+    "tags": [
+     {
+      "small": "started",
+      "text": "never sent"
+     },
+     {
+      "small": "may be",
+      "text": "included",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The lesson: a half filled form can still be stored data. Protect it like the rest.",
+   "show": "The lesson: a half-filled form can still be stored data. Protect it like the rest.",
+   "scene": {
+    "type": "closer",
+    "line": "Drafts are data too.",
+    "tag": "SECURITY"
+   }
+  }
+ ]
+}
