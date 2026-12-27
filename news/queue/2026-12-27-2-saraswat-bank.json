@@ -1,0 +1,162 @@
+{
+ "id": "saraswat-bank",
+ "title": "Saraswat Bank takes digital banking offline",
+ "caption": "Saraswat Bank has temporarily put its retail and corporate mobile banking, internet banking and website on hold as a precaution, due to a cyber incident.\n\nThe bank says no customer account is impacted and that services will be restored shortly. Its post does not say what kind of incident it was or give a restoration time.\n\nBeware of anyone asking for your OTP or PIN to \"restore\" access. Report cyber fraud on 1930.\n\nSource: Saraswat Bank's post on X, The Financial Express, India Today.\nMap: svg-maps.com, CC BY 4.0.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#cybersecurity #saraswatbank #banking #india #cyberincident #onlinebanking #infosec #technews",
+ "sources": [
+  "https://x.com/SaraswatBank/status/2137081784768901266",
+  "https://www.financialexpress.com/business/banking-finance/saraswat-bank-customers-locked-out-of-digital-banking-after-cyber-incident-bank-responds/4420194/",
+  "https://www.indiatoday.in/technology/news/story/saraswat-bank-suspends-online-banking-after-cyber-incident-says-accounts-safe-3069443-2026-12-27"
+ ],
+ "beats": [
+  {
+   "say": "Another Indian bank has hit pause, after a cyber incident.",
+   "scene": {
+    "type": "hook",
+    "headline": "SARASWAT BANK GOES OFFLINE",
+    "punch": "Net and mobile banking on hold",
+    "character": {
+     "who": "analyst",
+     "mood": "focus",
+     "pose": "folded",
+     "room": "office"
+    }
+   }
+  },
+  {
+   "say": "Saraswat Bank, a cooperative lender based in Mumbai, announced it on December twenty seventh.",
+   "show": "Saraswat Bank, a cooperative lender based in Mumbai, announced it on December 27.",
+   "scene": {
+    "type": "map",
+    "theme": "char",
+    "title": "Saraswat Bank",
+    "marks": [
+     {
+      "state": "mh",
+      "label": "Mumbai"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Retail and corporate mobile banking and internet banking are temporarily on hold.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "tan",
+    "tags": [
+     {
+      "small": "on hold",
+      "text": "mobile banking"
+     },
+     {
+      "small": "on hold",
+      "text": "net banking",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The bank's website has been put on hold too.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "white",
+    "tags": [
+     {
+      "small": "also on hold",
+      "text": "the website",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The bank says it is a matter of precaution.",
+   "scene": {
+    "type": "network",
+    "theme": "green",
+    "word": "caution"
+   }
+  },
+  {
+   "say": "It also says no customer account is impacted.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "gold",
+    "tags": [
+     {
+      "small": "the bank says",
+      "text": "no account hit"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Services will be back shortly, it says, after steps to safeguard all channels. No exact time was given.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {
+      "small": "the bank says",
+      "text": "back shortly"
+     },
+     {
+      "small": "exact time",
+      "text": "not given",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "And its post does not say what kind of cyber incident this was.",
+   "scene": {
+    "type": "network",
+    "theme": "tan",
+    "word": "what?"
+   }
+  },
+  {
+   "say": "If you bank there, ignore anyone who asks for your O T P or PIN to restore your access.",
+   "show": "If you bank there, ignore anyone who asks for your OTP or PIN to restore your access.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "green",
+    "tags": [
+     {
+      "small": "never share",
+      "text": "your OTP"
+     },
+     {
+      "small": "never share",
+      "text": "your PIN",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Spot a transaction that isn't yours? Call your bank, and the cyber fraud helpline, one nine three zero.",
+   "show": "Spot a transaction that isn't yours? Call your bank, and the cyber fraud helpline, 1930.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "tan",
+    "tags": [
+     {
+      "small": "cyber fraud helpline",
+      "text": "1930",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Outages attract scammers. Stay sharp.",
+   "scene": {
+    "type": "closer",
+    "line": "Outages attract scammers. Stay sharp.",
+    "tag": "STAY ALERT"
+   }
+  }
+ ]
+}
