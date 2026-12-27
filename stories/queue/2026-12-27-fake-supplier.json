@@ -1,0 +1,29 @@
+{
+ "id": "fake-supplier",
+ "title": "The fake supplier that billed two tech giants",
+ "tone": "purple",
+ "caption": "A fake company. Fake invoices. Google and Facebook paid.\n\nBetween 2013 and 2015, Evaldas Rimasauskas posed as a real hardware supplier and got more than $120 million wired to accounts he controlled. He was sentenced to five years in prison in December 2019.\n\nThe lesson: confirm new bank details through a contact you already trust, before any money moves.\n\nTrue stories, told in cartoons. Follow @theabsolutecorporation\n\n#cybersecurity #phishing #infosec #bec #invoicefraud #socialengineering #cyberawareness #security",
+ "sources": [
+  "https://www.justice.gov/usao-sdny/pr/lithuanian-man-sentenced-5-years-prison-theft-over-120-million-fraudulent-business",
+  "https://www.securityweek.com/man-pleads-guilty-over-100m-bec-scheme-targeting-google-facebook",
+  "https://cyberscoop.com/facebook-google-scam-man-sentenced/",
+  "https://www.theregister.com/security/2019/12/20/five-years-in-the-clink-for-super-crook-who-scammed-google-facebook-out-of-120m-with-fake-tech-invoices/508091",
+  "https://www.cnbc.com/2017/04/27/facebook-and-google-were-victims-of-a-100-million-dollar-phishing-scam-fortune.html",
+  "https://9to5google.com/2017/04/28/google-facebook-quanta-scam-invoices-100m/"
+ ],
+ "beats": [
+  {"say": "Google and Facebook were tricked into paying a fake supplier more than one hundred million dollars.", "scenes": [{"type": "title", "icon": "mail", "lines": ["THE FAKE", "SUPPLIER"]}]},
+  {"say": "Both companies bought hardware from Quanta, a real manufacturer in Taiwan, and paid it huge bills.", "scenes": [{"type": "icon", "icon": "server", "label": "A REAL SUPPLIER", "tone": "blue"}]},
+  {"say": "The weak point was trust. A familiar name on an email or an invoice looked normal.", "scenes": [{"type": "card", "title": "INCOMING EMAIL", "lines": ["From: your supplier", "Subject: payment due", "Invoice: attached", "New account: please use"], "highlight": 3, "button": "PAY NOW"}]},
+  {"say": "A Lithuanian man, Evaldas Rimasauskas, set up a company in Latvia with the same name.", "scenes": [{"type": "character", "room": "lair", "who": "attacker", "mood": "smirk", "pose": "folded", "screen": "code", "sign": "COPYCAT"}]},
+  {"say": "Then came phishing emails, made to look like they were from the real supplier, asking for money to go to his accounts.", "scenes": [{"type": "alarm", "text": "PHISHING EMAIL"}]},
+  {"say": "The payments went out. The scheme ran from about two thousand thirteen to two thousand fifteen.", "scenes": [{"type": "character", "room": "office", "who": "manager", "mood": "smile", "pose": "rest", "screen": "none", "sign": "PAID"}]},
+  {"say": "Facebook sent about ninety nine million dollars. Google sent about twenty three million.", "scenes": [{"type": "bars", "title": "MONEY WIRED", "items": [{"label": "FACEBOOK", "value": 99, "display": "$99M"}, {"label": "GOOGLE", "value": 23, "display": "$23M"}]}]},
+  {"say": "The cash was moved through banks in several countries, backed by forged invoices and contracts.", "scenes": [{"type": "stamp", "title": "PAPERWORK", "word": "FORGED"}]},
+  {"say": "He was arrested in Lithuania in March two thousand seventeen, then sent to the United States.", "scenes": [{"type": "calendar", "month": "ARRESTED", "day": "MAR", "year": 2017, "note": "IN LITHUANIA"}]},
+  {"say": "He pleaded guilty, and in December two thousand nineteen, he was sentenced to five years in prison.", "scenes": [{"type": "stamp", "title": "COURT RESULT", "word": "5 YEARS"}]},
+  {"say": "Google said it got its money back. Facebook said it recovered most of it.", "scenes": [{"type": "card", "title": "MONEY BACK?", "lines": ["Google said: all of it", "Facebook said: most of it"]}]},
+  {"say": "The fix? Check any new bank details using a contact you already trust, before you pay.", "scenes": [{"type": "checklist", "title": "THE FIX", "items": [{"text": "CALL A KNOWN NUMBER", "ok": true}, {"text": "TWO PEOPLE APPROVE", "ok": true}, {"text": "CHECK THE SENDER", "ok": true}]}]},
+  {"say": "Follow for more security disasters.", "scenes": [{"type": "outro"}]}
+ ]
+}

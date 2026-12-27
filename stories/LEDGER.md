@@ -6,3 +6,4 @@
 - Colonial Pipeline (2021 ransomware via legacy VPN password)
 - Equifax (2017 breach via unpatched Apache Struts)
 - Capital One (2019 cloud breach via misconfigured web application firewall)
+- Google and Facebook (2013 to 2015 fake supplier invoice phishing)
