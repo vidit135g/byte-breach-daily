@@ -1,0 +1,141 @@
+{
+ "id": "nz-police-hack",
+ "title": "New Zealand police system hacked",
+ "caption": "New Zealand Police say suspicious activity was noticed on one of their externally provided systems on Christmas Eve. They believe the attack was stopped early, but that the attackers managed to retrieve some information. Police are still working to confirm this.\n\nPolice say core operational systems were not affected. RNZ reports it understands the system is an operational intelligence tool.\n\nSource: RNZ (via NZ Herald and Otago Daily Times), Bernama-Xinhua.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#cybersecurity #databreach #newzealand #infosec #cybernews #thirdpartyrisk #technews",
+ "sources": [
+  "https://www.nzherald.co.nz/nz/hackers-retrieve-information-in-attack-on-police-system/6V5TFIXEHVE63N6VXED6GZXBVM/",
+  "https://www.odt.co.nz/news/national/police-system-hacked-acbb2id4",
+  "https://www.freemalaysiatoday.com/category/world/2026/12/27/hackers-breach-new-zealand-police-system-access-data"
+ ],
+ "beats": [
+  {
+   "say": "Hackers got into a system used by New Zealand's police.",
+   "scene": {
+    "type": "hook",
+    "headline": "NZ POLICE SYSTEM HACKED",
+    "punch": "Some data may be gone",
+    "character": {
+     "who": "analyst",
+     "mood": "focus",
+     "pose": "folded",
+     "room": "office"
+    }
+   }
+  },
+  {
+   "say": "The suspicious activity was noticed on Christmas Eve, December twenty fourth.",
+   "show": "The suspicious activity was noticed on Christmas Eve, December 24.",
+   "scene": {
+    "type": "date",
+    "day": "24",
+    "month": "DECEMBER"
+   }
+  },
+  {
+   "say": "It hit one of the force's externally provided systems, run with an outside vendor.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {
+      "small": "the target",
+      "text": "outside system"
+     },
+     {
+      "small": "involves",
+      "text": "a vendor",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Police say the vendor, working with the country's Cyber Security Centre, shut that system down and contained the attack.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "green",
+    "tags": [
+     {
+      "small": "system",
+      "text": "shut down"
+     },
+     {
+      "small": "attack",
+      "text": "contained",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "They believe they stopped it early, but that the attackers still managed to retrieve some information.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "tan",
+    "tags": [
+     {
+      "small": "police believe",
+      "text": "some info taken",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Police are still working to confirm that, and to understand what the information was.",
+   "scene": {
+    "type": "network",
+    "theme": "char",
+    "word": "what?"
+   }
+  },
+  {
+   "say": "They say their core operational systems were not affected.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "white",
+    "tags": [
+     {
+      "small": "core police systems",
+      "text": "not affected"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The broadcaster R N Z reports that it understands this is a key intelligence tool, used for events and emergencies.",
+   "show": "The broadcaster RNZ reports that it understands this is a key intelligence tool, used for events and emergencies.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "gold",
+    "tags": [
+     {
+      "small": "RNZ understands",
+      "text": "intel system"
+     },
+     {
+      "small": "used for",
+      "text": "emergencies",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The lesson: a system run by a supplier is still part of your attack surface.",
+   "scene": {
+    "type": "network",
+    "theme": "green",
+    "word": "vendor"
+   }
+  },
+  {
+   "say": "So audit your vendors like you audit yourself.",
+   "scene": {
+    "type": "closer",
+    "line": "Audit your vendors like you audit yourself.",
+    "tag": "NEW ZEALAND"
+   }
+  }
+ ]
+}
