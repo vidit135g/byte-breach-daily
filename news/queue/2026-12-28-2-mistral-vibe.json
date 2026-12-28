@@ -1,0 +1,92 @@
+{
+ "id": "mistral-vibe-sandboxes",
+ "title": "Mistral says an intruder got into Vibe sandboxes",
+ "caption": "Mistral AI says a security incident hit a limited number of sandboxes, the temporary cloud workspaces where its Vibe assistant runs coding and office tasks.\n\nAccording to the company's email to affected customers, as reported, only sandboxes created on 3 and 4 November and running during the attack were reached. They may have held source code, uploaded files and session history. Mistral says it cannot confirm what was actually copied.\n\nIf you were notified: replace any passwords, keys or tokens stored there, and check your accounts for unusual activity.\n\nSource: Mistral's statement and customer notice, as reported by Reuters, SecurityWeek and The Hacker News.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#cybersecurity #mistral #ai #databreach #cloudsecurity #developers #infosec #technews",
+ "sources": [
+  "https://www.reuters.com/legal/government/frances-mistral-says-security-incident-hit-sandboxes-2026-12-27/",
+  "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/",
+  "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+ ],
+ "beats": [
+  {
+   "say": "Gave an AI assistant your code? Mistral says an intruder got into some of its workspaces.",
+   "scene": {
+    "type": "hook",
+    "headline": "INTRUDER IN MISTRAL'S AI SANDBOXES",
+    "punch": "Customer code may be exposed",
+    "character": {"who": "analyst", "mood": "focus", "pose": "folded", "room": "office"}
+   }
+  },
+  {
+   "say": "The French AI company emailed affected customers on December twenty fourth.",
+   "show": "The French AI company emailed affected customers on December 24.",
+   "scene": {"type": "date", "day": "24", "month": "DECEMBER"}
+  },
+  {
+   "say": "These are sandboxes, temporary cloud rooms where its Vibe assistant runs coding and office tasks.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {"small": "Mistral's assistant", "text": "Vibe"},
+     {"small": "temporary", "text": "sandboxes", "style": "yellow"}
+    ]
+   }
+  },
+  {
+   "say": "Only sandboxes created on November third and fourth, and running during the attack, were reached.",
+   "show": "Only sandboxes created on November 3 and 4, and running during the attack, were reached.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "tan",
+    "tags": [
+     {"small": "created on", "text": "3 and 4 Nov"},
+     {"small": "and running", "text": "during attack", "style": "dark"}
+    ]
+   }
+  },
+  {
+   "say": "They may have held source code from GitHub, uploaded files and session history.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "white",
+    "tags": [
+     {"small": "may include", "text": "source code"},
+     {"small": "may include", "text": "your files", "style": "yellow"},
+     {"small": "may include", "text": "chat history", "style": "dark"}
+    ]
+   }
+  },
+  {
+   "say": "Mistral says it cannot confirm exactly what was in them, or what was actually copied.",
+   "scene": {"type": "network", "theme": "green", "word": "unknown"}
+  },
+  {
+   "say": "The company says it contained the incident within hours, revoked stolen credentials and shut down the affected sandboxes.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "gold",
+    "tags": [
+     {"small": "contained", "text": "within hours"},
+     {"small": "stolen credentials", "text": "revoked", "style": "dark"},
+     {"small": "sandboxes", "text": "shut down"}
+    ]
+   }
+  },
+  {
+   "say": "If you were notified, replace any passwords, keys or tokens stored there, and check your accounts.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {"small": "step 1", "text": "replace keys", "style": "yellow"},
+     {"small": "step 2", "text": "check accounts"}
+    ]
+   }
+  },
+  {
+   "say": "Before an AI tool touches your code, know which keys it can see.",
+   "scene": {"type": "closer", "line": "Know which keys your AI can see.", "tag": "AI SECURITY"}
+  }
+ ]
+}
