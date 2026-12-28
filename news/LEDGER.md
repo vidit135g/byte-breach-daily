@@ -9,3 +9,4 @@
 - 2026-12-26 slot 2: Coinbase Christmas Day deposit-processing bug exploit (corporate cash taken)
 - 2026-12-27 slot 1: New Zealand Police externally provided system hacked (some information retrieved)
 - 2026-12-27 slot 2: Saraswat Bank digital banking and website put on hold after a cyber incident
+- 2026-12-28 slot 1: Google DeepMind adds cryptanalysis safeguards to Gemini (Carbon and Neon)

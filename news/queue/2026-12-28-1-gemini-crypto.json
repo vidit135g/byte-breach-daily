@@ -1,0 +1,99 @@
+{
+ "id": "gemini-crypto-guardrails",
+ "title": "Google stops Gemini from breaking encryption",
+ "caption": "Google DeepMind says it has started rolling out new safeguards on its latest Gemini models, Carbon and Neon, to stop them being used to break widely used cryptography.\n\nThe company says defensive security work, moving code to post-quantum cryptography and textbook study stay supported. It also admits some requests may be refused unnecessarily.\n\nSource: Google DeepMind blog (27 December 2026) and TestingCatalog.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#cybersecurity #encryption #cryptography #gemini #google #ai #postquantum #infosec #technews",
+ "sources": [
+  "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+  "https://www.testingcatalog.com/google-deepmind-adds-cryptanalysis-safeguards-to-gemini/"
+ ],
+ "beats": [
+  {
+   "say": "Google just told its own AI: do not break our locks.",
+   "scene": {
+    "type": "hook",
+    "headline": "GEMINI WON'T BREAK ENCRYPTION",
+    "punch": "Google adds a new guardrail",
+    "character": {"who": "analyst", "mood": "focus", "pose": "folded", "room": "office"}
+   }
+  },
+  {
+   "say": "Google DeepMind announced the change on December twenty seventh.",
+   "show": "Google DeepMind announced the change on December 27.",
+   "scene": {"type": "date", "day": "27", "month": "DECEMBER"}
+  },
+  {
+   "say": "New safeguards are rolling out on its latest Gemini models, called Carbon and Neon.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {"small": "Gemini", "text": "Carbon"},
+     {"small": "Gemini", "text": "Neon", "style": "yellow"}
+    ]
+   }
+  },
+  {
+   "say": "The goal is to stop people using Gemini to break widely used cryptography.",
+   "scene": {"type": "network", "theme": "green", "word": "encryption"}
+  },
+  {
+   "say": "Why now? Google says AI is rapidly accelerating the risk of that encryption being broken.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "tan",
+    "tags": [
+     {"small": "Google says", "text": "risk rising", "style": "dark"},
+     {"small": "driven by", "text": "AI"}
+    ]
+   }
+  },
+  {
+   "say": "Its usage policy will also be updated, to make that ban even more explicit.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "white",
+    "tags": [
+     {"small": "usage policy", "text": "update coming"},
+     {"small": "weakening crypto", "text": "prohibited", "style": "yellow"}
+    ]
+   }
+  },
+  {
+   "say": "Defenders are not locked out. Moving code to post-quantum cryptography and running security reviews are still supported.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "green",
+    "tags": [
+     {"small": "still allowed", "text": "security reviews"},
+     {"small": "still allowed", "text": "post-quantum", "style": "yellow"}
+    ]
+   }
+  },
+  {
+   "say": "Textbook study and checking maths proofs stay supported too.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "gold",
+    "tags": [
+     {"text": "textbook study"},
+     {"text": "maths proofs", "style": "dark"}
+    ]
+   }
+  },
+  {
+   "say": "Google admits the filters may sometimes refuse genuine requests, and says it is working on that.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {"small": "Google admits", "text": "false refusals"},
+     {"small": "status", "text": "being refined", "style": "yellow"}
+    ]
+   }
+  },
+  {
+   "say": "When AI starts testing the locks, someone has to decide what it may open.",
+   "scene": {"type": "closer", "line": "Who decides what AI may unlock?", "tag": "ENCRYPTION"}
+  }
+ ]
+}
