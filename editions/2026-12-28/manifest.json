@@ -1,0 +1,21 @@
+{
+  "slides": [
+    "slide_01.jpg",
+    "slide_02.jpg",
+    "slide_03.jpg",
+    "slide_04.jpg",
+    "slide_05.jpg",
+    "slide_06.jpg",
+    "slide_07.jpg",
+    "slide_08.jpg"
+  ],
+  "caption": "A year-old Linux backdoor and an $80M Christmas bug 😬 Here's what slipped in while you weren't looking 👇\n\n01 Google finds a root backdoor in Linux anacron, hidden for about a year\n02 Coinbase: a deposit bug let attackers take corporate funds (~$80M per analysts, unconfirmed)\n03 WSJ: North Korean hackers used ChatGPT, Gemini, Claude and Grok in a $400M+ crypto theft scheme\n04 BBVA: your bank password is not for sharing with AI agents, from Feb 2027\n05 South Korea's customs site: up to 860,000 travellers' data may be exposed\n06 Jio Payments Bank: Rs 3.63 crore allegedly moved in 17 minutes via a vendor breach\n\nSave this. Share it with the one friend who never updates their Linux box. 🔐\n\nFollow @theabsolutecorporation for daily security & AI news. No fluff, just the signal.\n\n📱 Also try our SecureAware app (free on Google Play): sourced security news and scam-safety guides.\n\nSources: BleepingComputer, SecurityOnline, Security Affairs, Cointelegraph, WSJ via The Next Web, Digital Trends, The Next Web, Democrata, Korea Times, Reuters, Free Press Journal, The420\n\n#cybersecurity #infosec #technews #ainews #databreach #linux #cyberattack #hacking #artificialintelligence #crypto #privacy #securitynews #bytenbreach #techindia #cybersecurityawareness",
+  "stories": [
+    "Google found a root backdoor hiding in",
+    "A deposit bug let attackers drain Coinbase's",
+    "North Korean hackers used chatbots in a",
+    "BBVA: keep AI agents away from your",
+    "Korea's customs site may have exposed",
+    "Jio Payments Bank lost Rs 3.63 crore in"
+  ]
+}

@@ -1,0 +1,18 @@
+A year-old Linux backdoor and an $80M Christmas bug 😬 Here's what slipped in while you weren't looking 👇
+
+01 Google finds a root backdoor in Linux anacron, hidden for about a year
+02 Coinbase: a deposit bug let attackers take corporate funds (~$80M per analysts, unconfirmed)
+03 WSJ: North Korean hackers used ChatGPT, Gemini, Claude and Grok in a $400M+ crypto theft scheme
+04 BBVA: your bank password is not for sharing with AI agents, from Feb 2027
+05 South Korea's customs site: up to 860,000 travellers' data may be exposed
+06 Jio Payments Bank: Rs 3.63 crore allegedly moved in 17 minutes via a vendor breach
+
+Save this. Share it with the one friend who never updates their Linux box. 🔐
+
+Follow @theabsolutecorporation for daily security & AI news. No fluff, just the signal.
+
+📱 Also try our SecureAware app (free on Google Play): sourced security news and scam-safety guides.
+
+Sources: BleepingComputer, SecurityOnline, Security Affairs, Cointelegraph, WSJ via The Next Web, Digital Trends, The Next Web, Democrata, Korea Times, Reuters, Free Press Journal, The420
+
+#cybersecurity #infosec #technews #ainews #databreach #linux #cyberattack #hacking #artificialintelligence #crypto #privacy #securitynews #bytenbreach #techindia #cybersecurityawareness

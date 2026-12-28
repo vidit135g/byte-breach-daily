@@ -1,0 +1,143 @@
+{
+ "date": "28 Dec 2026",
+ "cover": {
+  "pre": "A year-old backdoor.<br>An $80M Christmas bug.",
+  "big": "SILENT",
+  "sub": "Six stories that slipped in<br>while you weren't looking",
+  "theme": "vuln",
+  "objs": [
+   "key",
+   "bug",
+   "coin",
+   "robot2",
+   "globe",
+   "doc"
+  ]
+ },
+ "stories": [
+  {
+   "tag": "LINUX SUPPLY CHAIN",
+   "pill": "Hidden for a year",
+   "head": "Google found a root<br><strong>backdoor hiding in</strong>",
+   "big": "ANACRON",
+   "bigsize": 120,
+   "body": "Malicious code (<b>CVE-2026-159651</b>) sat in the Linux <b>anacron</b> scheduler since Dec 2025. It lets a local user run a file as <b>root</b>. Debian testing, Ubuntu 26.10 and Kali rolling shipped it.",
+   "why": "Update to anacron 2.3-53.1 or later.",
+   "note": "No confirmed attacks reported.",
+   "src": "BleepingComputer, SecurityOnline",
+   "art": "bug+key",
+   "theme": "vuln",
+   "layout": "right"
+  },
+  {
+   "tag": "CRYPTO HEIST",
+   "pill": "Christmas Day exploit",
+   "head": "A deposit bug let<br><strong>attackers drain Coinbase's</strong>",
+   "big": "~$80M",
+   "body": "Coinbase confirmed a bug in <b>deposit processing</b> let attackers take <b>corporate funds</b> on 25 Dec. It says customer funds and accounts were not affected and the bug is patched.",
+   "why": "Even giants lose money to logic bugs.",
+   "note": "Figure is from on-chain analysts; Coinbase hasn't confirmed it.",
+   "src": "Security Affairs, Cointelegraph",
+   "art": "coin+shield",
+   "theme": "money",
+   "layout": "flip"
+  },
+  {
+   "tag": "AI CRIME",
+   "pill": "AI on the crew",
+   "head": "North Korean hackers<br><strong>used chatbots in a</strong>",
+   "big": "$400M<br>THEFT",
+   "bigsize": 112,
+   "body": "WSJ reports operatives behind <b>FaceStealer</b> used <b>Gemini, ChatGPT, Claude and Grok</b> across their workflow. The FBI ties the scheme to <b>$400M+</b> and 1,400+ victims.",
+   "why": "Verify unexpected video calls on another channel.",
+   "note": "OpenAI and Anthropic say they closed linked accounts.",
+   "src": "WSJ via The Next Web, Digital Trends",
+   "art": "robot2+flag+mail",
+   "theme": "ai",
+   "layout": "right"
+  },
+  {
+   "tag": "BANKING",
+   "pill": "Your risk",
+   "head": "BBVA: keep AI agents<br><strong>away from your</strong>",
+   "big": "PASSWORD",
+   "bigsize": 108,
+   "body": "From late Feb 2027, BBVA's contract calls passwords <b>personal and non-transferable</b>, bots included. It won't answer for outside AI agents, and transactions will bind the customer.",
+   "why": "Don't hand bank logins to any AI agent.",
+   "note": "BBVA isn't banning AI tools outright.",
+   "src": "The Next Web, Democrata",
+   "art": "doc+robot+padlock",
+   "theme": "policy",
+   "layout": "flip"
+  },
+  {
+   "tag": "DATA BREACH",
+   "pill": "Suspected AI-assisted",
+   "head": "Korea's customs site<br><strong>may have exposed</strong>",
+   "big": "860K<br>TRAVELLERS",
+   "bigsize": 104,
+   "body": "Korea Customs Service says unusual access hit its <b>traveller declaration</b> system. Data may include <b>names, birth dates</b> and partial passport numbers, going back about five years.",
+   "why": "Expect phishing that quotes your travel details.",
+   "note": "AI use is suspected; evidence not published.",
+   "src": "Korea Times, Reuters",
+   "art": "globe+doc+robot",
+   "theme": "privacy",
+   "layout": "right"
+  },
+  {
+   "tag": "INDIA &middot; BANKING",
+   "pill": "Vendor hacked, bank pays",
+   "head": "Jio Payments Bank<br><strong>lost Rs 3.63 crore in</strong>",
+   "big": "17<br>MINUTES",
+   "bigsize": 120,
+   "body": "Hackers allegedly breached a <b>third-party vendor</b> and made <b>100+ IMPS transfers</b> on 19 Dec. A police case is registered.",
+   "why": "Your vendor's security is your bank's security.",
+   "note": "Allegations; police are still investigating.",
+   "src": "Free Press Journal, The420",
+   "art": "puzzle+coin",
+   "theme": "breach",
+   "layout": "flip"
+  }
+ ],
+ "end": {
+  "h1": "Quiet bugs, loud damage.",
+  "h2": "Check what you trust.",
+  "lead": "Four habits that would have helped this week:",
+  "checks": [
+   "Update system packages today",
+   "Audit third-party vendors' access",
+   "Never share logins with AI agents",
+   "Verify video calls on a second channel"
+  ],
+  "cta": "Follow @theabsolutecorporation"
+ },
+ "post": {
+  "hook": "A year-old Linux backdoor and an $80M Christmas bug 😬 Here's what slipped in while you weren't looking 👇",
+  "lines": [
+   "Google finds a root backdoor in Linux anacron, hidden for about a year",
+   "Coinbase: a deposit bug let attackers take corporate funds (~$80M per analysts, unconfirmed)",
+   "WSJ: North Korean hackers used ChatGPT, Gemini, Claude and Grok in a $400M+ crypto theft scheme",
+   "BBVA: your bank password is not for sharing with AI agents, from Feb 2027",
+   "South Korea's customs site: up to 860,000 travellers' data may be exposed",
+   "Jio Payments Bank: Rs 3.63 crore allegedly moved in 17 minutes via a vendor breach"
+  ],
+  "closer": "Save this. Share it with the one friend who never updates their Linux box. 🔐",
+  "hashtags": [
+   "cybersecurity",
+   "infosec",
+   "technews",
+   "ainews",
+   "databreach",
+   "linux",
+   "cyberattack",
+   "hacking",
+   "artificialintelligence",
+   "crypto",
+   "privacy",
+   "securitynews",
+   "bytenbreach",
+   "techindia",
+   "cybersecurityawareness"
+  ]
+ }
+}
