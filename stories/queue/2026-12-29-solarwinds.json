@@ -1,0 +1,178 @@
+{
+ "id": "solarwinds",
+ "title": "The software update that let spies in",
+ "tone": "blue",
+ "caption": "A normal software update. A hidden backdoor inside it.\n\nIn 2020, SolarWinds shipped Orion updates that intruders had tampered with. Fewer than 18,000 customers installed them, and at least nine US federal agencies and about 100 companies were later compromised. The US blamed Russia's foreign intelligence service; Russia denied it.\n\nThe lesson: even trusted software needs limits and monitoring.\n\nTrue stories, told in cartoons. Follow @theabsolutecorporation\n\n#cybersecurity #supplychainattack #infosec #solarwinds #cyberattack #databreach #cyberawareness #security",
+ "sources": [
+  "https://www.sec.gov/Archives/edgar/data/1739942/000162828020017451/swi-20201214.htm",
+  "https://gao.gov/blog/solarwinds-cyberattack-demands-significant-federal-and-private-sector-response-infographic",
+  "https://www.npr.org/2021/04/16/985439655/a-worst-nightmare-cyberattack-the-untold-story-of-the-solarwinds-hack",
+  "https://darkreading.com/threat-intelligence/fireeyes-mandia-severity-zero-alert-led-to-discovery-of-solarwinds-attack/d/d-id/1339851",
+  "https://www.pbs.org/newshour/politics/u-s-still-unraveling-sophisticated-hack-of-9-government-agencies",
+  "https://therecord.media/white-house-formally-blames-russian-intelligence-service-svr-for-solarwinds-hack"
+ ],
+ "beats": [
+  {
+   "say": "A routine software update carried spies into the United States government.",
+   "scenes": [
+    {
+     "type": "title",
+     "icon": "globe",
+     "lines": [
+      "THE POISONED",
+      "UPDATE"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "SolarWinds made Orion, a tool that organizations used to watch over their networks.",
+   "scenes": [
+    {
+     "type": "icon",
+     "icon": "server",
+     "label": "ORION",
+     "tone": "blue"
+    }
+   ]
+  },
+  {
+   "say": "The weak point was trust. Updates from a known vendor were installed as safe.",
+   "scenes": [
+    {
+     "type": "card",
+     "title": "SOFTWARE UPDATE",
+     "lines": [
+      "Product: Orion",
+      "Vendor: SolarWinds",
+      "Status: trusted"
+     ],
+     "highlight": 2,
+     "button": "INSTALL"
+    }
+   ]
+  },
+  {
+   "say": "Intruders got inside SolarWinds by September 2019, and quietly ran a test.",
+   "scenes": [
+    {
+     "type": "character",
+     "room": "lair",
+     "who": "attacker",
+     "mood": "smirk",
+     "pose": "folded",
+     "screen": "code",
+     "sign": "DRY RUN"
+    }
+   ]
+  },
+  {
+   "say": "Then they slipped a hidden backdoor into Orion while the software was being built.",
+   "scenes": [
+    {
+     "type": "alarm",
+     "text": "BACKDOOR INSIDE"
+    }
+   ]
+  },
+  {
+   "say": "From March to June 2020, the tainted updates went out. Fewer than 18,000 customers installed them.",
+   "scenes": [
+    {
+     "type": "counter",
+     "value": 18000,
+     "prefix": "<",
+     "label": "CUSTOMERS INSTALLED IT"
+    }
+   ]
+  },
+  {
+   "say": "Months later, the security firm FireEye spotted a new phone registered to an employee's account. The employee had not added it.",
+   "scenes": [
+    {
+     "type": "character",
+     "room": "office",
+     "who": "analyst",
+     "mood": "startle",
+     "pose": "point",
+     "screen": "warning",
+     "sign": "NEW DEVICE"
+    }
+   ]
+  },
+  {
+   "say": "FireEye's investigation led back to the Orion software. On December 13, 2020, SolarWinds warned its customers.",
+   "scenes": [
+    {
+     "type": "calendar",
+     "month": "DEC",
+     "day": 13,
+     "year": 2020,
+     "note": "CUSTOMERS WARNED"
+    }
+   ]
+  },
+  {
+   "say": "The White House later said at least nine federal agencies and about 100 companies were compromised.",
+   "scenes": [
+    {
+     "type": "bars",
+     "title": "COMPROMISED",
+     "items": [
+      {
+       "label": "COMPANIES",
+       "value": 100,
+       "display": "ABOUT 100"
+      },
+      {
+       "label": "AGENCIES",
+       "value": 9,
+       "display": "9+"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "In April 2021, the United States blamed Russia's foreign intelligence service. Russia denied involvement.",
+   "scenes": [
+    {
+     "type": "stamp",
+     "title": "US GOVERNMENT SAYS",
+     "word": "RUSSIA"
+    }
+   ]
+  },
+  {
+   "say": "The fix? Limit what trusted software can reach, watch what it does, and check every new login device.",
+   "scenes": [
+    {
+     "type": "checklist",
+     "title": "THE FIX",
+     "items": [
+      {
+       "text": "LIMIT ITS ACCESS",
+       "ok": true
+      },
+      {
+       "text": "WATCH ITS TRAFFIC",
+       "ok": true
+      },
+      {
+       "text": "CHECK NEW DEVICES",
+       "ok": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Follow for more security disasters.",
+   "scenes": [
+    {
+     "type": "outro"
+    }
+   ]
+  }
+ ]
+}
