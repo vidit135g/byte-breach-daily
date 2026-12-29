@@ -1,0 +1,97 @@
+{
+ "id": "ansible-galaxy-breach",
+ "title": "Ansible Galaxy offline after breach",
+ "caption": "Ansible Galaxy, the public hub where teams download ready-made Ansible automation code, is offline after a security incident. The Ansible community team says it rotated credentials and ended all Galaxy sessions.\n\nLava Security says an attacker used a zero-day to break into Galaxy's production systems on 7 December. It says it is not yet known whether any collection was modified. StepSecurity reports the uploaded code went after credentials, including users' GitHub tokens; no token theft or use is confirmed.\n\nIf you use it: list what you pulled since 7 December, compare it with trusted copies, and if you signed in with GitHub, revoke the Ansible Galaxy app.\n\nSource: Ansible Community Forum, Lava Security, The Hacker News.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#cybersecurity #ansible #devops #supplychainsecurity #infosec #redhat #github #technews",
+ "sources": [
+  "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041",
+  "https://lava.security/blog/ansible-galaxy-compromise",
+  "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html"
+ ],
+ "beats": [
+  {
+   "say": "Automate your servers with Ansible? Its public code hub is offline after a security incident.",
+   "scene": {
+    "type": "hook",
+    "headline": "ANSIBLE'S CODE HUB HIT, NOW OFFLINE",
+    "punch": "Pulled code since 7 Dec?",
+    "character": {"who": "analyst", "mood": "focus", "pose": "folded", "room": "office"}
+   }
+  },
+  {
+   "say": "Ansible Galaxy is where teams download ready-made automation code, called collections.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "white",
+    "tags": [
+     {"small": "public hub", "text": "Galaxy"},
+     {"small": "ready-made code", "text": "collections", "style": "yellow"}
+    ]
+   }
+  },
+  {
+   "say": "Researchers at Lava Security say an attacker broke in using a zero-day, a previously unknown flaw.",
+   "scene": {"type": "network", "theme": "char", "word": "zero-day"}
+  },
+  {
+   "say": "They date the attack to December seventh. They found it on the twenty sixth.",
+   "show": "They date the attack to December 7. They found it on December 26.",
+   "scene": {"type": "date", "day": "7", "month": "DECEMBER"}
+  },
+  {
+   "say": "StepSecurity, another firm, reports fourteen suspicious collections uploaded in about eleven minutes.",
+   "show": "StepSecurity, another firm, reports 14 suspicious collections uploaded in about 11 minutes.",
+   "scene": {"type": "dots", "theme": "tan", "value": 14, "label": "suspicious uploads, reported"}
+  },
+  {
+   "say": "It says the code went after credentials, including users' GitHub tokens. Theft or misuse is not confirmed.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "gold",
+    "tags": [
+     {"small": "reported target", "text": "credentials"},
+     {"small": "including", "text": "GitHub tokens", "style": "dark"},
+     {"small": "theft", "text": "unconfirmed"}
+    ]
+   }
+  },
+  {
+   "say": "The Ansible team has taken Galaxy offline, rotated credentials and ended every session.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "green",
+    "tags": [
+     {"small": "Galaxy", "text": "offline"},
+     {"small": "credentials", "text": "rotated", "style": "yellow"},
+     {"small": "all sessions", "text": "ended", "style": "dark"}
+    ]
+   }
+  },
+  {
+   "say": "Check what your systems and pipelines downloaded since December seventh, against trusted copies.",
+   "show": "Check what your systems and pipelines downloaded since December 7, against trusted copies.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {"small": "step 1", "text": "list downloads", "style": "yellow"},
+     {"small": "step 2", "text": "verify them"}
+    ]
+   }
+  },
+  {
+   "say": "Signed in with GitHub? StepSecurity advises revoking the Ansible Galaxy app.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "tan",
+    "tags": [
+     {"small": "in GitHub settings", "text": "revoke"},
+     {"small": "the app", "text": "Ansible Galaxy", "style": "dark"}
+    ]
+   }
+  },
+  {
+   "say": "Because the code that runs your servers needs checking too.",
+   "scene": {"type": "closer", "line": "Check the code that runs your servers.", "tag": "SUPPLY CHAIN"}
+  }
+ ]
+}

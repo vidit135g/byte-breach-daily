@@ -11,3 +11,4 @@
 - 2026-12-27 slot 2: Saraswat Bank digital banking and website put on hold after a cyber incident
 - 2026-12-28 slot 1: Google DeepMind adds cryptanalysis safeguards to Gemini (Carbon and Neon)
 - 2026-12-28 slot 2: Mistral AI Vibe sandboxes accessed by an intruder (statement of 27 December)
+- 2026-12-29 slot 1: Ansible Galaxy security incident, hub taken offline (researchers report zero-day; attack dated 7 December)
