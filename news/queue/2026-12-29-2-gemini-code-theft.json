@@ -1,0 +1,112 @@
+{
+ "id": "gemini-code-theft",
+ "title": "Google says Gemini model code was copied",
+ "caption": "Google says an attacker got into a standalone cloud testing environment that hosts Gemini models on 24 and 25 December, and copied code from two of them: Gemini 4 Hydrogen and Gemini 4 Carbon.\n\nThe way in was a vulnerability involving an employee credential. Google says it has found no signs of model tampering, insider involvement or access to customer, user or training data. The attacker's access is blocked and law enforcement is involved.\n\nStill not disclosed: the exact flaw, and how much code was taken.\n\nSource: Google, BleepingComputer.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#cybersecurity #google #gemini #ai #databreach #cloudsecurity #infosec #technews",
+ "sources": [
+  "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+  "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/"
+ ],
+ "beats": [
+  {
+   "say": "Google says an attacker copied code from two of its Gemini AI models.",
+   "scene": {
+    "type": "hook",
+    "headline": "ATTACKER COPIED GEMINI CODE",
+    "punch": "Google confirms the breach",
+    "character": {"who": "analyst", "mood": "focus", "pose": "folded", "room": "office"}
+   }
+  },
+  {
+   "say": "It happened over Christmas, on December twenty fourth and twenty fifth.",
+   "show": "It happened over Christmas, on December 24 and 25.",
+   "scene": {"type": "date", "day": "24-25", "month": "DECEMBER"}
+  },
+  {
+   "say": "The attacker got into a standalone cloud testing environment that hosts Gemini models.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {"small": "standalone", "text": "test setup"},
+     {"small": "in the cloud", "text": "hosts Gemini", "style": "yellow"}
+    ]
+   }
+  },
+  {
+   "say": "Google says the way in was a vulnerability involving an employee credential.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "white",
+    "tags": [
+     {"small": "the way in", "text": "a vulnerability"},
+     {"small": "involving an", "text": "employee login", "style": "dark"}
+    ]
+   }
+  },
+  {
+   "say": "The code came from Gemini four Hydrogen and Gemini four Carbon, both widely available models.",
+   "show": "The code came from Gemini 4 Hydrogen and Gemini 4 Carbon, both widely available models.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "gold",
+    "tags": [
+     {"small": "Gemini 4", "text": "Hydrogen"},
+     {"small": "Gemini 4", "text": "Carbon", "style": "dark"}
+    ]
+   }
+  },
+  {
+   "say": "Google reports no signs of model tampering, insider involvement, or access to customer, user or training data.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "green",
+    "tags": [
+     {"small": "no sign of", "text": "tampering"},
+     {"small": "no sign of", "text": "an insider", "style": "yellow"},
+     {"small": "no sign of", "text": "data access", "style": "dark"}
+    ]
+   }
+  },
+  {
+   "say": "It also sees no indication that other models, including unreleased ones, were reached.",
+   "scene": {"type": "network", "theme": "char", "word": "no sign"}
+  },
+  {
+   "say": "The attacker's access is now blocked, and Google is working with law enforcement.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "tan",
+    "tags": [
+     {"small": "access", "text": "blocked"},
+     {"small": "law enforcement", "text": "investigating", "style": "dark"}
+    ]
+   }
+  },
+  {
+   "say": "Still not disclosed: exactly which flaw was used, or how much code was taken.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "white",
+    "tags": [
+     {"small": "which flaw?", "text": "not disclosed"},
+     {"small": "how much code?", "text": "not disclosed", "style": "yellow"}
+    ]
+   }
+  },
+  {
+   "say": "Run test environments of your own? Check which employee logins can still reach them.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "gold",
+    "tags": [
+     {"small": "your test setups", "text": "check logins"},
+     {"small": "remove", "text": "old access", "style": "dark"}
+    ]
+   }
+  },
+  {
+   "say": "Because a test system holding real code is still a target.",
+   "scene": {"type": "closer", "line": "Test systems are targets too.", "tag": "CLOUD SECURITY"}
+  }
+ ]
+}
