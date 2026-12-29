@@ -1,0 +1,114 @@
+{
+ "date": "29 Dec 2026",
+ "cover": {
+  "pre": "Banks, hospitals and print servers<br>all got hit in one week by",
+  "big": "AI HACKS",
+  "sub": "Six stories to read<br>before the year ends",
+  "objs": ["robot2", "bug", "coin", "doc", "flag", "padlock"],
+  "theme": "ai"
+ },
+ "stories": [
+  {
+   "tag": "PATCH WATCH",
+   "pill": "Holiday staffing is the target",
+   "head": "PaperCut says AI-built<br><strong>attacks are hitting</strong>",
+   "big": "PRINT<br>SERVERS",
+   "bigsize": 112,
+   "body": "PaperCut reports <b>targeted exploitation</b> of internet-facing NG/MF servers. Anthropic's research lab spotted it. Fixes <b>26.0.8 / 25.0.15</b> were due 29 Dec; until applied, take exposed servers offline.",
+   "why": "Reverse proxies still count as exposed.",
+   "src": "PaperCut, The Hacker News, Security Affairs",
+   "art": "doc+bug",
+   "theme": "ai",
+   "layout": "right"
+  },
+  {
+   "tag": "HEALTHCARE",
+   "pill": "Paper charts came back",
+   "head": "Orlando Health blames<br><strong>AI tool ARTEX for an</strong>",
+   "big": "OUTAGE",
+   "body": "Phones and systems, incl. the <b>MyChart</b> portal, went down from 20 Dec. Staff used paper. The group says it is contained; restoring may take <b>days to weeks</b>. No technical proof of the ARTEX link has been published.",
+   "why": "Hospitals need offline fallbacks that work.",
+   "note": "ARTEX link is the hospital's claim.",
+   "src": "The Next Web, BleepingComputer",
+   "art": "robot2+shield",
+   "theme": "night",
+   "layout": "flip"
+  },
+  {
+   "tag": "BANKING",
+   "pill": "Web banking pulled as a precaution",
+   "head": "Maybank took its web<br><strong>banking offline and</strong>",
+   "big": "CUT<br>LIMITS",
+   "body": "Citing <b>evolving cyber incidents</b>, Maybank pulled Maybank2u web and slashed some daily overseas transfer limits, e.g. <b>RM100,000 to RM30,000</b>. The MAE app and ATMs stayed up.",
+   "why": "Banks now cut access first, explain later.",
+   "src": "Malay Mail, The Star",
+   "art": "padlock+coin",
+   "theme": "money",
+   "layout": "right"
+  },
+  {
+   "tag": "INDIA &middot; BANK HEIST",
+   "pill": "1,113 transfers in 4 days",
+   "head": "Bank of Maharashtra<br><strong>lost track of about</strong>",
+   "big": "&#8377;92.5<br>CRORE",
+   "body": "Between 14 and 17 Dec, transfers hit <b>57 banks</b> from corporate accounts incl. BCCI. Pune Police detained <b>six</b> and froze ~&#8377;14-15 crore. The bank has restored the funds to both clients.",
+   "why": "Maker-checker and OTP flows are the target.",
+   "note": "Probe is ongoing; cause is prima facie.",
+   "src": "Deccan Herald, Outlook India",
+   "art": "coin+wall",
+   "theme": "breach",
+   "layout": "flip"
+  },
+  {
+   "tag": "GOVERNMENT",
+   "pill": "Apology from the minister",
+   "head": "Japan's ID portal<br><strong>may have exposed</strong>",
+   "big": "300,000<br>PEOPLE",
+   "bigsize": 112,
+   "body": "Intrusion into <b>Mynaportal</b> systems may expose mostly names and addresses, plus ~<b>9,000 ID numbers</b> and ~<b>11,000 bank account numbers</b>. The portal was taken offline.",
+   "why": "Expect scams that quote real details.",
+   "note": "Reported as 'may have'.",
+   "src": "AFP via Dawn, CTV News",
+   "art": "flag+doc",
+   "theme": "policy",
+   "layout": "right"
+  },
+  {
+   "tag": "ZERO-DAY",
+   "pill": "Update to iOS 27.3.1 today",
+   "head": "iPhone bug fixed,<br><strong>possibly used in</strong>",
+   "big": "TARGETED<br>ATTACKS",
+   "body": "<b>CVE-2026-145459</b> in MobileBackup: a crafted SQLite file could run code. Apple says it may have hit specific people. Reported by <b>OpenAI's Maddie Stone</b> and <b>Citizen Lab</b>.",
+   "why": "Most people are safe once updated.",
+   "src": "BleepingComputer, 9to5Mac",
+   "art": "shield_green+bug",
+   "theme": "vuln",
+   "layout": "flip"
+  }
+ ],
+ "end": {
+  "h1": "AI makes attacks cheap.",
+  "h2": "Basics still stop most.",
+  "lead": "Four habits that would have helped this week:",
+  "checks": [
+   "Take exposed servers off the internet",
+   "Update iPhones and iPads today",
+   "Rehearse offline fallbacks",
+   "Guard OTP and approval flows"
+  ],
+  "cta": "Follow @theabsolutecorporation"
+ },
+ "post": {
+  "hook": "AI-powered attacks hit banks, hospitals and print servers this week 😬 Here's what matters 👇",
+  "lines": [
+   "PaperCut: AI-built attacks on internet-facing print servers. Take them offline, then patch",
+   "Orlando Health blames AI hacking tool ARTEX for a hospital IT outage",
+   "Maybank pulled web banking offline and cut limits amid 'cyber incidents'",
+   "India: Bank of Maharashtra, ~₹92.5 cr moved in 1,113 transfers to 57 banks",
+   "Japan's Mynaportal may have exposed data of ~300,000 people",
+   "Apple patched an iPhone zero-day used in 'extremely sophisticated' targeted attacks. Update to iOS 27.3.1"
+  ],
+  "closer": "Save this. Send it to the one friend who still hasn't updated their iPhone. 🔐",
+  "hashtags": ["cybersecurity","infosec","technews","ainews","databreach","cyberattack","hacking","zeroday","artificialintelligence","apple","bankingsecurity","privacy","securitynews","bytenbreach","techindia","cybersecurityawareness"]
+ }
+}

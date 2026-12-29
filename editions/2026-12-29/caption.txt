@@ -1,0 +1,18 @@
+AI-powered attacks hit banks, hospitals and print servers this week 😬 Here's what matters 👇
+
+01 PaperCut: AI-built attacks on internet-facing print servers. Take them offline, then patch
+02 Orlando Health blames AI hacking tool ARTEX for a hospital IT outage
+03 Maybank pulled web banking offline and cut limits amid 'cyber incidents'
+04 India: Bank of Maharashtra, ~₹92.5 cr moved in 1,113 transfers to 57 banks
+05 Japan's Mynaportal may have exposed data of ~300,000 people
+06 Apple patched an iPhone zero-day used in 'extremely sophisticated' targeted attacks. Update to iOS 27.3.1
+
+Save this. Send it to the one friend who still hasn't updated their iPhone. 🔐
+
+Follow @theabsolutecorporation for daily security & AI news. No fluff, just the signal.
+
+📱 Also try our SecureAware app (free on Google Play): sourced security news and scam-safety guides.
+
+Sources: PaperCut, The Hacker News, Security Affairs, The Next Web, BleepingComputer, Malay Mail, The Star, Deccan Herald, Outlook India, AFP via Dawn, CTV News, 9to5Mac
+
+#cybersecurity #infosec #technews #ainews #databreach #cyberattack #hacking #zeroday #artificialintelligence #apple #bankingsecurity #privacy #securitynews #bytenbreach #techindia #cybersecurityawareness
