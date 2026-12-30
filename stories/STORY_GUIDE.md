@@ -3,9 +3,12 @@
 One story = one JSON file in `stories/queue/YYYY-MM-DD-<id>.json`. Copy the structure of the Colonial Pipeline file.
 The engine draws everything; you only write the story. Do not change the engine or the look.
 
-## Look (locked by the owner)
-The "version 1" style: flat hand-inked cartoon, sunburst backgrounds, yellow captions, whip cuts.
-Characters stay still. Never add face movement, lip sync or gestures.
+## Look
+Flat hand-inked cartoon. Characters stay still: never add face movement, lip sync or gestures.
+Five looks take turns by queue order, set by the engine: gold (spotlight, framed panel), blueprint (grid, full frame),
+paper (cream comic page), sunset (city skyline, round portrait), mint (rings, arched window). Each has its own background,
+type, colours, picture frame, title layout and cast colouring. Leave `theme` and `tone` choices to the engine
+(`theme` is only for when the owner asks). Vary `who`, `room`, `pose` and scene types from the last two stories.
 
 ## Story rules
 - Plain English only. No Hindi or Hinglish.

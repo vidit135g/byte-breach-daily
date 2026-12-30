@@ -19,6 +19,7 @@ import art_body as AB
 from art_set import sh, rect, circle, text, BW, BH, OX, OY
 from art_mgm import new_layer, desk_generic
 from render import L, blit, ik
+import themes as TH
 
 W, H, FPS = 1080, 1920, 30
 FONT = os.path.join(HERE, '..', 'fonts', 'Poppins-Bold.ttf')
@@ -41,7 +42,7 @@ RAINS = ('none', 'money', 'cards', 'coins')
 
 
 def F(size):
-    return ImageFont.truetype(FONT, max(8, int(size)))
+    return ImageFont.truetype(FONT, max(8, int(size * (1.25 if FONT.endswith('bebas.ttf') else 1))))
 
 
 def fit(txt, size, maxw):
@@ -97,8 +98,23 @@ RAY = {'purple': ((43, 34, 68, 255), (62, 50, 96, 255)), 'slate': ((47, 44, 68, 
        'blue': ((26, 34, 82, 255), (42, 56, 124, 255))}
 
 
-def bg(tone, cy=900):
-    return rays(540, cy, *RAY.get(tone, RAY['purple']))
+THEME = 'gold'
+_bgs = {}
+
+
+def bg(tone=None, cy=900):
+    if THEME not in _bgs:
+        _bgs[THEME] = TH.background(THEME)
+    return _bgs[THEME]
+
+
+def set_theme(name):
+    global THEME, FONT, YEL, PINK
+    THEME = name
+    FONT = TH.font_path(name)
+    YEL = TH.THEMES[name]['accent'] + (255,)
+    PINK = TH.THEMES[name]['second'] + (255,)
+    _rooms.clear()
 
 
 # ---------------------------------------------------------------- rooms (ink style, cached)
@@ -166,12 +182,33 @@ def room(kind):
     im.alpha_composite(dk.img if kind == '__' else Image.new('RGBA', p.img.size, (0, 0, 0, 0)))
     wallim = im.resize((BW, BH), Image.LANCZOS).crop((OX, OY, OX + W, OY + H))
     deskim = dk.img.resize((BW, BH), Image.LANCZOS).crop((OX, OY, OX + W, OY + H))
-    _rooms[kind] = (wallim, deskim)
+    _rooms[kind] = (TH.grade(THEME, wallim), TH.grade(THEME, deskim))
     return _rooms[kind]
 
 
 # ---------------------------------------------------------------- character (static, calm)
+SKINS = (('ee826a', 'c4524b', 'f9ab92'), ('c8784e', '9e5234', 'e49a6c'), ('9a6141', '733f2c', 'bd8260'), ('f0a582', 'cc7359', 'fcc9ab'))
+
+
 def character(scene_im, deskim, kind, expr, pose):
+    """The cast changes with the look: skin tone per role, and the villain swaps between hoodie and mask."""
+    import art_extra as AX
+    n = TH.ORDER.index(THEME)
+    if kind == 'attacker' and n % 2:
+        kind = 'hacker'
+    tone = [hexc(c) for c in SKINS[(n + CHARS.index(kind)) % len(SKINS)]]
+    mods = (AB, AC, AX)
+    keep = [(m.SAL, m.SAL_D, m.SAL_L) for m in mods]
+    for m in mods:
+        m.SAL, m.SAL_D, m.SAL_L = tone
+    try:
+        _character(scene_im, deskim, kind, expr, pose)
+    finally:
+        for m, k in zip(mods, keep):
+            m.SAL, m.SAL_D, m.SAL_L = k
+
+
+def _character(scene_im, deskim, kind, expr, pose):
     """torso + head behind the desk, arms resting on it. Nothing here animates."""
     nx, ny = 540, 800
     tor = L(AB.draw_torso(kind=kind), 2, AB.TPIV)
@@ -351,31 +388,33 @@ def build(sc, dur, tone):
         character(im, desk, sc.get('who', 'hacker'), sc.get('mood', 'smirk'), sc.get('pose', 'rest'))
         if sc.get('screen', 'none') != 'none':
             m = monitor(sc['screen']).resize((300, 250), Image.LANCZOS)
-            im.alpha_composite(m, (20 if sc.get('pose') == 'point' else 740, 960))
-        s = Shot(im)
+            im.alpha_composite(m, (80 if sc.get('pose') == 'point' else 690, 960))
+        s = Shot(TH.frame_scene(THEME, im))
         if sc.get('sign'):
             h, _ = headline([sc['sign']], 0, 120, PINK)
             s.add(h, (540, 250), 0.25)
         if sc.get('rain', 'none') != 'none':
             s.rain = sprite(sc['rain'])
         return s
-    s = Shot(bg(sc.get('tone', tone)))
-    if t == 'title':
-        ic = icon_art(sc.get('icon', 'lock')).resize((620, 620), Image.LANCZOS)
-        s.add(ic, (540, 900), 0.0)
-        h, _ = headline(sc['lines'], 0, 112)
-        s.add(h, (540, 180 + h.height // 2), 0.15)
-    elif t == 'icon':
-        s.add(icon_art(sc['icon']), (540, 850), 0.0)
-        if sc.get('label'):
-            h, _ = headline([sc['label']], 0, 92)
-            s.add(h, (540, 330), 0.3)
+    s = Shot(bg())
+    look = TH.THEMES[THEME]
+    if t in ('title', 'icon'):
+        name = sc.get('icon', 'lock')
+        size = 660 if t == 'title' else 620
+        ic = (TH.clay(name, size) if look['clay'] else None) or icon_art(name).resize((size - 40, size - 40), Image.LANCZOS)
+        low = look['low_title']
+        s.add(ic, (540, 700 if low else (900 if t == 'title' else 870)), 0.0)
+        lines = sc.get('lines') or ([sc['label']] if sc.get('label') else [])
+        if lines:
+            h, _ = headline(lines, 0, 128 if t == 'title' else 104)
+            y = (1140 if low else 180) + h.height // 2 if t == 'title' else (1240 if low else 390)
+            s.add(h, (540, y), 0.15 if t == 'title' else 0.3)
     elif t == 'card':
         lines = sc['lines']
         hh = 190 + 92 * len(lines) + (130 if sc.get('button') else 30)
         f = Flat(880, hh)
         f.rr((6, 6, 874, hh - 6), 30, CREAM, 8)
-        f.rr((6, 6, 874, 120), 30, (100, 96, 130, 255), 8)
+        f.rr((6, 6, 874, 120), 30, look['card'] + (255,), 8)
         for i, c in enumerate((REDC, YEL, GREEN)):
             f.el((44 + i * 50, 46, 80 + i * 50, 82), c, 4)
         f.text((520, 64), sc['title'], 44, CREAM, maxw=620)
@@ -700,6 +739,9 @@ def validate(st):
 def main():
     path, mode = sys.argv[1], sys.argv[2]
     st = json.load(open(path))
+    names = sorted(n for n in os.listdir(os.path.dirname(os.path.abspath(path))) if n.endswith('.json'))
+    look = st.get('theme') or TH.ORDER[names.index(os.path.basename(path)) % len(TH.ORDER)]
+    set_theme(look)
     err = validate(st)
     if err:
         print('INVALID:\n  ' + '\n  '.join(err))
@@ -717,7 +759,7 @@ def main():
             sys.exit('TTS model not found; set TTS_DIR')
         secs = [len(b['say'].split()) / 2.9 for b in st['beats']]
     film = Film(st, secs)
-    print(f'{len(film.shots)} shots, {film.total:.1f}s')
+    print(f'{len(film.shots)} shots, {film.total:.1f}s, theme: {look}')
     if mode == '--stills':
         tiles = []
         for i, (s0, (sc, dur)) in enumerate(zip(film.starts, film.shots)):
