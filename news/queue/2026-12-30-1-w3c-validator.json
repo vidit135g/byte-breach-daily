@@ -1,0 +1,199 @@
+{
+ "id": "w3c-validator-breach",
+ "title": "W3C hacked through its own HTML checker",
+ "caption": "W3C, the group behind many of the web's standards, says an attacker got into its internal systems through a flaw in the Nu HTML Checker, the service behind its HTML validator.\n\nOn 29 December, the US agency CISA added that flaw to its list of actively exploited vulnerabilities. If you run the checker as a service, update to 26.12.22 and check for signs of compromise. If you reused your W3C password anywhere, change it there too.\n\nSource: W3C incident notice, the Validator project's security advisory, The Hacker News.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#cybersecurity #w3c #databreach #webdev #html #infosec #technews #appsec",
+ "sources": [
+  "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/",
+  "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
+  "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+ ],
+ "beats": [
+  {
+   "say": "The group that helps write the web's rules has been hacked.",
+   "scene": {
+    "type": "hook",
+    "headline": "THE WEB'S RULE MAKER GOT HACKED",
+    "punch": "Through its own HTML checker",
+    "character": {
+     "who": "analyst",
+     "mood": "focus",
+     "pose": "folded",
+     "room": "office"
+    }
+   }
+  },
+  {
+   "say": "W three C says an attacker broke in between December nineteenth and twentieth.",
+   "show": "W3C says an attacker broke in between December 19 and 20.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "gold",
+    "tags": [
+     {
+      "small": "break-in",
+      "text": "December"
+     },
+     {
+      "small": "between",
+      "text": "19 and 20",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The way in was a flaw in the Nu HTML Checker, the public service behind its HTML validator.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {
+      "small": "the way in",
+      "text": "Nu HTML Checker"
+     },
+     {
+      "small": "behind the",
+      "text": "HTML validator",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Over thirty two hours, they moved into other internal systems, using stored keys and passwords.",
+   "show": "Over 32 hours, they moved into other internal systems, using stored keys and passwords.",
+   "scene": {
+    "type": "counter",
+    "theme": "tan",
+    "kicker": "INSIDE W3C",
+    "value": 32,
+    "suffix": "hours",
+    "label": "spreading inside"
+   }
+  },
+  {
+   "say": "Possibly exposed: hashed account passwords, member records, some staff mailboxes and internal documents.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "white",
+    "tags": [
+     {
+      "small": "hashed",
+      "text": "passwords"
+     },
+     {
+      "small": "internal",
+      "text": "member records",
+      "style": "yellow"
+     },
+     {
+      "small": "some",
+      "text": "staff mailboxes",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "W three C says the attacker searched stolen mail for payment, banking and crypto terms.",
+   "show": "W3C says the attacker searched stolen mail for payment, banking and crypto terms.",
+   "scene": {
+    "type": "network",
+    "theme": "green",
+    "word": "money"
+   }
+  },
+  {
+   "say": "It reports no evidence of misuse so far, and says published web standards were not changed.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "gold",
+    "tags": [
+     {
+      "small": "so far",
+      "text": "no misuse seen"
+     },
+     {
+      "small": "web standards",
+      "text": "unchanged",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "On the twenty sixth, it found a smaller second intrusion and switched off more services.",
+   "show": "On the 26th, it found a smaller second intrusion and switched off more services.",
+   "scene": {
+    "type": "date",
+    "day": "26",
+    "month": "DECEMBER"
+   }
+  },
+  {
+   "say": "And on December twenty ninth, the US cyber agency C I S A listed the flaw as actively exploited.",
+   "show": "On December 29, the US cyber agency CISA listed the flaw as actively exploited.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "char",
+    "tags": [
+     {
+      "small": "CISA list",
+      "text": "actively exploited",
+      "style": "yellow"
+     },
+     {
+      "small": "severity",
+      "text": "9.8 / 10"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Run this checker as a service? Update to version twenty six point twelve point twenty two, and check for compromise.",
+   "show": "Run this checker as a service? Update to version 26.12.22, and check for compromise.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "tan",
+    "tags": [
+     {
+      "small": "update to",
+      "text": "26.12.22"
+     },
+     {
+      "small": "then",
+      "text": "check your logs",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Have a W three C account? Reset it, change any reused password, and verify urgent payment requests.",
+   "show": "Have a W3C account? Reset it, change any reused password, and verify urgent payment requests.",
+   "scene": {
+    "type": "cutouts",
+    "theme": "white",
+    "tags": [
+     {
+      "small": "reused password?",
+      "text": "change it"
+     },
+     {
+      "small": "payment request?",
+      "text": "verify it",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Because even the tool that checks your code needs checking.",
+   "scene": {
+    "type": "closer",
+    "line": "Check your checkers too.",
+    "tag": "WEB SECURITY"
+   }
+  }
+ ]
+}

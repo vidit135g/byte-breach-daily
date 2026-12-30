@@ -13,3 +13,4 @@
 - 2026-12-28 slot 2: Mistral AI Vibe sandboxes accessed by an intruder (statement of 27 December)
 - 2026-12-29 slot 1: Ansible Galaxy security incident, hub taken offline (researchers report zero-day; attack dated 7 December)
 - 2026-12-29 slot 2: Attacker copied Gemini 4 Hydrogen and Carbon code from a Google cloud testing environment (statement of 29 December)
+- 2026-12-30 slot 1: W3C internal systems breached through Nu HTML Checker flaw (CISA KEV listing of 29 December)
