@@ -1,4 +1,4 @@
-"""Daily news explainer Reel: collage-documentary style. One story is one JSON file.
+"""Daily news explainer Reel: rotating premium looks (premium.html); older looks stay available by name. One story is one JSON file.
 
   python3 news.py story.json --check
   python3 news.py story.json --stills out.jpg
@@ -15,9 +15,21 @@ FPS, W, H, SR = 30, 1080, 1920, 24000
 THEMES = ('green', 'tan', 'char', 'white', 'gold')
 NEED = {'hook': ['headline', 'punch'], 'date': ['day', 'month'], 'cutouts': [], 'counter': ['value', 'label'],
         'dots': ['value', 'label'], 'map': ['marks'], 'network': ['word'], 'closer': ['line']}
-LOOKS = ('collage', 'terminal', 'frontpage', 'poster')
+PREMIUM = ('aurora', 'noir', 'ledger', 'emerald')  # these take turns
+LOOKS = PREMIUM + ('collage', 'terminal', 'frontpage', 'poster')  # the last four only when a story asks
+VOICE = {'aurora': ('af_heart', 'en-us'), 'noir': ('bm_george', 'en-gb'), 'ledger': ('bf_emma', 'en-gb'), 'emerald': ('am_michael', 'en-us')}
+# who opens a noir story; each story gets a different face
+CAST = ('attacker', 'agent', 'caller', 'cbi', 'engineer')
+# clay graphics, picked from words in the story
+ART = (('mail', 'phish email mail message sms'), ('coin', 'bank rupee crore money fraud pay crypto coin fund'),
+       ('padlock', 'ransomware encrypt password credential lock'), ('bug', 'flaw vulnerability bug zero-day exploit malware'),
+       ('chip', 'chip semiconductor gpu processor hardware iphone phone device'), ('robot2', 'ai model agent gemini openai anthropic chatbot'),
+       ('cloud_blue', 'cloud server outage aws azure'), ('key', 'key token secret login account access'),
+       ('doc', 'data leak breach record document'), ('wall', 'firewall vpn network router gateway'),
+       ('globe', 'global web internet browser government country'), ('flag', 'attacker hacker gang theft stolen'), ('shield', 'patch security protect'))
 # music per look: tempo, pitch ratio
-SOUND = {'collage': (92, 1.0), 'terminal': (112, 0.89), 'frontpage': (80, 1.19), 'poster': (124, 1.335)}
+SOUND = {'collage': (92, 1.0), 'terminal': (112, 0.89), 'frontpage': (80, 1.19), 'poster': (124, 1.335),
+         'aurora': (100, 1.12), 'noir': (84, 0.79), 'ledger': (108, 1.0), 'emerald': (76, 0.94)}
 
 
 def pick_look(path, st):
@@ -27,7 +39,24 @@ def pick_look(path, st):
     queue = os.path.join(HERE, '..', 'queue')
     names = sorted(set(os.listdir(queue)) | {os.path.basename(path)})
     names = [n for n in names if n.endswith('.json')]
-    return LOOKS[names.index(os.path.basename(path)) % len(LOOKS)]
+    return PREMIUM[names.index(os.path.basename(path)) % len(PREMIUM)]
+
+
+def art(st, one=False):
+    """SVG of clay objects that match the story, on a 640x640 canvas."""
+    sys.path.insert(0, os.path.join(HERE, '..', '..', 'generator'))
+    import build as B
+    text = ' ' + ' '.join([st['title']] + [b['say'] for b in st['beats']]).lower()
+    scores = sorted(((sum(len(re.findall(r'\b' + w, text)) for w in words.split()), -i, name)
+                     for i, (name, words) in enumerate(ART)), reverse=True)
+    picks = [n for hits, _, n in scores if hits][:3]
+    for spare in ('shield', 'globe', 'key'):
+        if len(picks) < 3 and spare not in picks:
+            picks.append(spare)
+    slots = ((320, 330, 1.25), (515, 500, .6), (125, 505, .55))
+    if one:
+        return B.defs() + B.OBJ[picks[0]](320, 340, 1.35)
+    return B.defs() + ''.join(B.OBJ[n](x, y, k) for n, (x, y, k) in zip(picks, slots))
 
 
 STATES = 'an ap ar as br ch ct dn dd dl ga gj hr hp jk jh ka kl ld mp mh mn ml mz nl or py pb rj sk tn tg tr up ut wb'.split()
@@ -101,14 +130,15 @@ def character(sc):
 
 
 # ---------- audio ----------
-def narrate(beats):
+def narrate(beats, look='collage'):
     models = os.environ.get('TTS_DIR', '/home/claude/tts')
     path = os.path.join(models, 'kokoro-v1.0.onnx')
     if not os.path.exists(path):
         return None
     from kokoro_onnx import Kokoro
     k = Kokoro(path, os.path.join(models, 'voices-v1.0.bin'))
-    return [np.asarray(k.create(b['say'], voice='am_michael', speed=1.06, lang='en-us')[0], np.float32) for b in beats]
+    voice, lang = VOICE.get(look, ('am_michael', 'en-us'))
+    return [np.asarray(k.create(b['say'], voice=voice, speed=1.06, lang=lang)[0], np.float32) for b in beats]
 
 
 def music(total, look='collage'):
@@ -175,14 +205,25 @@ def timeline(st, audio):
     return scenes, t
 
 
-def prepare(scenes, look='collage'):
+def prepare(scenes, look='collage', st=None, path=''):
+    graphic = art(st) if look in PREMIUM else None
+    single = art(st, one=True) if look == 'emerald' else None
     for s in scenes:
         sc, credits = s['scene'], []
         if sc['type'] == 'hook':
-            sc['character'] = character(sc.get('character', {})) if look == 'collage' else None
+            want = sc.get('character') or {}
+            if look == 'collage':
+                sc['character'] = character(want)
+            elif look == 'noir':  # a different face from story to story
+                who = CAST[sum(map(ord, os.path.basename(path))) % len(CAST)]
+                sc['character'] = character({'who': who, 'mood': want.get('mood', 'focus'), 'pose': 'folded', 'room': 'lair' if who == 'attacker' else 'slate'})
+            else:
+                sc['character'] = None
             if sc.get('photo'):
                 sc['photo_url'], c = commons(sc['photo'])
                 credits.append(c)
+        if look in PREMIUM:
+            sc['art'], sc['art_one'] = graphic, single
         for p in sc.get('photos', []):
             if p.get('file'):
                 p['url'], c = commons(p['file'])
@@ -207,12 +248,12 @@ def main():
     if mode == '--check':
         print('ok')
         return
-    audio = narrate(st['beats'])
+    look = pick_look(path, st)
+    audio = narrate(st['beats'], look)
     if mode == '--out' and audio is None:
         sys.exit('TTS model not found; set TTS_DIR')
     scenes, total = timeline(st, audio)
-    look = pick_look(path, st)
-    prepare(scenes, look)
+    prepare(scenes, look, st, path)
     grain()
     india = open(os.path.join(HERE, 'india.svg')).read()
     india = india[india.index('<path'):india.rindex('</svg>')]
@@ -223,7 +264,7 @@ def main():
         pg = br.new_page(viewport={'width': W, 'height': H})
         errors = []
         pg.on('pageerror', lambda e: errors.append(str(e)))
-        pg.goto('file://' + os.path.join(HERE, 'news.html' if look == 'collage' else 'looks.html'))
+        pg.goto('file://' + os.path.join(HERE, 'premium.html' if look in PREMIUM else 'news.html' if look == 'collage' else 'looks.html'))
         pg.evaluate('s => { window.INDIA = s }', india)
         pg.evaluate('s => window.setup(s)', {'scenes': scenes, 'look': look})
         if errors:

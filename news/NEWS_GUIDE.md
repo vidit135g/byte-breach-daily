@@ -26,7 +26,7 @@ Fields: `id`, `title`, `caption`, `sources` (2+ URLs you opened), `beats`.
 - Short headline (under 40 characters) and punch line (under 40).
 
 ## Scenes (`scene.type`)
-- `hook`: headline, punch, optional photo, character {who, mood: smirk|smile|focus, pose: folded, room}
+- `hook`: headline, punch, optional photo
 - `date`: day, month
 - `cutouts`: tags [{small?, text, style?: paper|dark|yellow}] (max 3, short), optional photos [{file, label}] (max 2)
 - `counter`: value, decimals, prefix, suffix, kicker, label
@@ -46,7 +46,11 @@ Leave it out when unsure: a drawing is used instead.
 When a `map` scene is used add: "Map: svg-maps.com, CC BY 4.0."
 
 ## Looks
-There are four: `collage`, `terminal`, `frontpage`, `poster`. Leave `look` out of the story: the engine rotates them by queue order, so back-to-back Reels differ. Set a top-level `"look"` only when the owner asks for one. Check the stills in whichever look the story gets; the same text can fit one look and not another.
+Four premium looks take turns by queue order: `aurora`, `noir`, `ledger`, `emerald`. Each has its own colours, type, layout,
+narrator voice and music. Leave `look` out of the story; set it only when the owner asks. The graphics are picked from words in the
+title and narration, so name the thing plainly (bank, phishing, flaw, cloud, AI model, chip). In `noir` the opening face changes per story.
+The older looks (`collage`, `terminal`, `frontpage`, `poster`) run only if a story names one. Do not add a `character` unless the owner asks.
+Keep tag texts short (under 20 characters). Check the stills in whichever look the story gets.
 
 ## Before pushing
 1. `python3 news/engine/news.py <file> --check`
