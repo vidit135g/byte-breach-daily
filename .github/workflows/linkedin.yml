@@ -3,7 +3,7 @@ on:
   push:                      # touching linkedin/CHECK tests the connection; posts nothing
     paths: ["linkedin/CHECK"]
   workflow_run:
-    workflows: ["Post daily carousel", "Post breaking news reel", "Post security story reel"]
+    workflows: ["Post daily carousel", "Post breaking news reel", "Post security story reel", "Post extra items"]
     types: [completed]
   workflow_dispatch:
     inputs:

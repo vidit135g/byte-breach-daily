@@ -47,7 +47,7 @@ def channel():
 def pending():
     now = datetime.datetime.now(IST)
     markers = [("carousel", os.path.basename(os.path.dirname(p)), p) for p in glob.glob("editions/*/posted.json")]
-    for kind, root in (("news", "news"), ("story", "stories")):
+    for kind, root in (("news", "news"), ("story", "stories"), ("extra", "extra")):
         markers += [(kind, os.path.basename(p)[:-5], p) for p in glob.glob(f"{root}/posted/*.json")]
     out = []
     for kind, name, path in markers:
@@ -65,7 +65,7 @@ def content(kind, name, info):
         sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         base = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{sha}/editions/{name}"
         return m["caption"], [{"image": {"url": f"{base}/{s}"}} for s in m["slides"]]
-    root = "news" if kind == "news" else "stories"
+    root = {"news": "news", "story": "stories", "extra": "extra"}[kind]
     text = json.load(open(f"{root}/queue/{name}.json"))["caption"]
     url = call("GET", info["media_id"], {"fields": "media_url"}).get("media_url")
     if not url:
