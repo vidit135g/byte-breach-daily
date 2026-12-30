@@ -8,6 +8,10 @@ INK, MUTE, ACC = '#2a1a12', '#8a6150', '#c2461c'
 
 
 # ------------------------------------------------------------------ clay-style SVG objects
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import looks
+
+
 def defs():
     return '''<defs>
 <filter id="sh" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
@@ -304,37 +308,49 @@ def dots(i, n):
 def cover(d, n):
     if d['cover'].get('objs'):
         sl = [(140, 260, .7), (930, 250, .55), (170, 1210, .6), (950, 1080, .6), (960, 1260, .45), (80, 760, .45)]
-        objs = ''.join(OBJ[k](*sl[j]) for j, k in enumerate(d['cover']['objs'][:6]))
+        if LOOK == 'noir':
+            sl = [(800, 1090, 1.15), (960, 230, .45)]
+        elif LOOK == 'emerald':
+            sl = [(540, 350, .75), (130, 1210, .4), (950, 1210, .4)]
+        elif LOOK == 'ledger':
+            sl = [(250, 1180, .45), (540, 1190, .55), (830, 1180, .45)]
+        objs = ''.join(OBJ[k](*sl[j]) for j, k in enumerate(d['cover']['objs'][:len(sl)]))
     else:
         objs = (padlock(140, 260, .75, -14) + robot(930, 250, .55, 'purple') + controller(170, 1210, .6) +
             star(950, 1080, 70, 'gold', 15) + shield(960, 1260, .45, 'blue') + puzzle(80, 760, .45))
-    return f'''<section class="s light cover" style="{theme_style(d['cover'].get('theme', 'default'))}"><div class="brand">BYTE <i>&amp;</i> BREACH</div><div class="date">{d["date"]}</div>
+    return f'''<section class="s cover{tone()}" style="{theme_style(d['cover'].get('theme', 'default'))}"><div class="brand">BYTE <i>&amp;</i> BREACH</div><div class="date">{d["date"]}</div>
 <svg class="layer" viewBox="0 0 1080 1350">{defs()}{objs}</svg>
 <div class="center"><p>{d["cover"]["pre"]}</p><div class="big">{d["cover"]["big"]}</div></div>
 <div class="sub">{d["cover"]["sub"]}<br><span class="arrow">&rarr;</span></div>{dots(0, n)}</section>'''
 
 
+LOOK = 'aurora'
+
+
 def theme_style(name):
-    a, m, b1, b2, b3 = THEMES.get(name, THEMES['default'])
-    return f'--acc:{a};--mute:{m};--b1:{b1};--b2:{b2};--b3:{b3}'
+    return looks.variables(LOOK, THEMES.get(name, THEMES['default'])[0])
+
+
+def tone():
+    return ' night' if looks.LOOKS[LOOK]['dark'] else ''
 
 
 def story(st, i, n):
     th = st.get('theme', 'default')
-    cls = ('s ' + ('flip ' if st.get('layout') == 'flip' else '') + ('night' if th == 'night' else '')).strip()
+    cls = ('s ' + ('flip' if st.get('layout') == 'flip' else '') + tone()).strip()
     return f'''<section class="{cls}" style="{theme_style(th)}"><div class="brand" style="color:inherit">BYTE <i>&amp;</i> BREACH</div><div class="date">{i:02d} / {n - 2:02d}</div>
 <div class="txt"><div class="tag"><b>{i:02d}</b>{st["tag"]}</div><span class="pill">{st["pill"]}</span>
 <h2>{st["head"]}</h2><div class="big" style="font-size:{st.get("bigsize", 118)}px">{st["big"]}</div>
 <div class="body">{st["body"]}</div>
 <div class="why"><div class="ic">!</div><p>{st["why"]}</p></div>{f'<div class="note">{st["note"]}</div>' if st.get("note") else ''}</div>
-{art_svg(st["art"])}<div class="src">Source: {st["src"]}</div>{dots(i, n)}</section>'''
+<div class="disc"></div>{art_svg(st["art"])}<div class="src">Source: {st["src"]}</div>{dots(i, n)}</section>'''
 
 
 def ending(d, n):
     e = d['end']
     arc = '<path d="M150 760 Q540 520 930 760" stroke="#8a6150" stroke-width="5" fill="none" stroke-dasharray="2 16" stroke-linecap="round"/>'
-    return f'''<section class="s end"><div class="brand">BYTE <i>&amp;</i> BREACH</div><div class="date">{d["date"]}</div>
-<div style="position:absolute;left:90px;right:90px;top:900px;height:220px;z-index:3;display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.55);border:2.5px solid var(--mute);border-radius:40px;padding:0 40px 0 14px">
+    return f'''<section class="s end{tone()}" style="{theme_style('default')}"><div class="brand">BYTE <i>&amp;</i> BREACH</div><div class="date">{d["date"]}</div>
+<div class="sa" style="position:absolute;left:90px;right:90px;top:900px;height:220px;z-index:3;display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.55);border:2.5px solid var(--mute);border-radius:40px;padding:0 40px 0 14px">
 <svg width="190" height="200" viewBox="-230 -240 500 500" style="flex:0 0 190px">{defs()}{shield(0, 0, .9, 'blue')}</svg>
 <div><div style="font-size:22px;font-weight:800;letter-spacing:.14em;color:var(--acc)">ALSO ON ANDROID</div><div style="font-size:46px;font-weight:800;line-height:1.15;margin:4px 0">SecureAware app</div><div style="font-size:26px;font-weight:600;line-height:1.3">Security news with sources, plus scam-safety guides in English &amp; Hindi. Free on Google Play.</div></div></div>
 <div style="position:absolute;top:200px;left:60px;right:60px;z-index:3"><h2>{e["h1"]}<br><span>{e["h2"]}</span></h2><p class="lead">{e["lead"]}</p></div>
@@ -358,7 +374,9 @@ if __name__ == '__main__':
     out = sys.argv[2]
     os.makedirs(out, exist_ok=True)
     n = len(d['stories']) + 2
-    html = f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>' + cover(d, n) + \
+    LOOK = looks.pick(sys.argv[1], d)
+    print('look', LOOK)
+    html = f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}{looks.css(LOOK)}</style></head><body>' + cover(d, n) + \
         ''.join(story(s, i + 1, n) for i, s in enumerate(d['stories'])) + ending(d, n) + '</body></html>'
     open(f'{out}/carousel.html', 'w').write(html)
     asyncio.run(render(html, out, n))

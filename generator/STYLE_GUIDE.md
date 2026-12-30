@@ -1,6 +1,6 @@
 # Dynamic story styling (per story, in stories.json)
 
-Look and feel stays fixed (Manrope, layout, clay 3D style). Everything below changes with the news.
+Four looks (aurora, noir, ledger, emerald) take turns by edition date, set by the builder; leave `look` out of stories.json unless the owner asks. Look at every slide before pushing. Everything below changes with the news.
 
 - `theme`: breach | vuln | ai | policy | privacy | gaming | cloud | money | night | default
   (palette: accent colour, background gradient). Pick by topic; use `night` for dark/ransomware/underground stories; vary across a carousel.
