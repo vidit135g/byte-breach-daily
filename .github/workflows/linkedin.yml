@@ -1,5 +1,7 @@
 name: Copy posts to LinkedIn
 on:
+  push:                      # touching linkedin/CHECK tests the connection; posts nothing
+    paths: ["linkedin/CHECK"]
   workflow_run:
     workflows: ["Post daily carousel", "Post breaking news reel", "Post security story reel"]
     types: [completed]
@@ -25,7 +27,7 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-        run: python3 publisher/crosspost.py ${{ inputs.check && 'check' || '' }}
+        run: python3 publisher/crosspost.py ${{ (inputs.check || github.event_name == 'push') && 'check' || '' }}
       - name: Record sent markers
         if: always()
         run: |

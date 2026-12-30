@@ -94,10 +94,15 @@ def main():
     if not KEY:
         print("BUFFER_API_KEY not set: LinkedIn copying is off.")
         return 0
-    c = channel()
+    try:
+        c = channel()
+    except Exception as e:
+        print(f"::error::{str(e)[:400]}")
+        return 1
     items = pending()
     print(f"LinkedIn page: {c['name']}. Waiting: {[f'{k} {n}' for _, k, n, _ in items]}")
     if check:
+        print(f"::notice::LinkedIn connection OK: {c['name']}")
         return 0
     failed = 0
     for _, kind, name, info in items:
@@ -109,7 +114,7 @@ def main():
             print(f"SENT {kind} {name}")
         except Exception as e:  # no marker, so the next run tries again
             failed = 1
-            print(f"FAILED {kind} {name}: {str(e)[:600]}", file=sys.stderr)
+            print(f"::error::LinkedIn copy failed for {kind} {name}: {str(e)[:400]}")
     return failed
 
 
