@@ -1,0 +1,175 @@
+{
+ "id": "citrix-cem-breach",
+ "title": "Citrix breach: rotate every stored secret",
+ "caption": "Citrix says an attacker got into the production environment of its Citrix Endpoint Management (CEM) cloud service on 24 December and copied customer data. The way in was a known flaw, CVE-2026-90436, affecting Apache Axis 1.4.\n\nUsing CEM cloud? Citrix advises every customer, contacted or not, to rotate API keys and tokens, renew certificates, reset directory and device-policy passwords, review devices and accounts for unfamiliar activity since 24 December, and check their own notification duties.\n\nSource: Citrix security incident notice, GovInfoSecurity.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#cybersecurity #citrix #databreach #mdm #infosec #cloudsecurity #technews #itaudit",
+ "sources": [
+  "https://community.citrix.com/techzone-blogs/110_security-updates/notice-of-security-incident-citrix-endpoint-management-cloud-service-r1675/",
+  "https://www.govinfosecurity.com/citrix-details-christmas-eve-breach-urges-secrets-rotation-a-33838"
+ ],
+ "beats": [
+  {
+   "say": "Citrix says an attacker broke into its cloud service for managing work phones, and copied customer data.",
+   "scene": {
+    "type": "hook",
+    "headline": "CITRIX PHONE MANAGER BREACHED",
+    "punch": "Rotate every stored secret",
+    "art_file": "../art/2026-12-30-2-citrix-cem/hook.svg"
+   }
+  },
+  {
+   "say": "It happened on December twenty fourth, Christmas Eve. Citrix disclosed it on the twenty eighth.",
+   "show": "It happened on December 24, Christmas Eve. Citrix disclosed it on the 28th.",
+   "scene": {
+    "type": "date",
+    "day": "24",
+    "month": "DECEMBER"
+   }
+  },
+  {
+   "say": "The service is Citrix Endpoint Management, which companies use to run phones and other devices.",
+   "scene": {
+    "type": "cutouts",
+    "tags": [
+     {
+      "small": "Citrix",
+      "text": "Endpoint Mgmt"
+     },
+     {
+      "small": "formerly",
+      "text": "XenMobile",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The way in was a known flaw in Apache Axis one point four, an old component that is no longer maintained.",
+   "show": "The way in was a known flaw in Apache Axis 1.4, an old component that is no longer maintained.",
+   "scene": {
+    "type": "illustration",
+    "file": "../art/2026-12-30-2-citrix-cem/wayin.svg",
+    "title": "An old flaw",
+    "note": "CVE-2026-90436"
+   }
+  },
+  {
+   "say": "From one server, the attacker reached service credentials, customer databases and backup data.",
+   "scene": {
+    "type": "cutouts",
+    "tags": [
+     {
+      "small": "service",
+      "text": "credentials"
+     },
+     {
+      "small": "customer",
+      "text": "databases",
+      "style": "yellow"
+     },
+     {
+      "small": "and",
+      "text": "backup data",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Stolen data can include names, emails, phone numbers, device location history, and stored passwords, tokens and certificates.",
+   "scene": {
+    "type": "illustration",
+    "file": "../art/2026-12-30-2-citrix-cem/taken.svg",
+    "title": "What can be exposed",
+    "note": "Varies by customer"
+   }
+  },
+  {
+   "say": "Only some cloud customers are affected. Citrix has not said how many.",
+   "scene": {
+    "type": "cutouts",
+    "tags": [
+     {
+      "small": "affected",
+      "text": "some customers"
+     },
+     {
+      "small": "how many?",
+      "text": "not disclosed",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "For those, it treats every stored key as exposed, even the encrypted ones.",
+   "scene": {
+    "type": "cutouts",
+    "tags": [
+     {
+      "small": "every stored",
+      "text": "key"
+     },
+     {
+      "small": "even if",
+      "text": "encrypted",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Use the cloud service? Rotate A P I keys and tokens, replace certificates, and reset directory passwords.",
+   "show": "Use the cloud service? Rotate API keys and tokens, replace certificates, and reset directory passwords.",
+   "scene": {
+    "type": "illustration",
+    "file": "../art/2026-12-30-2-citrix-cem/rotate.svg",
+    "title": "Rotate it all",
+    "note": "Contacted or not"
+   }
+  },
+  {
+   "say": "Also change Wi-Fi and V P N passwords set in device policies, and warn staff about phishing.",
+   "show": "Also change Wi-Fi and VPN passwords set in device policies, and warn staff about phishing.",
+   "scene": {
+    "type": "cutouts",
+    "tags": [
+     {
+      "small": "change",
+      "text": "Wi-Fi + VPN"
+     },
+     {
+      "small": "warn staff",
+      "text": "phishing",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Run XenMobile Server yourself? This data theft did not involve you, but install the patch.",
+   "scene": {
+    "type": "cutouts",
+    "tags": [
+     {
+      "small": "self-hosted?",
+      "text": "not involved"
+     },
+     {
+      "small": "but still",
+      "text": "install patch",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Because a tool that manages your phones holds a lot of keys.",
+   "scene": {
+    "type": "closer",
+    "line": "One console. A lot of keys.",
+    "tag": "DEVICE SECURITY",
+    "art_file": "../art/2026-12-30-2-citrix-cem/closer.svg"
+   }
+  }
+ ]
+}
