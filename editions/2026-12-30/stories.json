@@ -1,0 +1,113 @@
+{
+ "date": "30 Dec 2026",
+ "cover": {
+  "pre": "Firewalls, banks, AI labs:",
+  "big": "EVERYONE'S EXPOSED",
+  "sub": "Four stories to read<br>before the year ends",
+  "theme": "vuln",
+  "objs": [
+   "wall",
+   "bug",
+   "key",
+   "coin",
+   "chip",
+   "doc"
+  ]
+ },
+ "stories": [
+  {
+   "tag": "PATCH NOW",
+   "pill": "Don't expose the admin port",
+   "head": "SonicWall's critical<br><strong>VPN flaw is on</strong>",
+   "big": "CISA'S<br>HIT LIST",
+   "bigsize": 112,
+   "body": "<b>CVE-2026-152654</b> (CVSS 9.8) is an auth bypass in SonicWall SMA 1000 management. CISA added it to its exploited-flaws list on 28 Dec. Fix: firmware <b>12.4.3-04052</b>.",
+   "why": "Keep management interfaces off the internet.",
+   "note": "SonicWall hasn't confirmed customer impact.",
+   "src": "The Hacker News, SecurityWeek, Cybersecurity Dive",
+   "art": "wall+bug+key",
+   "theme": "vuln",
+   "layout": "right"
+  },
+  {
+   "tag": "INDIA",
+   "pill": "Cause and impact still unclear",
+   "head": "Axis Bank reports a<br><strong>cyber incident,</strong>",
+   "big": "NO OPS<br>IMPACT",
+   "body": "Axis told stock exchanges on 27 Dec it <b>detected a cybersecurity incident</b> and began remedial steps. Its early view: <b>banking and payments weren't disrupted</b>.",
+   "why": "Cause and any data exposure aren't disclosed yet.",
+   "note": "Not a confirmed data breach.",
+   "src": "Reuters via SRN News, Tax Concept (Axis filing)",
+   "art": "coin+shield",
+   "theme": "money",
+   "layout": "flip"
+  },
+  {
+   "tag": "AI &times; CRYPTOGRAPHY",
+   "pill": "AI labs are locking things down",
+   "head": "Google bars Gemini<br><strong>from cracking</strong>",
+   "big": "ENCRYPTION",
+   "bigsize": 100,
+   "body": "DeepMind added <b>cryptanalysis safeguards</b> to Gemini Carbon and Neon. Policy will ban using its models to weaken widely used encryption. Defensive and post-quantum work stays allowed.",
+   "why": "AI labs are fencing off the riskiest research.",
+   "src": "Google DeepMind, Neowin",
+   "art": "robot2+padlock+key",
+   "theme": "ai",
+   "layout": "right"
+  },
+  {
+   "tag": "DATA BREACH",
+   "pill": "Its own tool was the way in",
+   "head": "W3C got breached<br><strong>through its own</strong>",
+   "big": "HTML<br>CHECKER",
+   "bigsize": 120,
+   "body": "An attacker used a <b>CVSS 9.8</b> flaw in the Nu HTML Checker on 19-20 Dec, stayed ~<b>32 hours</b> and copied hashed account passwords. W3C reset every password. Patch: <b>26.12.22</b>.",
+   "why": "Patch self-hosted tools and rotate secrets.",
+   "note": "W3C found no evidence of misuse so far.",
+   "src": "The Hacker News, CSO Online",
+   "art": "doc+bug+key",
+   "theme": "breach",
+   "layout": "flip"
+  }
+ ],
+ "end": {
+  "h1": "Admin panels aren't public.",
+  "h2": "Secrets aren't forever.",
+  "lead": "Four habits that would have helped this week:",
+  "checks": [
+   "Hide management interfaces",
+   "Patch VPN and gateway gear first",
+   "Rotate credentials after any breach",
+   "Verify bank alerts from official channels"
+  ],
+  "cta": "Follow @theabsolutecorporation"
+ },
+ "post": {
+  "hook": "A critical firewall flaw, a bank incident and an AI lab locking down code-breaking. Here's the week's signal 👇",
+  "lines": [
+   "SonicWall SMA 1000 auth bypass (CVSS 9.8) is on CISA's exploited list. Update to 12.4.3-04052",
+   "Axis Bank reports a cyber incident. Early view: no hit to operations, details pending",
+   "Google adds cryptanalysis safeguards to Gemini and bans using it to weaken encryption",
+   "W3C was breached via its own HTML checker. Every account password reset"
+  ],
+  "closer": "Save this. Send it to the one friend who still leaves admin panels open. 🔐",
+  "hashtags": [
+   "cybersecurity",
+   "infosec",
+   "technews",
+   "ainews",
+   "databreach",
+   "cyberattack",
+   "sonicwall",
+   "cisa",
+   "axisbank",
+   "w3c",
+   "gemini",
+   "cryptography",
+   "securitynews",
+   "bytenbreach",
+   "techindia",
+   "cybersecurityawareness"
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "slides": [
+    "slide_01.jpg",
+    "slide_02.jpg",
+    "slide_03.jpg",
+    "slide_04.jpg",
+    "slide_05.jpg",
+    "slide_06.jpg"
+  ],
+  "caption": "A critical firewall flaw, a bank incident and an AI lab locking down code-breaking. Here's the week's signal 👇\n\n01 SonicWall SMA 1000 auth bypass (CVSS 9.8) is on CISA's exploited list. Update to 12.4.3-04052\n02 Axis Bank reports a cyber incident. Early view: no hit to operations, details pending\n03 Google adds cryptanalysis safeguards to Gemini and bans using it to weaken encryption\n04 W3C was breached via its own HTML checker. Every account password reset\n\nSave this. Send it to the one friend who still leaves admin panels open. 🔐\n\nFollow @theabsolutecorporation for daily security & AI news. No fluff, just the signal.\n\n📱 Also try our SecureAware app (free on Google Play): sourced security news and scam-safety guides.\n\nSources: The Hacker News, SecurityWeek, Cybersecurity Dive, Reuters via SRN News, Tax Concept (Axis filing), Google DeepMind, Neowin, CSO Online\n\n#cybersecurity #infosec #technews #ainews #databreach #cyberattack #sonicwall #cisa #axisbank #w3c #gemini #cryptography #securitynews #bytenbreach #techindia #cybersecurityawareness",
+  "stories": [
+    "SonicWall's critical VPN flaw is on",
+    "Axis Bank reports a cyber incident,",
+    "Google bars Gemini from cracking",
+    "W3C got breached through its own"
+  ]
+}
