@@ -14,7 +14,8 @@ close-up, desk seen from above, underwater or space metaphor. Invent new charact
 
 ## File rules
 - SVG with `viewBox="0 0 900 900"`, one scene per file, its own full background, at least 25 shapes (60+ looks much better).
-- Shapes, paths and gradients only: no text, images, scripts, filters or outside links.
+- Shapes, paths and gradients only: no text, images, scripts, filters, `<style>` or outside links.
+- Colours as hex (`#1a2b3c`) with `opacity` attributes. Never `hsl()`, `var()` or other CSS colour functions: they render black.
 - Keep the subject near the middle: frames may be circles, arches or hexagons and crop the corners.
 - No violence, gore, weapons pointed at people, or how-to detail.
 

@@ -413,8 +413,7 @@ def build(sc, dur, tone):
         pic = TH.drawing(sc['_path'], 940)
         if pic.height > 1040:
             pic = pic.resize((int(pic.width * 1040 / pic.height), 1040), Image.LANCZOS)
-        framed = Image.new('RGBA', (pic.width + 20, pic.height + 20), TH.THEMES[THEME]['accent'] + (255,))
-        framed.paste(pic, (10, 10), pic)
+        framed = TH.clip_art(THEME, pic)
         low = look['low_title']
         s.add(framed, (540, 700 if low and sc.get('title') else 880), 0.0)
         if sc.get('title'):

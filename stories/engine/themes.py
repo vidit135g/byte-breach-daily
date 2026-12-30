@@ -1,7 +1,7 @@
 """Each story Reel gets its own theme (design.py): background, type, colours, picture frame, title layout, cast colouring."""
 import os
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 import design as DS
@@ -45,16 +45,7 @@ def grade(t, wall):
     return Image.fromarray(a.astype(np.uint8))
 
 
-def frame_scene(t, scene):
-    """Show the character scene as the theme's kind of picture: panel, comic cell, circle, arch or full frame."""
-    kind = THEMES[t]['frame']
-    if kind == 'full':
-        return scene
-    ac = THEMES[t]['accent']
-    box, at = {'circle': ((80, 400, 1000, 1320), (80, 430)), 'arch': ((110, 380, 970, 1380), (110, 390))}.get(
-        kind, ((60, 420, 1020, 1420), (60, 400)))
-    crop = scene.convert('RGBA').crop(box)
-    w, h = crop.size
+def frame_mask(kind, w, h):
     mask = Image.new('L', (w * 2, h * 2), 0)
     d = ImageDraw.Draw(mask)
     W2, H2 = w * 2 - 1, h * 2 - 1
@@ -73,6 +64,35 @@ def frame_scene(t, scene):
     else:
         d.rounded_rectangle([0, 0, W2, H2], 90 if kind == 'panel' else 6, fill=255)
     mask = mask.resize((w, h), Image.LANCZOS)
+    return mask
+
+
+def clip_art(t, pic):
+    """A drawing cut to the theme's frame shape, with an accent edge."""
+    kind = THEMES[t]['frame']
+    kind = 'panel' if kind == 'full' else kind
+    if kind == 'circle':
+        side = min(pic.size)
+        pic = pic.crop(((pic.width - side) // 2, (pic.height - side) // 2, (pic.width + side) // 2, (pic.height + side) // 2))
+    w, h = pic.width + 24, pic.height + 24
+    out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    out.paste(Image.new('RGBA', (w, h), THEMES[t]['accent'] + (255,)), (0, 0), frame_mask(kind, w, h))
+    inner = frame_mask(kind, pic.width, pic.height)
+    out.paste(pic, (12, 12), ImageChops.multiply(inner, pic.getchannel('A')))
+    return out
+
+
+def frame_scene(t, scene):
+    """Show the character scene as the theme's kind of picture: panel, comic cell, circle, arch or full frame."""
+    kind = THEMES[t]['frame']
+    if kind == 'full':
+        return scene
+    ac = THEMES[t]['accent']
+    box, at = {'circle': ((80, 400, 1000, 1320), (80, 430)), 'arch': ((110, 380, 970, 1380), (110, 390))}.get(
+        kind, ((60, 420, 1020, 1420), (60, 400)))
+    crop = scene.convert('RGBA').crop(box)
+    w, h = crop.size
+    mask = frame_mask(kind, w, h)
     out = background(t)
     pad = 12
     big = mask.resize((w + 24, h + 24), Image.LANCZOS)

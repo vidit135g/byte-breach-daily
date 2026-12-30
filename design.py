@@ -187,6 +187,8 @@ def check_art(content_path, names, minimum):
             err.append(f'{name}: needs an <svg> with a viewBox')
         if re.search(r'<(script|image|foreignObject|text)\b|href\s*=\s*["\'](?!#)|url\((?!#)', s):
             err.append(f'{name}: shapes and gradients only (no script, text, images or outside links)')
+        if re.search(r'(hsla?|hwb|lab|lch|oklab|oklch|var|color-mix|light-dark)\(|<(style|filter)\b', s, re.I):
+            err.append(f'{name}: use hex colours and plain attributes (no hsl(), var(), <style> or filters; they render black)')
         if len(re.findall(r'<(path|circle|rect|ellipse|polygon|polyline|line)\b', s)) < 25:
             err.append(f'{name}: too plain; draw a real scene (at least 25 shapes)')
         if others.get(p) in [v for k, v in others.items() if k != p and k not in mine] or others.get(p) in seen:
