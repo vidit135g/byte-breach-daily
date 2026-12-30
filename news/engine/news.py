@@ -10,12 +10,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STORY_ENGINE = os.path.join(HERE, '..', '..', 'stories', 'engine')
 import numpy as np
 from PIL import Image
+sys.path.insert(0, os.path.join(HERE, '..', '..'))
+import design as DS
 
 FPS, W, H, SR = 30, 1080, 1920, 24000
 THEMES = ('green', 'tan', 'char', 'white', 'gold')
 NEED = {'hook': ['headline', 'punch'], 'date': ['day', 'month'], 'cutouts': [], 'counter': ['value', 'label'],
-        'dots': ['value', 'label'], 'map': ['marks'], 'network': ['word'], 'closer': ['line']}
-PREMIUM = ('aurora', 'noir', 'ledger', 'emerald')  # these take turns
+        'dots': ['value', 'label'], 'map': ['marks'], 'network': ['word'], 'closer': ['line'], 'illustration': ['file']}
+NEW_RULES_FROM = '2026-12-31'  # posts dated from here on must bring their own drawings
+PREMIUM = ('gen', 'aurora', 'noir', 'ledger', 'emerald')  # 'gen' is a fresh theme per story (design.py); the rest only by name
 LOOKS = PREMIUM + ('collage', 'terminal', 'frontpage', 'poster')  # the last four only when a story asks
 VOICE = {'aurora': ('af_heart', 'en-us'), 'noir': ('bm_george', 'en-gb'), 'ledger': ('bf_emma', 'en-gb'), 'emerald': ('am_michael', 'en-us')}
 # who opens a noir story; each story gets a different face
@@ -33,13 +36,16 @@ SOUND = {'collage': (92, 1.0), 'terminal': (112, 0.89), 'frontpage': (80, 1.19),
 
 
 def pick_look(path, st):
-    """A story may name its look; otherwise the looks take turns in queue order, so no two neighbours match."""
-    if st.get('look'):
-        return st['look']
-    queue = os.path.join(HERE, '..', 'queue')
-    names = sorted(set(os.listdir(queue)) | {os.path.basename(path)})
-    names = [n for n in names if n.endswith('.json')]
-    return PREMIUM[names.index(os.path.basename(path)) % len(PREMIUM)]
+    """Every story gets its own generated theme unless it names an older look."""
+    return st.get('look') or 'gen'
+
+
+def art_names(st):
+    out = []
+    for b in st.get('beats', []):
+        sc = b.get('scene', {})
+        out += [sc[k] for k in ('art_file', 'file') if k in sc and str(sc[k]).endswith('.svg')]
+    return out
 
 
 def art(st, one=False):
@@ -62,7 +68,7 @@ def art(st, one=False):
 STATES = 'an ap ar as br ch ct dn dd dl ga gj hr hp jk jh ka kl ld mp mh mn ml mz nl or py pb rj sk tn tg tr up ut wb'.split()
 
 
-def validate(st):
+def validate(st, path=''):
     err = [f'missing "{k}"' for k in ('id', 'title', 'caption', 'sources', 'beats') if not st.get(k)]
     if len(st.get('sources', [])) < 2:
         err.append('need at least 2 sources')
@@ -88,6 +94,12 @@ def validate(st):
             err.append(f'beat {i}: at most 3 tags and 2 photos')
     if beats and (beats[0]['scene'].get('type') != 'hook' or beats[-1]['scene'].get('type') != 'closer'):
         err.append('first scene must be "hook" and last "closer"')
+    if path and os.path.basename(path)[:10] >= NEW_RULES_FROM:
+        if st.get('look'):
+            err.append('leave "look" out: each story gets its own theme')
+        if not beats or not beats[0].get('scene', {}).get('art_file'):
+            err.append('the hook needs "art_file": a new drawing made for this story')
+        err += DS.check_art(path, art_names(st), 3)
     return err
 
 
@@ -210,6 +222,9 @@ def prepare(scenes, look='collage', st=None, path=''):
     single = art(st, one=True) if look == 'emerald' else None
     for s in scenes:
         sc, credits = s['scene'], []
+        for key, out in (('art_file', 'custom'), ('file', 'custom')):
+            if str(sc.get(key, '')).endswith('.svg'):
+                sc[out] = re.sub(r'<\?xml[^>]*>', '', open(DS.art_path(path, sc[key]), encoding='utf-8').read())
         if sc['type'] == 'hook':
             want = sc.get('character') or {}
             if look == 'collage':
@@ -241,7 +256,7 @@ def grain():
 def main():
     path, mode = sys.argv[1], sys.argv[2]
     st = json.load(open(path))
-    err = validate(st)
+    err = validate(st, path)
     if err:
         print('INVALID:\n  ' + '\n  '.join(err))
         sys.exit(1)
@@ -249,6 +264,17 @@ def main():
         print('ok')
         return
     look = pick_look(path, st)
+    design = None
+    if look == 'gen':
+        design = DS.spec('news', path, st)
+        n = design['n']
+        VOICE['gen'] = (('af_heart', 'en-us'), ('bm_george', 'en-gb'), ('am_michael', 'en-us'), ('bf_emma', 'en-gb'), ('af_bella', 'en-us'),
+                        ('am_adam', 'en-us'), ('bf_isabella', 'en-gb'))[n % 7]
+        SOUND['gen'] = (72 + (n * 17) % 60, 2 ** (((n * 5) % 12 - 6) / 12))
+        buf = io.BytesIO()
+        DS.background(design).convert('RGB').save(buf, 'JPEG', quality=92)
+        design['bg_url'] = 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
+        print('theme:', {k: design[k] for k in ('pattern', 'font', 'card', 'frame', 'accent', 'light')})
     audio = narrate(st['beats'], look)
     if mode == '--out' and audio is None:
         sys.exit('TTS model not found; set TTS_DIR')
@@ -266,7 +292,7 @@ def main():
         pg.on('pageerror', lambda e: errors.append(str(e)))
         pg.goto('file://' + os.path.join(HERE, 'premium.html' if look in PREMIUM else 'news.html' if look == 'collage' else 'looks.html'))
         pg.evaluate('s => { window.INDIA = s }', india)
-        pg.evaluate('s => window.setup(s)', {'scenes': scenes, 'look': look})
+        pg.evaluate('s => window.setup(s)', {'scenes': scenes, 'look': look, 'design': design})
         if errors:
             sys.exit('page error: ' + errors[0])
 

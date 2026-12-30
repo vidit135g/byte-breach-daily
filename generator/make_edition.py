@@ -18,6 +18,9 @@ def plain(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
 
 
+SRC = ''
+
+
 def validate(d):
     st = d.get("stories", [])
     assert 3 <= len(st) <= 8, f"need 3-8 stories, got {len(st)}"
@@ -25,10 +28,16 @@ def validate(d):
         miss = [k for k in REQ_STORY if k not in s]
         assert not miss, f"story {i} missing {miss}"
         parts = s["art"].split("+") if isinstance(s["art"], str) else s["art"]
-        assert 1 <= len(parts) <= 4 and all(a in ARTS for a in parts), f"story {i}: unknown art {s['art']!r}; use 1-4 of {sorted(ARTS)} joined by +"
+        assert str(s["art"]).endswith(".svg") or 1 <= len(parts) <= 4 and all(a in ARTS for a in parts), f"story {i}: unknown art {s['art']!r}; use 1-4 of {sorted(ARTS)} joined by +"
         assert s.get("theme", "default") in THEMES, f"story {i}: unknown theme {s.get('theme')!r}; use one of {sorted(THEMES)}"
         assert s.get("layout", "right") in ("right", "flip"), f"story {i}: layout must be right or flip"
         assert s["src"].count(",") >= 1, f"story {i}: needs 2+ sources in 'src' (comma separated)"
+    if os.path.basename(os.path.dirname(SRC))[:10] >= "2026-12-31":
+        names = [x for x in [d.get("cover", {}).get("art_file")] + [s["art"] for s in st] if str(x).endswith(".svg")]
+        assert d.get("cover", {}).get("art_file"), "cover.art_file required: a new drawing for this carousel"
+        assert not d.get("look"), "leave look out: each carousel gets its own theme"
+        err = _b.looks.DS.check_art(SRC, names, 1 + len(st))
+        assert not err, "; ".join(err)
     p = d.get("post", {})
     assert p.get("hook") and p.get("closer") and p.get("hashtags"), "post.hook/closer/hashtags required"
     assert len(p.get("lines", [])) == len(st), "post.lines must match number of stories"
@@ -55,6 +64,8 @@ def caption(d):
 
 def main(path):
     d = json.load(open(path))
+    global SRC
+    SRC = os.path.abspath(path)
     validate(d)
     out = os.path.dirname(os.path.abspath(path))
     with tempfile.TemporaryDirectory() as tmp:

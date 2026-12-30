@@ -45,12 +45,9 @@ Leave it out when unsure: a drawing is used instead.
 2-4 short paragraphs, a "Source:" line naming the publishers, "Follow @theabsolutecorporation", 5-10 hashtags.
 When a `map` scene is used add: "Map: svg-maps.com, CC BY 4.0."
 
-## Looks
-Four premium looks take turns by queue order: `aurora`, `noir`, `ledger`, `emerald`. Each has its own colours, type, layout,
-narrator voice and music. Leave `look` out of the story; set it only when the owner asks. The graphics are picked from words in the
-title and narration, so name the thing plainly (bank, phishing, flaw, cloud, AI model, chip). In `noir` the opening face changes per story.
-The older looks (`collage`, `terminal`, `frontpage`, `poster`) run only if a story names one. Do not add a `character` unless the owner asks.
-Keep tag texts short (under 20 characters). Check the stills in whichever look the story gets.
+## Looks and drawings
+Each story gets its own theme automatically: leave `look` out, and do not add a `character`. Every story needs new drawings
+made for it (at least 3, the hook included): follow ART_GUIDE.md at the repo root. Keep tag texts short (under 20 characters).
 
 ## Before pushing
 1. `python3 news/engine/news.py <file> --check`

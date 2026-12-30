@@ -1,24 +1,30 @@
-"""Five looks for the story Reels. They take turns by queue order, so neighbouring Reels never match."""
+"""Each story Reel gets its own theme (design.py): background, type, colours, picture frame, title layout, cast colouring."""
 import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+import design as DS
 
 HERE = os.path.dirname(__file__)
 W, H = 1080, 1920
 
-THEMES = {
-    'gold':      dict(font='bebas',   accent=(255, 196, 76),  second=(255, 232, 170), top=(10, 12, 28),   bot=(30, 26, 52),
-                      card=(52, 46, 80),   grade=(34, 28, 66),   frame='panel',  clay=True,  low_title=False),
-    'blueprint': dict(font='grotesk', accent=(72, 224, 255),  second=(180, 240, 255), top=(9, 36, 82),    bot=(12, 58, 120),
-                      card=(20, 70, 130),  grade=(14, 74, 140),  frame='full',   clay=False, low_title=True),
-    'paper':     dict(font='serif',   accent=(255, 92, 66),   second=(255, 190, 90),  top=(243, 233, 212), bot=(228, 212, 184),
-                      card=(70, 54, 60),   grade=(150, 100, 70), frame='comic',  clay=True,  low_title=True),
-    'sunset':    dict(font='archivo', accent=(255, 224, 96),  second=(255, 160, 180), top=(52, 22, 92),   bot=(238, 106, 66),
-                      card=(120, 50, 100), grade=(130, 44, 90),  frame='circle', clay=False, low_title=False),
-    'mint':      dict(font='grotesk', accent=(110, 240, 180), second=(200, 255, 225), top=(4, 34, 38),    bot=(8, 62, 62),
-                      card=(18, 88, 84),   grade=(8, 80, 76),    frame='arch',   clay=True,  low_title=False),
-}
-ORDER = ('gold', 'blueprint', 'paper', 'sunset', 'mint')
+FILES = {'grotesk': 'grotesk', 'serif': 'serif', 'archivo': 'archivo', 'bebas': 'bebas', 'playfair': 'playfair', 'mono': 'mono', 'manrope': 'grotesk'}
+THEMES = {}
+N = [0]  # story number, drives the cast
+
+
+def make(path, story):
+    """This story's own theme, from design.py."""
+    d = DS.spec('stories', path, story)
+    bg = [DS.rgb(c) for c in d['bg']]
+    ac = DS.rgb(d['accent'])
+    deep = bg[1] if not d['light'] else tuple(int(v * .5) for v in DS.rgb(d['accent2']))
+    THEMES['own'] = dict(design=d, font=FILES[d['font']], accent=ac, second=DS.rgb(d['accent2']) if not d['light'] else (255, 214, 150),
+                         card=deep if max(deep) < 190 else (70, 60, 80), grade=deep, frame=d['frame'], clay=d['n'] % 2 == 0,
+                         low_title=d['low_title'])
+    N[0] = d['n']
+    return 'own'
 
 
 def font_path(t):
@@ -26,51 +32,7 @@ def font_path(t):
 
 
 def background(t):
-    c = THEMES[t]
-    y = np.linspace(0, 1, H)[:, None, None]
-    a = (np.array(c['top'], np.float32) * (1 - y) + np.array(c['bot'], np.float32) * y)
-    im = Image.fromarray(np.repeat(a, W, 1).astype(np.uint8)).convert('RGBA')
-    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    ac = c['accent']
-    if t == 'gold':
-        d.polygon([(400, -20), (680, -20), (1060, 1920), (20, 1920)], fill=(255, 226, 160, 30))
-        lay = lay.filter(ImageFilter.GaussianBlur(30))
-        d = ImageDraw.Draw(lay)
-        rs = np.random.RandomState(3)
-        for _ in range(70):
-            x, yy, r = rs.randint(0, W), rs.randint(0, H), rs.randint(2, 6)
-            d.ellipse([x - r, yy - r, x + r, yy + r], fill=ac + (int(rs.randint(40, 110)),))
-    elif t == 'blueprint':
-        for x in range(0, W, 60):
-            d.line([(x, 0), (x, H)], fill=(255, 255, 255, 46 if x % 300 == 0 else 20), width=2)
-        for yy in range(0, H, 60):
-            d.line([(0, yy), (W, yy)], fill=(255, 255, 255, 46 if yy % 300 == 0 else 20), width=2)
-        for r in (240, 380):
-            d.arc([900 - r, 260 - r, 900 + r, 260 + r], 0, 360, fill=ac + (60,), width=3)
-    elif t == 'paper':
-        for yy in range(0, H, 26):
-            for x in range((yy // 26 % 2) * 13, W, 26):
-                r = 1 + 5 * max(0, (yy / H - .45)) + 3 * max(0, (.18 - yy / H)) * 3
-                d.ellipse([x - r, yy - r, x + r, yy + r], fill=(120, 80, 50, 60))
-        d.rectangle([34, 34, W - 34, H - 34], outline=(60, 40, 34, 150), width=5)
-    elif t == 'sunset':
-        d.ellipse([190, 720, 890, 1420], fill=(255, 206, 120, 110))
-        rs = np.random.RandomState(8)
-        x = -10
-        while x < W:
-            bw, bh = rs.randint(90, 180), rs.randint(220, 560)
-            d.rectangle([x, H - bh, x + bw, H], fill=(36, 14, 58, 235))
-            for wy in range(H - bh + 26, H - 30, 46):
-                for wx in range(x + 16, x + bw - 24, 36):
-                    if rs.rand() < .3:
-                        d.rectangle([wx, wy, wx + 14, wy + 20], fill=(255, 214, 120, 170))
-            x += bw + 6
-    else:
-        for r in range(160, 1500, 130):
-            d.ellipse([540 - r, 900 - r, 540 + r, 900 + r], outline=ac + (38,), width=5)
-    im.alpha_composite(lay)
-    return im
+    return DS.background(THEMES[t]['design'])
 
 
 def grade(t, wall):
@@ -89,23 +51,32 @@ def frame_scene(t, scene):
     if kind == 'full':
         return scene
     ac = THEMES[t]['accent']
-    box, at = {'panel': ((60, 420, 1020, 1420), (60, 400)), 'comic': ((60, 420, 1020, 1420), (60, 400)),
-               'circle': ((80, 400, 1000, 1320), (80, 430)), 'arch': ((110, 380, 970, 1380), (110, 390))}[kind]
+    box, at = {'circle': ((80, 400, 1000, 1320), (80, 430)), 'arch': ((110, 380, 970, 1380), (110, 390))}.get(
+        kind, ((60, 420, 1020, 1420), (60, 400)))
     crop = scene.convert('RGBA').crop(box)
     w, h = crop.size
     mask = Image.new('L', (w * 2, h * 2), 0)
     d = ImageDraw.Draw(mask)
+    W2, H2 = w * 2 - 1, h * 2 - 1
     if kind == 'circle':
-        d.ellipse([0, 0, w * 2 - 1, h * 2 - 1], fill=255)
+        d.ellipse([0, 0, W2, H2], fill=255)
     elif kind == 'arch':
-        d.ellipse([0, 0, w * 2 - 1, w * 2 - 1], fill=255)
-        d.rectangle([0, w, w * 2 - 1, h * 2 - 1], fill=255)
+        d.ellipse([0, 0, W2, W2], fill=255)
+        d.rectangle([0, w, W2, H2], fill=255)
+    elif kind == 'hex':
+        d.polygon([(W2 * .2, 0), (W2 * .8, 0), (W2, H2 * .5), (W2 * .8, H2), (W2 * .2, H2), (0, H2 * .5)], fill=255)
+    elif kind == 'slant':
+        d.polygon([(0, H2 * .07), (W2, 0), (W2, H2 * .93), (0, H2)], fill=255)
+    elif kind == 'blob':
+        d.rounded_rectangle([0, 0, W2, H2], 420, fill=255)
+        d.rectangle([W2 // 2, H2 // 2, W2, H2], fill=255)
     else:
-        d.rounded_rectangle([0, 0, w * 2 - 1, h * 2 - 1], 90 if kind == 'panel' else 6, fill=255)
+        d.rounded_rectangle([0, 0, W2, H2], 90 if kind == 'panel' else 6, fill=255)
     mask = mask.resize((w, h), Image.LANCZOS)
     out = background(t)
     pad = 12
-    big = mask.resize((w + pad * 2, h + pad * 2), Image.LANCZOS)
+    big = mask.resize((w + 24, h + 24), Image.LANCZOS)
+    pad = 12
     shadow = Image.new('RGBA', out.size, (0, 0, 0, 0))
     off = 26 if kind == 'comic' else 0
     shadow.paste((0, 0, 0, 200 if kind == 'comic' else 150), (at[0] - pad + off, at[1] - pad + off + 8), big)
@@ -120,3 +91,10 @@ def frame_scene(t, scene):
 def clay(name, size):
     p = os.path.join(HERE, 'clay', name + '.png')
     return Image.open(p).convert('RGBA').resize((size, size), Image.LANCZOS) if os.path.exists(p) else None
+
+
+def drawing(path, width):
+    """Rasterise a drawing made for this story."""
+    import cairosvg
+    png = cairosvg.svg2png(url=path, output_width=width)
+    return Image.open(__import__('io').BytesIO(png)).convert('RGBA')

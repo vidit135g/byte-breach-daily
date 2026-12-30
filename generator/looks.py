@@ -1,16 +1,27 @@
-"""Four carousel looks that take turns by edition date, so two days in a row never match."""
-import base64, datetime, os, re
+"""Each carousel gets its own generated theme (design.py). The four named looks remain only for stories.json files that ask."""
+import base64, io, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import design as DS
 
 ORDER = ('aurora', 'noir', 'ledger', 'emerald')
 FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'news', 'engine', 'fonts')
 
 
+OWN = {}  # the generated theme of the edition being built
+
+
 def pick(path, data):
     if data.get('look') in ORDER:
         return data['look']
-    m = re.search(r'(\d{4})-(\d\d)-(\d\d)', os.path.abspath(path))
-    day = datetime.date(*map(int, m.groups())) if m else datetime.date.today()
-    return ORDER[day.toordinal() % len(ORDER)]
+    d = DS.spec('editions', path, data)
+    OWN.update(d)
+    LOOKS['gen'] = dict(dark=not d['light'], mute=_mix(d['ink'], d['bg'][1], .72), bg=tuple(d['bg']))
+    return 'gen'
+
+
+def _mix(a, b, k):
+    x, y = DS.rgb(a), DS.rgb(b)
+    return '#%02x%02x%02x' % tuple(int(x[i] * k + y[i] * (1 - k)) for i in range(3))
 
 
 def _face(name, file, weight, style='normal'):
@@ -29,7 +40,9 @@ LOOKS = {
 
 def variables(look, accent):
     L = LOOKS[look]
-    if L['dark']:  # lift the topic colour so it reads on a dark ground
+    if look == 'gen':
+        accent = OWN['accent']
+    elif L['dark']:  # lift the topic colour so it reads on a dark ground
         r, g, b = (int(accent[i:i + 2], 16) for i in (1, 3, 5))
         accent = '#%02x%02x%02x' % tuple(int(c + (255 - c) * .45) for c in (r, g, b))
     if look == 'emerald':
@@ -49,9 +62,41 @@ DARK = '''
 '''
 
 
+FACE = {'grotesk': ('space-grotesk-latin-700-normal', 700, 'normal'), 'serif': ('source-serif-4-latin-900-normal', 900, 'normal'),
+        'archivo': ('archivo-black-latin-400-normal', 800, 'normal'), 'bebas': ('bebas-neue-latin-400-normal', 800, 'normal'),
+        'playfair': ('playfair-display-latin-800-italic', 800, 'italic'), 'mono': ('jetbrains-mono-latin-800-normal', 800, 'normal')}
+CLIP = {'panel': 'border-radius:44px', 'comic': 'border:5px solid #15120e;box-shadow:14px 14px 0 var(--acc)', 'circle': 'border-radius:50%',
+        'arch': 'border-radius:250px 250px 24px 24px', 'hex': 'clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)',
+        'full': 'border-radius:0', 'blob': 'border-radius:58% 42% 55% 45%/48% 55% 45% 52%', 'slant': 'clip-path:polygon(0 8%,100% 0,100% 92%,0 100%)'}
+WHY = {'glass': 'background:rgba(127,127,127,.14);border:1.5px solid var(--mute);border-radius:28px', 'outline': 'border:3px solid var(--acc);border-radius:12px',
+       'shadow': 'background:var(--b1);border:3px solid var(--mute);box-shadow:12px 12px 0 var(--acc)', 'solid': 'background:var(--b2);border-top:10px solid var(--acc);border-radius:20px',
+       'ticket': 'border:3px dashed var(--mute);border-radius:36px 8px 36px 8px'}
+
+
+def generated():
+    d = OWN
+    buf = io.BytesIO()
+    DS.background(d, 1080, 1350).convert('RGB').save(buf, 'JPEG', quality=92)
+    bg = base64.b64encode(buf.getvalue()).decode()
+    c = f'.s{{background:url(data:image/jpeg;base64,{bg}) center/cover!important}}'
+    c += f'.s .why{{{WHY[d["card"]]};padding:20px 22px;width:590px}}.s .why p{{max-width:450px}}'
+    if d['font'] in FACE:
+        file, weight, style = FACE[d['font']]
+        c += _face('OwnFace', file + '.woff2', weight, style)
+        c += '.s .big,.s h2,.s .brand,.s.end h2,.s.cover .center p,.s.cover .center .big{font-family:OwnFace,M,sans-serif}'
+    c += f'.s .drawn{{position:absolute;right:26px;bottom:120px;width:350px;height:350px;overflow:hidden;z-index:1;{CLIP[d["frame"]]}}}'
+    c += '.s.flip .drawn{right:auto;left:40px}.s .drawn svg{width:100%;height:100%}'
+    c += f'.s.cover .drawn{{left:250px;right:auto;bottom:auto;top:150px;width:580px;height:580px}}.s.cover .center{{top:770px}}.s.cover .center .big{{font-size:120px;margin:8px 0}}.s.cover .sub{{top:1100px;font-size:36px}}'
+    if d['align'] == 'left':
+        c += '.s.cover .center,.s.cover .sub{text-align:left;left:72px;right:72px}'
+    return c
+
+
 def css(look):
     c = ''
-    if look == 'aurora':
+    if look == 'gen':
+        c = generated()
+    elif look == 'aurora':
         c = '''
 .s::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 88% 16%,rgba(96,140,255,.55),transparent 34%),radial-gradient(circle at 6% 82%,rgba(190,90,255,.42),transparent 36%),radial-gradient(circle at 92% 92%,rgba(40,220,200,.3),transparent 30%)}
 .s .why{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.22);border-radius:28px;padding:22px 26px 22px 20px;width:600px}

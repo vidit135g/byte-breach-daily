@@ -3,12 +3,9 @@
 One story = one JSON file in `stories/queue/YYYY-MM-DD-<id>.json`. Copy the structure of the Colonial Pipeline file.
 The engine draws everything; you only write the story. Do not change the engine or the look.
 
-## Look
-Flat hand-inked cartoon. Characters stay still: never add face movement, lip sync or gestures.
-Five looks take turns by queue order, set by the engine: gold (spotlight, framed panel), blueprint (grid, full frame),
-paper (cream comic page), sunset (city skyline, round portrait), mint (rings, arched window). Each has its own background,
-type, colours, picture frame, title layout and cast colouring. Leave `theme` and `tone` choices to the engine
-(`theme` is only for when the owner asks). Vary `who`, `room`, `pose` and scene types from the last two stories.
+## Look and drawings
+Each story gets its own theme automatically (leave `theme` out; `tone` is ignored). Every story needs at least 3 new drawings,
+used as `art` scenes: follow ART_GUIDE.md at the repo root. `character` scenes still exist; use at most one.
 
 ## Story rules
 - Plain English only. No Hindi or Hinglish.
@@ -34,9 +31,9 @@ about 8 hashtags), sources (URLs), beats: [{ "say": sentence, "scenes": [scene] 
 - counter {value (integer), prefix, suffix, label, pills[], rain}
 - bars {title, items[<=4]{label, value, display}}
 - stamp {title, word}              - calendar {month, day, year, note}
-- alarm {text}                     - outro {}
+- alarm {text}                     - art {file, title}                 - outro {}
 icons: lock key server pump vault mail phone shield globe usb | rain: none money cards coins
-Use a character scene at least twice and never the same scene type twice in a row. Keep on-screen text short.
+Use at least 3 art scenes and never the same scene type twice in a row. Keep on-screen text short.
 
 ## Check before pushing
     python3 stories/engine/engine.py <file> --check

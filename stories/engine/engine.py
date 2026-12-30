@@ -98,7 +98,7 @@ RAY = {'purple': ((43, 34, 68, 255), (62, 50, 96, 255)), 'slate': ((47, 44, 68, 
        'blue': ((26, 34, 82, 255), (42, 56, 124, 255))}
 
 
-THEME = 'gold'
+THEME = 'own'
 _bgs = {}
 
 
@@ -193,7 +193,7 @@ SKINS = (('ee826a', 'c4524b', 'f9ab92'), ('c8784e', '9e5234', 'e49a6c'), ('9a614
 def character(scene_im, deskim, kind, expr, pose):
     """The cast changes with the look: skin tone per role, and the villain swaps between hoodie and mask."""
     import art_extra as AX
-    n = TH.ORDER.index(THEME)
+    n = TH.N[0]
     if kind == 'attacker' and n % 2:
         kind = 'hacker'
     tone = [hexc(c) for c in SKINS[(n + CHARS.index(kind)) % len(SKINS)]]
@@ -409,6 +409,17 @@ def build(sc, dur, tone):
             h, _ = headline(lines, 0, 128 if t == 'title' else 104)
             y = (1140 if low else 180) + h.height // 2 if t == 'title' else (1240 if low else 390)
             s.add(h, (540, y), 0.15 if t == 'title' else 0.3)
+    elif t == 'art':
+        pic = TH.drawing(sc['_path'], 940)
+        if pic.height > 1040:
+            pic = pic.resize((int(pic.width * 1040 / pic.height), 1040), Image.LANCZOS)
+        framed = Image.new('RGBA', (pic.width + 20, pic.height + 20), TH.THEMES[THEME]['accent'] + (255,))
+        framed.paste(pic, (10, 10), pic)
+        low = look['low_title']
+        s.add(framed, (540, 700 if low and sc.get('title') else 880), 0.0)
+        if sc.get('title'):
+            h, _ = headline([sc['title']], 0, 96)
+            s.add(h, (540, 1340 if low else 250), 0.25)
     elif t == 'card':
         lines = sc['lines']
         hh = 190 + 92 * len(lines) + (130 if sc.get('button') else 30)
@@ -694,10 +705,11 @@ def soundtrack(audio, rate, starts, total):
 # ---------------------------------------------------------------- validation
 NEED = {'character': [], 'title': ['lines'], 'icon': ['icon'], 'card': ['title', 'lines'], 'checklist': ['title', 'items'],
         'counter': ['value', 'label'], 'bars': ['title', 'items'], 'stamp': ['title', 'word'],
-        'calendar': ['month', 'day', 'year'], 'alarm': ['text'], 'outro': []}
+        'calendar': ['month', 'day', 'year'], 'alarm': ['text'], 'art': ['file'], 'outro': []}
+NEW_RULES_FROM = '2026-12-31'
 
 
-def validate(st):
+def validate(st, path=''):
     err = []
     for k in ('id', 'title', 'caption', 'sources', 'beats'):
         if not st.get(k):
@@ -733,16 +745,24 @@ def validate(st):
                 err.append(f'beat {i}: at most 4 items')
     if beats and beats[-1].get('scenes', [{}])[-1].get('type') != 'outro':
         err.append('last scene must be "outro"')
+    if path and os.path.basename(path)[:10] >= NEW_RULES_FROM:
+        if st.get('theme'):
+            err.append('leave "theme" out: each story gets its own')
+        names = [sc['file'] for b in beats for sc in b.get('scenes', []) if sc.get('type') == 'art' and sc.get('file')]
+        err += TH.DS.check_art(path, names, 3)
     return err
 
 
 def main():
     path, mode = sys.argv[1], sys.argv[2]
     st = json.load(open(path))
-    names = sorted(n for n in os.listdir(os.path.dirname(os.path.abspath(path))) if n.endswith('.json'))
-    look = st.get('theme') or TH.ORDER[names.index(os.path.basename(path)) % len(TH.ORDER)]
+    look = TH.make(path, st)
+    for b in st['beats']:
+        for sc in b['scenes']:
+            if sc.get('type') == 'art':
+                sc['_path'] = TH.DS.art_path(path, sc['file'])
     set_theme(look)
-    err = validate(st)
+    err = validate(st, path)
     if err:
         print('INVALID:\n  ' + '\n  '.join(err))
         sys.exit(1)

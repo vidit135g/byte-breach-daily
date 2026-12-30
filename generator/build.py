@@ -1,5 +1,5 @@
 """Byte & Breach daily news carousel: python3 build.py stories.json outdir  -> slide_01.png ..."""
-import json, sys, os, math, base64, asyncio
+import json, sys, os, math, base64, asyncio, re
 from playwright.async_api import async_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -228,7 +228,19 @@ SLOTS = {1: [(400, 880, 1.3)], 2: [(360, 880, 1.1), (610, 1020, .55)], 3: [(380,
          4: [(370, 860, .9), (630, 1000, .5), (130, 1040, .42), (610, 700, .4)]}
 
 
+SRC = ''  # the stories.json being built
+
+
+def drawn(name):
+    body = open(looks.DS.art_path(SRC, name), encoding='utf-8').read()
+    tag = '_' + re.sub(r'\W', '', name)  # gradient ids must not clash between drawings on one page
+    body = re.sub(r'url\(#([\w-]+)\)', rf'url(#\1{tag})', re.sub(r'\bid="([\w-]+)"', rf'id="\1{tag}"', body))
+    return '<div class="drawn">' + body.replace('<svg', '<svg preserveAspectRatio="xMidYMid slice"', 1) + '</div>'
+
+
 def art_svg(kind):
+    if isinstance(kind, str) and kind.endswith('.svg'):
+        return drawn(kind)
     if isinstance(kind, str):
         kind = kind.split('+')
         if len(kind) == 1 and kind[0] in ART:
@@ -319,7 +331,7 @@ def cover(d, n):
         objs = (padlock(140, 260, .75, -14) + robot(930, 250, .55, 'purple') + controller(170, 1210, .6) +
             star(950, 1080, 70, 'gold', 15) + shield(960, 1260, .45, 'blue') + puzzle(80, 760, .45))
     return f'''<section class="s cover{tone()}" style="{theme_style(d['cover'].get('theme', 'default'))}"><div class="brand">BYTE <i>&amp;</i> BREACH</div><div class="date">{d["date"]}</div>
-<svg class="layer" viewBox="0 0 1080 1350">{defs()}{objs}</svg>
+{drawn(d['cover']['art_file']) if d['cover'].get('art_file') else f'<svg class="layer" viewBox="0 0 1080 1350">{defs()}{objs}</svg>'}
 <div class="center"><p>{d["cover"]["pre"]}</p><div class="big">{d["cover"]["big"]}</div></div>
 <div class="sub">{d["cover"]["sub"]}<br><span class="arrow">&rarr;</span></div>{dots(0, n)}</section>'''
 
@@ -374,6 +386,7 @@ if __name__ == '__main__':
     out = sys.argv[2]
     os.makedirs(out, exist_ok=True)
     n = len(d['stories']) + 2
+    SRC = os.path.abspath(sys.argv[1])
     LOOK = looks.pick(sys.argv[1], d)
     print('look', LOOK)
     html = f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}{looks.css(LOOK)}</style></head><body>' + cover(d, n) + \
