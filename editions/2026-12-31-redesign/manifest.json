@@ -1,0 +1,17 @@
+{
+  "slides": [
+    "slide_01.jpg",
+    "slide_02.jpg",
+    "slide_03.jpg",
+    "slide_04.jpg",
+    "slide_05.jpg",
+    "slide_06.jpg"
+  ],
+  "caption": "The year's last security briefing 🎆 Four stories to read before midnight 👇\n\n01 Google says a hacker stole code for two Gemini 4 AI models via an employee-credential flaw\n02 Wyoming declares a state of emergency after four cyberattacks; some personal data taken\n03 CISA adds seven exploited flaws in two days, incl. Movable Type (CVSS 9.3)\n04 RBI: cyber risk is a systemic threat; ~70% of surveyed firms saw AI-enabled attacks\n\nSave this. Send it to the one friend who trusts every phone call. 🔐\n\nFollow @theabsolutecorporation for daily security & AI news. No fluff, just the signal.\n\n📱 Also try our SecureAware app (free on Google Play): sourced security news and scam-safety guides.\n\nSources: Reuters, The Hacker News, CNBC, The Hill, ABC News, Washington Post, SecurityWeek, Business Standard, Bloomberg, ThePrint\n\n#cybersecurity #infosec #technews #ainews #databreach #cyberattack #gemini #google #wyoming #cisa #rbi #deepfake #aisecurity #securitynews #bytenbreach #techindia #cybersecurityawareness",
+  "stories": [
+    "Gemini model code was copied",
+    "Wyoming declares a cyber emergency",
+    "Seven more flaws are being exploited",
+    "RBI calls cyber risk a systemic threat"
+  ]
+}

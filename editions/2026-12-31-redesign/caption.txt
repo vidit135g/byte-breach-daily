@@ -1,0 +1,16 @@
+The year's last security briefing 🎆 Four stories to read before midnight 👇
+
+01 Google says a hacker stole code for two Gemini 4 AI models via an employee-credential flaw
+02 Wyoming declares a state of emergency after four cyberattacks; some personal data taken
+03 CISA adds seven exploited flaws in two days, incl. Movable Type (CVSS 9.3)
+04 RBI: cyber risk is a systemic threat; ~70% of surveyed firms saw AI-enabled attacks
+
+Save this. Send it to the one friend who trusts every phone call. 🔐
+
+Follow @theabsolutecorporation for daily security & AI news. No fluff, just the signal.
+
+📱 Also try our SecureAware app (free on Google Play): sourced security news and scam-safety guides.
+
+Sources: Reuters, The Hacker News, CNBC, The Hill, ABC News, Washington Post, SecurityWeek, Business Standard, Bloomberg, ThePrint
+
+#cybersecurity #infosec #technews #ainews #databreach #cyberattack #gemini #google #wyoming #cisa #rbi #deepfake #aisecurity #securitynews #bytenbreach #techindia #cybersecurityawareness

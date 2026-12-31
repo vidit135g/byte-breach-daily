@@ -1,0 +1,85 @@
+{
+ "date": "31 Dec 2026",
+ "cover": {
+  "headline": "cyber stories to read before midnight",
+  "teasers": [
+   "Gemini code copied",
+   "Wyoming under attack",
+   "Seven exploited flaws",
+   "RBI’s AI warning"
+  ]
+ },
+ "stories": [
+  {
+   "tag": "AI security",
+   "title": "Gemini model code was copied",
+   "body": "Google says an attacker got into a cloud test environment on 24–25 December, using a flaw involving an employee credential, and copied code for Gemini 4 Hydrogen and Carbon.",
+   "do": "Lock down test systems like live ones.",
+   "src": "Reuters, The Hacker News, CNBC",
+   "art": "art/s1.svg"
+  },
+  {
+   "tag": "United States",
+   "title": "Wyoming declares a cyber emergency",
+   "body": "The governor’s order cites four December attacks on state web servers. Some personal data was taken. Officials say the 25 December attack was AI-assisted.",
+   "do": "Be wary of unexpected emails, texts and calls.",
+   "src": "The Hill, ABC News, Washington Post",
+   "art": "art/s2.svg"
+  },
+  {
+   "tag": "Patch now",
+   "title": "Seven more flaws are being exploited",
+   "body": "CISA added them to its list this week, including a Movable Type code-injection bug rated 9.3 and GLPI bugs. US agencies must fix three by 31 December.",
+   "do": "Patch, then check for signs of compromise.",
+   "src": "SecurityWeek, The Hacker News",
+   "art": "art/s3.svg"
+  },
+  {
+   "tag": "India · Banking",
+   "title": "RBI calls cyber risk a systemic threat",
+   "body": "About 70% of institutions it surveyed saw attempted AI-enabled attacks. Two reported losses from deepfake impersonation.",
+   "do": "Never move money on a call alone.",
+   "src": "Business Standard, Bloomberg, ThePrint",
+   "art": "art/s4.svg"
+  }
+ ],
+ "end": {
+  "headline": "Start the new year",
+  "accent": "safer.",
+  "checks": [
+   "Lock down test systems",
+   "Patch exploited flaws first",
+   "Doubt unexpected requests",
+   "Verify voice and video calls"
+  ]
+ },
+ "post": {
+  "hook": "The year's last security briefing 🎆 Four stories to read before midnight 👇",
+  "lines": [
+   "Google says a hacker stole code for two Gemini 4 AI models via an employee-credential flaw",
+   "Wyoming declares a state of emergency after four cyberattacks; some personal data taken",
+   "CISA adds seven exploited flaws in two days, incl. Movable Type (CVSS 9.3)",
+   "RBI: cyber risk is a systemic threat; ~70% of surveyed firms saw AI-enabled attacks"
+  ],
+  "closer": "Save this. Send it to the one friend who trusts every phone call. 🔐",
+  "hashtags": [
+   "cybersecurity",
+   "infosec",
+   "technews",
+   "ainews",
+   "databreach",
+   "cyberattack",
+   "gemini",
+   "google",
+   "wyoming",
+   "cisa",
+   "rbi",
+   "deepfake",
+   "aisecurity",
+   "securitynews",
+   "bytenbreach",
+   "techindia",
+   "cybersecurityawareness"
+  ]
+ }
+}
