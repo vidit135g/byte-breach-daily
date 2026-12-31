@@ -1,0 +1,147 @@
+{
+ "id": "zoho-customer-records",
+ "title": "Zoho: customer records copied",
+ "caption": "Zoho says two employees fell for a social engineering attack, and one of the compromised work accounts was used to copy information from its customer records system.\n\nWhat may have been copied: names, job titles, emails, phone numbers, company details, subscriptions, invoices, payments, contracts and records of sales and support interactions. Zoho says app data, login credentials, card numbers and bank account numbers were not exposed.\n\nUsing Zoho? Treat payment requests with care, even if they quote a real invoice. Check before you pay, and share the notice with your finance team.\n\nSource: Zoho security notice, Business Standard.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#cybersecurity #zoho #databreach #socialengineering #infosec #invoicefraud #technews #india #itaudit",
+ "sources": [
+  "https://www.zoho.com/blog/general/security-notice.html",
+  "https://business-standard.com/companies/news/zoho-security-incident-customer-data-exposure-employee-account-breach-126123100092_1.html"
+ ],
+ "beats": [
+  {
+   "say": "Zoho says attackers tricked their way into staff accounts, and customer records were copied.",
+   "scene": {
+    "type": "hook",
+    "headline": "ZOHO CUSTOMER RECORDS COPIED",
+    "punch": "Check before you pay",
+    "art_file": "../art/2026-12-31-1-zoho-records/hook.svg"
+   }
+  },
+  {
+   "say": "The software company published its security notice on December thirtieth.",
+   "show": "The software company published its security notice on December 30.",
+   "scene": {
+    "type": "date",
+    "day": "30",
+    "month": "DECEMBER"
+   }
+  },
+  {
+   "say": "Two employees fell for a social engineering attack, and their work accounts were compromised.",
+   "scene": {
+    "type": "illustration",
+    "file": "../art/2026-12-31-1-zoho-records/tricked.svg",
+    "title": "Two staff, tricked",
+    "note": "Social engineering"
+   }
+  },
+  {
+   "say": "One of those accounts was used to copy information from the system that holds customer records.",
+   "scene": {
+    "type": "cutouts",
+    "tags": [
+     {
+      "small": "one account",
+      "text": "copied data"
+     },
+     {
+      "small": "from",
+      "text": "customer records",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "It may include names, job titles, emails, phone numbers, company addresses, invoices, payments and contracts.",
+   "scene": {
+    "type": "illustration",
+    "file": "../art/2026-12-31-1-zoho-records/record.svg",
+    "title": "What may be copied",
+    "note": "Contacts and billing"
+   }
+  },
+  {
+   "say": "Zoho says app data, passwords, tokens, card numbers and bank account numbers were not exposed.",
+   "scene": {
+    "type": "cutouts",
+    "tags": [
+     {
+      "small": "not exposed",
+      "text": "app data"
+     },
+     {
+      "small": "not exposed",
+      "text": "passwords",
+      "style": "yellow"
+     },
+     {
+      "small": "not exposed",
+      "text": "bank numbers",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Its notice does not say how many customers are affected, and the investigation is continuing.",
+   "scene": {
+    "type": "cutouts",
+    "tags": [
+     {
+      "small": "how many?",
+      "text": "not stated"
+     },
+     {
+      "small": "investigation",
+      "text": "still open",
+      "style": "dark"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The risk now is a fake email or call that quotes your real invoice, and asks you to pay.",
+   "scene": {
+    "type": "illustration",
+    "file": "../art/2026-12-31-1-zoho-records/fakebill.svg",
+    "title": "The likely trap",
+    "note": "Real details, fake sender"
+   }
+  },
+  {
+   "say": "Asked to pay into a different bank account? Ignore it, and tell your finance team about this notice.",
+   "scene": {
+    "type": "illustration",
+    "file": "../art/2026-12-31-1-zoho-records/check.svg",
+    "title": "Pause and check",
+    "note": "Brief your finance team"
+   }
+  },
+  {
+   "say": "Zoho says it will never ask for your password or one time code over a call or email.",
+   "scene": {
+    "type": "cutouts",
+    "tags": [
+     {
+      "small": "Zoho never asks",
+      "text": "password"
+     },
+     {
+      "small": "or your",
+      "text": "one-time code",
+      "style": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "A real invoice number does not prove a real sender.",
+   "scene": {
+    "type": "closer",
+    "line": "Real invoice. Fake sender?",
+    "tag": "INVOICE FRAUD",
+    "art_file": "../art/2026-12-31-1-zoho-records/closer.svg"
+   }
+  }
+ ]
+}
