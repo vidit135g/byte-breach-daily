@@ -1,4 +1,4 @@
-"""A fresh theme for every post, and the checks that keep each post's drawings new.
+"""A theme for every post, and the checks that keep each post's drawings new.
 
 Every content file gets a number (its place in date order). The number sets the hue (golden-angle steps), the background
 pattern, the type, the card shape and the picture frame. The cycles have different lengths, so no two posts share a
@@ -33,22 +33,24 @@ def rgb(c):
     return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 
 
+# Hand-picked and owner approved (31 Dec 2026). Do not go back to generating colours: it produced muddy, clashing posts.
+# (background top, middle, bottom, accent, second accent, text, light page)
+LOOKS = (
+    (('#1c1c22', '#141418', '#0e0e11'), '#ff5a2f', '#f3f0e9', '#f3f0e9', False),
+    (('#f7f4ed', '#f3f0e9', '#e9e4d8'), '#c7330c', '#2447c6', '#121216', True),
+    (('#16244a', '#101a38', '#0a1128'), '#ffc247', '#cfe0ff', '#f4f6fb', False),
+    (('#f3f6f0', '#e9efe5', '#dce5d7'), '#0e6b4f', '#b4541e', '#10201a', True),
+    (('#2747d8', '#1f36a8', '#172774'), '#ffe066', '#dde5ff', '#ffffff', False),
+    (('#2a1533', '#1f0f27', '#14091a'), '#ff8a70', '#ebdcf2', '#faf5fc', False),
+)
+
+
 def spec(kind, path, data=None):
     n = number(kind, path) + OFFSET[kind]
-    h = (23 + n * 137.508) % 360
-    light = n % 4 == 2
-    if not light and 40 < h < 95:  # dark yellows turn to mud
-        h += 150
-    shift = (180, 150, 45, 210, 320)[n % 5]
-    d = dict(n=n, light=light,
-             pattern=PATTERNS[(n * 5) % len(PATTERNS)], font=FONTS[(n * 3) % len(FONTS)],
-             card=CARDS[(n * 2) % len(CARDS)], frame=FRAMES[(n * 3) % len(FRAMES)],
-             align='center' if n % 3 == 1 else 'left', low_title=bool(n % 2),
-             bg=[_hex(h, .10, .98), _hex(h, .18, .93), _hex(h + 20, .26, .86)] if light else
-                [_hex(h, .72, .34), _hex(h + 14, .78, .17), _hex(h + 28, .80, .07)],
-             accent=_hex(h + shift, .92, .50) if light else _hex(h + shift, .62, 1.0),
-             accent2=_hex(h + shift + 55, .85, .42) if light else _hex(h + shift + 55, .35, 1.0),
-             ink=_hex(h, .55, .13) if light else _hex(h, .05, .98))
+    bg, accent, accent2, ink, light = LOOKS[n % len(LOOKS)]
+    d = dict(n=n, light=light, pattern=('rings', 'contours', 'orbs')[n % 3], font=('grotesk', 'manrope')[n % 2],
+             card=('solid', 'outline', 'glass')[n % 3], frame=('panel', 'arch', 'circle', 'full')[n % 4],
+             align='left', low_title=bool(n % 2), bg=list(bg), accent=accent, accent2=accent2, ink=ink)
     d.update((data or {}).get('design', {}))
     d['on'] = '#ffffff' if d['light'] else '#0d0b12'
     return d
@@ -195,3 +197,9 @@ def check_art(content_path, names, minimum):
             err.append(f'{name}: same drawing as an earlier one; draw a new one')
         seen.add(others.get(p))
     return err
+
+
+if __name__ == '__main__':  # python3 design.py news|stories <content.json>: the colours to draw with
+    import sys
+    t = spec(sys.argv[1], sys.argv[2])
+    print('background', t['bg'][1], ' text', t['ink'], ' accent', t['accent'], ' second accent', t['accent2'])

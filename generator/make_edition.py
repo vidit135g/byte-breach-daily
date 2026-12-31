@@ -7,11 +7,10 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HANDLE = "@theabsolutecorporation"
-REQ_STORY = ["tag", "pill", "head", "big", "body", "why", "src", "art"]
-import importlib.util
-_sp = importlib.util.spec_from_file_location("bb_build", os.path.join(HERE, "build.py")); _b = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_b)
-ARTS = set(_b.ART) | set(_b.OBJ)
-THEMES = set(_b.THEMES)
+REQ_STORY = ["tag", "title", "body", "do", "src", "art"]
+LIMITS = {"tag": 24, "title": 46, "body": 210, "do": 52}
+sys.path[:0] = [HERE, os.path.dirname(HERE)]
+import clean, design
 
 
 def plain(s):
@@ -27,17 +26,23 @@ def validate(d):
     for i, s in enumerate(st, 1):
         miss = [k for k in REQ_STORY if k not in s]
         assert not miss, f"story {i} missing {miss}"
-        parts = s["art"].split("+") if isinstance(s["art"], str) else s["art"]
-        assert str(s["art"]).endswith(".svg") or 1 <= len(parts) <= 4 and all(a in ARTS for a in parts), f"story {i}: unknown art {s['art']!r}; use 1-4 of {sorted(ARTS)} joined by +"
-        assert s.get("theme", "default") in THEMES, f"story {i}: unknown theme {s.get('theme')!r}; use one of {sorted(THEMES)}"
-        assert s.get("layout", "right") in ("right", "flip"), f"story {i}: layout must be right or flip"
+        long = [f"{k} over {m} characters" for k, m in LIMITS.items() if len(plain(s[k])) > m]
+        assert not long, f"story {i}: {long}"
+        assert str(s["art"]).endswith(".svg"), f"story {i}: art must be a new SVG file"
         assert s["src"].count(",") >= 1, f"story {i}: needs 2+ sources in 'src' (comma separated)"
-    if os.path.basename(os.path.dirname(SRC))[:10] >= "2026-12-31":
-        names = [x for x in [d.get("cover", {}).get("art_file")] + [s["art"] for s in st] if str(x).endswith(".svg")]
-        assert d.get("cover", {}).get("art_file"), "cover.art_file required: a new drawing for this carousel"
-        assert not d.get("look"), "leave look out: each carousel gets its own theme"
-        err = _b.looks.DS.check_art(SRC, names, 1 + len(st))
-        assert not err, "; ".join(err)
+    names = [s["art"] for s in st]
+    err = design.check_art(SRC, names, len(st))
+    assert not err, "; ".join(err)
+    ok = {c.lower() for c in clean.art_colours(SRC)}
+    for name in names:
+        svg = open(design.art_path(SRC, name), encoding="utf-8").read()
+        assert 'viewBox="0 0 936 560"' in svg, f"{name}: viewBox must be 0 0 936 560"
+        off = {c.lower() for c in re.findall(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b", svg)} - ok
+        assert not off, f"{name}: off-palette colours {sorted(off)}; use only {sorted(ok)}"
+    c, e = d.get("cover", {}), d.get("end", {})
+    assert c.get("headline") and len(c.get("teasers", [])) == len(st), "cover.headline and one cover.teasers entry per story required"
+    assert all(len(plain(t)) <= 28 for t in c["teasers"]), "cover.teasers: 28 characters at most"
+    assert e.get("headline") and e.get("accent") and len(e.get("checks", [])) == 4, "end.headline, end.accent and 4 end.checks required"
     p = d.get("post", {})
     assert p.get("hook") and p.get("closer") and p.get("hashtags"), "post.hook/closer/hashtags required"
     assert len(p.get("lines", [])) == len(st), "post.lines must match number of stories"
@@ -69,7 +74,7 @@ def main(path):
     validate(d)
     out = os.path.dirname(os.path.abspath(path))
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run([sys.executable, os.path.join(HERE, "build.py"), path, tmp], check=True)
+        clean.render(path, tmp)
         pngs = sorted(glob.glob(f"{tmp}/slide_*.png"))
         assert len(pngs) == len(d["stories"]) + 2, "unexpected slide count"
         for old in glob.glob(f"{out}/slide_*.jpg"):
@@ -85,7 +90,7 @@ def main(path):
         shutil.copy(f"{tmp}/carousel.html", f"{out}/carousel.html")
     cap = caption(d)
     open(f"{out}/caption.txt", "w").write(cap)
-    json.dump({"slides": names, "caption": cap, "stories": [plain(s["head"]) for s in d["stories"]]},
+    json.dump({"slides": names, "caption": cap, "stories": [plain(s["title"]) for s in d["stories"]]},
               open(f"{out}/manifest.json", "w"), indent=2, ensure_ascii=False)
     print(f"edition ready: {len(names)} slides, caption {len(cap)} chars")
 
