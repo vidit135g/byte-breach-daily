@@ -16,3 +16,4 @@
 - 2026-12-30 slot 1: W3C internal systems breached through Nu HTML Checker flaw (CISA KEV listing of 29 December)
 - 2026-12-30 slot 2: Citrix Endpoint Management cloud breach on 24 December (customers told to rotate stored secrets)
 - 2026-12-31 slot 1: Zoho customer records copied after two employee accounts were socially engineered (notice of 30 December)
+- 2026-12-31 slot 2: US agencies speed up the move off older public-key cryptography (joint statement of 30 December; NIST P-256 and Ed25519 timeline)
