@@ -1,0 +1,106 @@
+{
+ "date": "31 Dec 2026",
+ "cover": {
+  "pre": "The year's last briefing:",
+  "big": "STAY ALERT",
+  "sub": "Four stories to read<br>before midnight",
+  "theme": "night",
+  "art_file": "art/cover.svg"
+ },
+ "stories": [
+  {
+   "tag": "AI SECURITY",
+   "pill": "Experts call it a first",
+   "head": "Hacker stole code of<br><strong>two Google Gemini</strong>",
+   "big": "AI<br>MODELS",
+   "body": "Google says an attacker used a flaw involving an <b>employee credential</b> to enter a cloud test environment on 24-25 Dec and copy code for <b>Gemini 4 Hydrogen</b> and <b>Carbon</b>. No sign of tampering.",
+   "why": "Lock down test environments like production.",
+   "note": "Google hasn't said what exactly was taken.",
+   "src": "Reuters, The Hacker News, CNBC",
+   "art": "art/s1.svg",
+   "theme": "ai",
+   "layout": "right"
+  },
+  {
+   "tag": "STATE EMERGENCY",
+   "pill": "National Guard called in",
+   "head": "Wyoming declares an<br><strong>emergency after four</strong>",
+   "big": "CYBER<br>ATTACKS",
+   "body": "Governor Mark Gordon's order cites <b>four December attacks</b> on state web servers. Some <b>personal data was taken</b>. Officials say the 25 Dec attack was AI-assisted.",
+   "why": "Be wary of unexpected emails, texts and calls.",
+   "note": "Investigation ongoing; full scope unknown.",
+   "src": "The Hill, ABC News, Washington Post",
+   "art": "art/s2.svg",
+   "theme": "breach",
+   "layout": "flip"
+  },
+  {
+   "tag": "PATCH NOW",
+   "pill": "US agency deadline: 31 Dec",
+   "head": "CISA's exploited list<br><strong>grew by seven</strong>",
+   "big": "FLAWS<br>IN 2 DAYS",
+   "bigsize": 112,
+   "body": "Seven bugs joined the list this week, including a <b>CVSS 9.3 Movable Type</b> code-injection flaw and <b>GLPI</b> bugs. US agencies must fix three of them by <b>31 Dec</b>.",
+   "why": "Running these? Patch, then check for compromise.",
+   "src": "SecurityWeek, The Hacker News",
+   "art": "art/s3.svg",
+   "theme": "vuln",
+   "layout": "right"
+  },
+  {
+   "tag": "INDIA &times; BANKING",
+   "pill": "The regulator speaks up",
+   "head": "RBI calls cyber risk<br><strong>a systemic threat:</strong>",
+   "big": "~70%<br>SAW AI ATTACKS",
+   "bigsize": 92,
+   "body": "RBI's Financial Stability Report says about <b>70%</b> of surveyed institutions saw attempted <b>AI-enabled attacks</b>; two reported losses from <b>deepfake impersonation</b>.",
+   "why": "Never move money on a voice or video call alone.",
+   "note": "Survey of financial institutions, not all banks.",
+   "src": "Business Standard, Bloomberg, ThePrint",
+   "art": "art/s4.svg",
+   "theme": "money",
+   "layout": "flip"
+  }
+ ],
+ "end": {
+  "h1": "Close the year secure.",
+  "h2": "Start the next one patched.",
+  "lead": "Four habits that would have helped this week:",
+  "checks": [
+   "Guard test environments &amp; credentials",
+   "Patch exploited flaws first",
+   "Doubt unexpected requests",
+   "Verify voice and video calls"
+  ],
+  "cta": "Follow @theabsolutecorporation"
+ },
+ "post": {
+  "hook": "The year's last security briefing 🎆 Four stories to read before midnight 👇",
+  "lines": [
+   "Google says a hacker stole code for two Gemini 4 AI models via an employee-credential flaw",
+   "Wyoming declares a state of emergency after four cyberattacks; some personal data taken",
+   "CISA adds seven exploited flaws in two days, incl. Movable Type (CVSS 9.3)",
+   "RBI: cyber risk is a systemic threat; ~70% of surveyed firms saw AI-enabled attacks"
+  ],
+  "closer": "Save this. Send it to the one friend who trusts every phone call. 🔐",
+  "hashtags": [
+   "cybersecurity",
+   "infosec",
+   "technews",
+   "ainews",
+   "databreach",
+   "cyberattack",
+   "gemini",
+   "google",
+   "wyoming",
+   "cisa",
+   "rbi",
+   "deepfake",
+   "aisecurity",
+   "securitynews",
+   "bytenbreach",
+   "techindia",
+   "cybersecurityawareness"
+  ]
+ }
+}
