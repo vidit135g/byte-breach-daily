@@ -1,0 +1,177 @@
+{
+ "id": "bangladesh-bank",
+ "title": "The bank heist a silent printer gave away",
+ "tone": "slate",
+ "caption": "A printer went quiet. Hackers were asking to move almost a billion dollars.\n\nBangladesh Bank, February 2016: 35 transfer orders worth $951 million. Five went through. About $81 million reached the Philippines, and a $20 million payment was reversed after a spelling slip.\n\nThe lesson: isolate payment systems, verify large transfers a second way, and investigate when a safeguard goes silent.\n\nTrue stories, told in cartoons. Follow @theabsolutecorporation\n\n#cybersecurity #bankheist #infosec #phishing #cyberattack #cybercrime #cyberawareness #security",
+ "sources": [
+  "https://www.bbc.com/news/stories-57520169",
+  "https://www.justice.gov/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and",
+  "https://wired.com/2016/05/insane-81m-bangladesh-bank-heist-heres-know",
+  "https://reuters.com/article/us-usa-fed-bangladesh-typo-insight-idUKKCN0WC0TC",
+  "https://cnbc.com/2018/09/13/the-associated-press-n-korea-calls-sony-wannacry-hack-charges-smear-campaign.html"
+ ],
+ "beats": [
+  {
+   "say": "A silent printer was the first clue that hackers were robbing a central bank.",
+   "scenes": [
+    {
+     "type": "art",
+     "file": "../art/2026-12-31-bangladesh-bank/hook.svg",
+     "title": "THE SILENT PRINTER"
+    }
+   ]
+  },
+  {
+   "say": "Bangladesh's central bank kept money in an account at the Federal Reserve in New York.",
+   "scenes": [
+    {
+     "type": "card",
+     "title": "THE ACCOUNT",
+     "lines": [
+      "Owner: Bangladesh Bank",
+      "Held at: New York Fed",
+      "Use: international payments"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "In 2015, an email from a fake job seeker reached bank staff. The resume link hid malicious software.",
+   "scenes": [
+    {
+     "type": "art",
+     "file": "../art/2026-12-31-bangladesh-bank/jobmail.svg",
+     "title": "THE FRIENDLY EMAIL"
+    }
+   ]
+  },
+  {
+   "say": "On Thursday, February fourth, 2016, the intruders struck, just before the weekend in Bangladesh.",
+   "scenes": [
+    {
+     "type": "calendar",
+     "month": "FEB",
+     "day": 4,
+     "year": 2016
+    }
+   ]
+  },
+  {
+   "say": "They sent thirty five transfer orders to New York, asking for 951 million dollars.",
+   "scenes": [
+    {
+     "type": "counter",
+     "value": 951000000,
+     "prefix": "$",
+     "label": "REQUESTED IN 35 ORDERS"
+    }
+   ]
+  },
+  {
+   "say": "And the printer that recorded every transfer? Their malware had knocked it out.",
+   "scenes": [
+    {
+     "type": "art",
+     "file": "../art/2026-12-31-bangladesh-bank/printer.svg",
+     "title": "NO PRINTOUT"
+    }
+   ]
+  },
+  {
+   "say": "By the time staff saw New York's questions, New York had gone into its own weekend.",
+   "scenes": [
+    {
+     "type": "stamp",
+     "title": "NEW YORK FED",
+     "word": "WEEKEND"
+    }
+   ]
+  },
+  {
+   "say": "Most orders were stopped. But five went through, worth 101 million dollars.",
+   "scenes": [
+    {
+     "type": "bars",
+     "title": "35 ORDERS",
+     "items": [
+      {
+       "label": "SENT",
+       "value": 101,
+       "display": "$101M"
+      },
+      {
+       "label": "STOPPED",
+       "value": 850,
+       "display": "$850M"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "One of those, for 20 million, misspelled the word foundation. That was caught, and the money came back.",
+   "scenes": [
+    {
+     "type": "art",
+     "file": "../art/2026-12-31-bangladesh-bank/typo.svg",
+     "title": "ONE SPELLING SLIP"
+    }
+   ]
+  },
+  {
+   "say": "The other 81 million reached the Philippines, and much of it disappeared into casinos.",
+   "scenes": [
+    {
+     "type": "art",
+     "file": "../art/2026-12-31-bangladesh-bank/casino.svg",
+     "title": "INTO THE CASINOS"
+    }
+   ]
+  },
+  {
+   "say": "Years later, most was still missing. The US blames North Korean hackers. North Korea calls that a smear.",
+   "scenes": [
+    {
+     "type": "card",
+     "title": "THE CASE",
+     "lines": [
+      "Got away: $81M",
+      "US blames: North Korea",
+      "North Korea: denies it"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "The fix? Wall off payment systems, double check big transfers, and never ignore a silent alarm.",
+   "scenes": [
+    {
+     "type": "checklist",
+     "title": "THE FIX",
+     "items": [
+      {
+       "text": "ISOLATE PAYMENTS",
+       "ok": true
+      },
+      {
+       "text": "DOUBLE CHECK BIG SUMS",
+       "ok": true
+      },
+      {
+       "text": "CHASE SILENT ALARMS",
+       "ok": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Follow for more security disasters.",
+   "scenes": [
+    {
+     "type": "outro"
+    }
+   ]
+  }
+ ]
+}
