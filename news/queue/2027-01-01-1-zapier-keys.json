@@ -1,0 +1,53 @@
+{
+ "id": "zapier-analytics-breach",
+ "title": "Zapier: check keys typed into Zaps",
+ "caption": "Zapier says an unauthorised outsider used a team member's account to get into Looker, its internal analytics tool, and query customer records and Zap configuration data between 30 March and 27 July 2026.\n\nAt risk: API keys, tokens and passwords typed straight into Zap steps or URLs. Zapier says to treat them as exposed, including those in paused or deleted Zaps. It has no evidence that standard App Connections were affected. The queries also involved names, email addresses, hashed passwords and some support ticket content.\n\nFor auditors: rotate and revoke, review the logs of every connected service, and do not treat a clean scan as proof. Zapier says its cleanup tool can miss some keys and does not check deleted Zaps or older versions.\n\nSource: Zapier security bulletin of 31 December 2026; The Hacker News.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#cybersecurity #zapier #databreach #apisecurity #automation #infosec #itaudit #technews",
+ "sources": [
+  "https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool",
+  "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html"
+ ],
+ "beats": [
+  {
+   "say": "If you ever pasted a password or key into a Zap, change it.",
+   "scene": {"type": "hook", "headline": "ZAPIER BREACH: CHECK YOUR KEYS", "punch": "Typed into a Zap? Treat as exposed", "art_file": "../art/2027-01-01-1-zapier-keys/hook.svg"}
+  },
+  {
+   "say": "Zapier, which links apps into automatic workflows, published a security bulletin on December thirty first.",
+   "show": "Zapier, which links apps into automatic workflows, published a security bulletin on December 31.",
+   "scene": {"type": "date", "day": "31", "month": "DECEMBER"}
+  },
+  {
+   "say": "It says an outsider used a team member's account to get into Looker, its internal analytics tool.",
+   "scene": {"type": "illustration", "file": "../art/2027-01-01-1-zapier-keys/peek.svg", "title": "A staff account", "note": "Used to open an internal tool"}
+  },
+  {
+   "say": "Customer records and workflow settings were queried between March thirtieth and July twenty seventh.",
+   "show": "Customer records and workflow settings were queried between March 30 and July 27.",
+   "scene": {"type": "cutouts", "tags": [{"small": "from", "text": "30 March"}, {"small": "to", "text": "27 July 2026", "style": "yellow"}]}
+  },
+  {
+   "say": "The big risk is secrets typed straight into a step or web address. Zapier says to treat them as exposed.",
+   "scene": {"type": "illustration", "file": "../art/2027-01-01-1-zapier-keys/typed.svg", "title": "Secrets in plain text", "note": "Treat them as exposed"}
+  },
+  {
+   "say": "That includes workflows you have paused or even deleted.",
+   "scene": {"type": "illustration", "file": "../art/2027-01-01-1-zapier-keys/deleted.svg", "title": "Old Zaps count too", "note": "Paused and deleted included"}
+  },
+  {
+   "say": "The queries also involved names, email addresses, hashed passwords and some support tickets.",
+   "scene": {"type": "cutouts", "tags": [{"small": "also queried", "text": "names, emails"}, {"text": "hashed passwords", "style": "dark"}, {"small": "some", "text": "support tickets", "style": "yellow"}]}
+  },
+  {
+   "say": "Zapier has no evidence that keys saved in its standard app connections were affected.",
+   "scene": {"type": "illustration", "file": "../art/2027-01-01-1-zapier-keys/vault.svg", "title": "App Connections", "note": "No evidence of exposure"}
+  },
+  {
+   "say": "Replace and revoke exposed keys, then check your logs. The new cleanup tool can miss some, so look yourself too.",
+   "scene": {"type": "illustration", "file": "../art/2027-01-01-1-zapier-keys/fix.svg", "title": "Rotate, revoke, check", "note": "A clean scan is not proof"}
+  },
+  {
+   "say": "How many of your secrets are sitting in plain text?",
+   "scene": {"type": "closer", "line": "Any keys in plain text?", "tag": "SECRETS AUDIT", "art_file": "../art/2027-01-01-1-zapier-keys/closer.svg"}
+  }
+ ]
+}
