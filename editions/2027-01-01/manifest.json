@@ -1,0 +1,19 @@
+{
+  "slides": [
+    "slide_01.jpg",
+    "slide_02.jpg",
+    "slide_03.jpg",
+    "slide_04.jpg",
+    "slide_05.jpg",
+    "slide_06.jpg",
+    "slide_07.jpg"
+  ],
+  "caption": "First briefing of 2027 🎆 Five security stories to start the year 👇\n\n01 WSJ: North Korean hackers used ChatGPT, Gemini, Claude and Grok; FBI says $400M+ stolen\n02 Google finds a year-old root backdoor in Debian's anacron; Ubuntu 26.10 affected\n03 Jio Payments Bank vendor system hit on 19 Dec; reports of a ₹3.63 crore loss unconfirmed\n04 Alberta to start notifying ~350,000 people after a government data breach\n05 Ecuador's civil registry halts ID and passports after an attack; data-theft claim disputed\n\nSave this. Send it to the friend who trusts every video call. 🔐\n\nFollow @theabsolutecorporation for daily security & AI news. No fluff, just the signal.\n\n📱 Also try our SecureAware app (free on Google Play): sourced security news and scam-safety guides.\n\nSources: Wall Street Journal, Anadolu Agency, Korea JoongAng Daily, BleepingComputer, gHacks, Reuters, ET BFSI, The Canadian Press, CTV News, Biometric Update, El Comercio\n\n#cybersecurity #infosec #technews #ainews #databreach #cyberattack #northkorea #linux #ubuntu #debian #jiopaymentsbank #banking #alberta #ecuador #aisecurity #securitynews #bytenbreach #techindia #cybersecurityawareness",
+  "stories": [
+    "North Korean hackers used four AI chatbots",
+    "A year-old backdoor hid in Linux anacron",
+    "Jio Payments Bank reports a vendor incident",
+    "Alberta is about to notify breach victims",
+    "Ecuador's ID registry was hit by an attack"
+  ]
+}

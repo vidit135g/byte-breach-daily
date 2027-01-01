@@ -1,0 +1,97 @@
+{
+ "date": "1 Jan 2027",
+ "cover": {
+  "headline": "cyber stories to start 2027",
+  "teasers": [
+   "Hackers used four chatbots",
+   "Year-old Linux backdoor",
+   "Jio bank vendor incident",
+   "Alberta breach letters",
+   "Ecuador ID registry hit"
+  ]
+ },
+ "stories": [
+  {
+   "tag": "AI security",
+   "title": "North Korean hackers used four AI chatbots",
+   "body": "The Wall Street Journal says the group used ChatGPT, Gemini, Claude and Grok, plus fake video calls, against 1,400+ victims. The FBI says the scheme stole over $400 million.",
+   "do": "Verify video-call requests on a second channel.",
+   "src": "Wall Street Journal, Anadolu Agency, Korea JoongAng Daily",
+   "art": "art/s1.svg"
+  },
+  {
+   "tag": "Linux",
+   "title": "A year-old backdoor hid in Linux anacron",
+   "body": "Google found hidden code that could let a local user gain root on Ubuntu 26.10 and Debian testing. It is tracked as CVE-2026-159651. Fixed packages are out.",
+   "do": "Update anacron and check the version.",
+   "src": "BleepingComputer, gHacks",
+   "art": "art/s2.svg"
+  },
+  {
+   "tag": "India · Banking",
+   "title": "Jio Payments Bank reports a vendor incident",
+   "body": "Its parent says a vendor system was hit on 19 December and shut down in 32 minutes, with no material impact. Media reports of a ₹3.63 crore loss are unconfirmed.",
+   "do": "Check statements and report odd debits fast.",
+   "src": "Reuters, ET BFSI",
+   "art": "art/s3.svg"
+  },
+  {
+   "tag": "Canada",
+   "title": "Alberta is about to notify breach victims",
+   "body": "The 12 December government breach may affect about 350,000 people, with some names, health card and social insurance numbers exposed. Officials said on 31 December that letters would start within days.",
+   "do": "Treat breach-notice links as scams.",
+   "src": "The Canadian Press, CTV News",
+   "art": "art/s4.svg"
+  },
+  {
+   "tag": "Ecuador",
+   "title": "Ecuador's ID registry was hit by an attack",
+   "body": "The 26 December attack halted ID card and passport issuance. A hacker claims to hold biometric data; the registry denies any data was compromised. The claim is unverified.",
+   "do": "Expect phishing that cites the incident.",
+   "src": "Biometric Update, El Comercio",
+   "art": "art/s5.svg"
+  }
+ ],
+ "end": {
+  "headline": "Start the new year",
+  "accent": "safer.",
+  "checks": [
+   "Verify calls on a second channel",
+   "Update your Linux packages",
+   "Ask how vendors are vetted",
+   "Doubt unexpected breach notices"
+  ]
+ },
+ "post": {
+  "hook": "First briefing of 2027 🎆 Five security stories to start the year 👇",
+  "lines": [
+   "WSJ: North Korean hackers used ChatGPT, Gemini, Claude and Grok; FBI says $400M+ stolen",
+   "Google finds a year-old root backdoor in Debian's anacron; Ubuntu 26.10 affected",
+   "Jio Payments Bank vendor system hit on 19 Dec; reports of a ₹3.63 crore loss unconfirmed",
+   "Alberta to start notifying ~350,000 people after a government data breach",
+   "Ecuador's civil registry halts ID and passports after an attack; data-theft claim disputed"
+  ],
+  "closer": "Save this. Send it to the friend who trusts every video call. 🔐",
+  "hashtags": [
+   "cybersecurity",
+   "infosec",
+   "technews",
+   "ainews",
+   "databreach",
+   "cyberattack",
+   "northkorea",
+   "linux",
+   "ubuntu",
+   "debian",
+   "jiopaymentsbank",
+   "banking",
+   "alberta",
+   "ecuador",
+   "aisecurity",
+   "securitynews",
+   "bytenbreach",
+   "techindia",
+   "cybersecurityawareness"
+  ]
+ }
+}

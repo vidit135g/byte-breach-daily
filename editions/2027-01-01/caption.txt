@@ -1,0 +1,17 @@
+First briefing of 2027 🎆 Five security stories to start the year 👇
+
+01 WSJ: North Korean hackers used ChatGPT, Gemini, Claude and Grok; FBI says $400M+ stolen
+02 Google finds a year-old root backdoor in Debian's anacron; Ubuntu 26.10 affected
+03 Jio Payments Bank vendor system hit on 19 Dec; reports of a ₹3.63 crore loss unconfirmed
+04 Alberta to start notifying ~350,000 people after a government data breach
+05 Ecuador's civil registry halts ID and passports after an attack; data-theft claim disputed
+
+Save this. Send it to the friend who trusts every video call. 🔐
+
+Follow @theabsolutecorporation for daily security & AI news. No fluff, just the signal.
+
+📱 Also try our SecureAware app (free on Google Play): sourced security news and scam-safety guides.
+
+Sources: Wall Street Journal, Anadolu Agency, Korea JoongAng Daily, BleepingComputer, gHacks, Reuters, ET BFSI, The Canadian Press, CTV News, Biometric Update, El Comercio
+
+#cybersecurity #infosec #technews #ainews #databreach #cyberattack #northkorea #linux #ubuntu #debian #jiopaymentsbank #banking #alberta #ecuador #aisecurity #securitynews #bytenbreach #techindia #cybersecurityawareness
