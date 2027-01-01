@@ -1,0 +1,57 @@
+{
+ "id": "foxit-admin-console-breach",
+ "title": "Foxit breach: delete that Entra secret",
+ "caption": "Foxit says attackers exploited a cross-tenant authorization flaw in Foxit Admin Console and accessed certain customer integration settings and credentials, including SAML single sign-on credentials and some Microsoft Entra ID client secrets used for directory sync. It also saw unauthorised sign-ins to Entra ID applications.\n\nThe 30 December hotfix does not revoke anything already exposed. Security firm Huntress reports 591 sign-ins to Foxit apps in 100 tenants in 16 minutes on 31 December. Foxit has not said how many customers are affected.\n\nFor auditors: delete every Foxit directory sync secret, even with no sign of misuse, and do not add a new one until Foxit says it is safe. Review service principal sign-in logs (check for 149.88.98.71, but not only that), the app's permissions and audit activity. Deleting the secret does not disable SAML sign-in.\n\nSource: Foxit incident notice of 31 December 2026; The Hacker News.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#cybersecurity #foxit #databreach #entraid #microsoftentra #identitysecurity #vendorrisk #infosec #itaudit #technews",
+ "sources": [
+  "https://status.foxit.com/history/inci_EjaXR3OZucx42A",
+  "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+  "https://www.morningstar.com/news/business-wire/20261231559500/foxit-provides-notice-of-coordinated-cyberattack-affecting-foxit-systems"
+ ],
+ "beats": [
+  {
+   "say": "If your company syncs its staff list to Foxit, delete that secret now.",
+   "scene": {"type": "hook", "headline": "FOXIT BREACH: DELETE THAT SECRET", "punch": "The hotfix does not revoke it", "art_file": "../art/2027-01-01-2-foxit-console/hook.svg"}
+  },
+  {
+   "say": "Foxit, the P D F software maker, announced a cyberattack on December thirty first.",
+   "show": "Foxit, the PDF software maker, announced a cyberattack on December 31.",
+   "scene": {"type": "date", "day": "31", "month": "DECEMBER"}
+  },
+  {
+   "say": "A flaw in its cloud Admin Console let attackers reach settings and credentials belonging to different customers.",
+   "scene": {"type": "illustration", "file": "../art/2027-01-01-2-foxit-console/wall.svg", "title": "The walls failed", "note": "One console, many customers"}
+  },
+  {
+   "say": "They include single sign on credentials, and some Microsoft Entra I D client secrets.",
+   "show": "They include single sign-on credentials, and some Microsoft Entra ID client secrets.",
+   "scene": {"type": "cutouts", "tags": [{"small": "accessed", "text": "SSO credentials"}, {"small": "and some", "text": "Entra secrets", "style": "yellow"}]}
+  },
+  {
+   "say": "Security firm Huntress reports five hundred and ninety one sign ins, to one hundred customer tenants, in sixteen minutes.",
+   "show": "Security firm Huntress reports 591 sign-ins, to 100 customer tenants, in 16 minutes.",
+   "scene": {"type": "counter", "kicker": "HUNTRESS REPORTS", "value": 591, "decimals": 0, "suffix": "sign-ins", "label": "100 tenants, 16 minutes"}
+  },
+  {
+   "say": "Foxit shipped an emergency fix, but it does not cancel any secret that was already exposed.",
+   "scene": {"type": "illustration", "file": "../art/2027-01-01-2-foxit-console/copies.svg", "title": "Fixing is not revoking", "note": "An exposed secret still works"}
+  },
+  {
+   "say": "So delete the directory sync secret, and do not make a new one until Foxit says it is safe.",
+   "scene": {"type": "illustration", "file": "../art/2027-01-01-2-foxit-console/delete.svg", "title": "Delete the secret", "note": "No new one until cleared"}
+  },
+  {
+   "say": "Then check your service principal sign in logs. These logins involve no user password.",
+   "show": "Then check your service principal sign-in logs. These logins involve no user password.",
+   "scene": {"type": "illustration", "file": "../art/2027-01-01-2-foxit-console/logs.svg", "title": "Read the app logs", "note": "Not just user sign-ins"}
+  },
+  {
+   "say": "Review single sign on too. Deleting that secret does not switch it off.",
+   "show": "Review single sign-on too. Deleting that secret does not switch it off.",
+   "scene": {"type": "cutouts", "tags": [{"small": "still on", "text": "SAML sign-in", "style": "dark"}, {"text": "review it", "style": "yellow"}]}
+  },
+  {
+   "say": "Which of your vendors are holding a key to your tenant?",
+   "scene": {"type": "closer", "line": "Who holds keys to your tenant?", "tag": "VENDOR AUDIT", "art_file": "../art/2027-01-01-2-foxit-console/closer.svg"}
+  }
+ ]
+}
