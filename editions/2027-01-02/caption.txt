@@ -1,0 +1,17 @@
+Saturday cyber briefing 🔐 Five stories worth your two minutes 👇
+
+01 Two new exploit kits target iPhones on iOS 27.0 to 27.2.1 via hacked sites; update to 27.3
+02 NSA and White House cyber office: AI advances raise urgency to move off elliptic curve cryptography
+03 CISA lists the HaloPSA flaw CVE-2026-160777 as exploited; self-hosted users should patch
+04 Virginia declares a 45-day cyber emergency and activates the National Guard
+05 India: DCB Bank reports a cyber incident, says customer accounts are unaffected
+
+Save this and send it to someone who still delays updates. 📲
+
+Follow @theabsolutecorporation for daily security & AI news. No fluff, just the signal.
+
+📱 Also try our SecureAware app (free on Google Play): sourced security news and scam-safety guides.
+
+Sources: The Hacker News, iVerify, Report URI, CNN, CSO Online, SecurityWeek, The420, Huntress, BleepingComputer, Associated Press, CNBC-TV18, NDTV Profit
+
+#cybersecurity #infosec #technews #ios #iphone #exploit #zeroday #cisa #nsa #ai #aisecurity #encryption #postquantum #halopsa #virginia #dcbbank #indiacyber #databreach #securitynews #bytenbreach #cyberawareness

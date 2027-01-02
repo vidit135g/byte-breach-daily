@@ -1,0 +1,38 @@
+{
+ "date": "2 Jan 2027",
+ "cover": {
+  "headline": "cyber stories to read today",
+  "teasers": ["Two iOS 27 exploit kits", "AI may weaken encryption", "HaloPSA zero-day attacks", "Virginia cyber emergency", "DCB Bank incident"]
+ },
+ "stories": [
+  {"tag": "iPhone security", "title": "Two new exploit kits are targeting iPhones",
+   "body": "iVerify and Report URI found kits that try to infect visitors of hacked websites on iOS 27.0 to 27.2.1. The code is still unreliable, and data theft is unconfirmed.",
+   "do": "Update to iOS 27.3 or later today.", "src": "The Hacker News, iVerify, Report URI", "art": "art/s1.svg"},
+  {"tag": "AI and encryption", "title": "US agencies warn AI may weaken web encryption",
+   "body": "The NSA and White House cyber office say AI lab findings raise the urgency of replacing elliptic curve cryptography. They say there is no immediate, widespread attack.",
+   "do": "Ask vendors for a post-quantum plan.", "src": "CNN, CSO Online", "art": "art/s2.svg"},
+  {"tag": "Zero-day", "title": "Hackers are exploiting a HaloPSA zero-day",
+   "body": "CISA listed CVE-2026-160777 as exploited on 31 December. Attacks hit unpatched self-hosted systems; Halo says its hosted instances are patched with no sign of compromise.",
+   "do": "Self-hosted? Update to 2.250.115, check logs.", "src": "SecurityWeek, The420, Huntress", "art": "art/s3.svg"},
+  {"tag": "US states", "title": "Virginia declares a state cyber emergency",
+   "body": "A 45-day order unlocks up to $12 million and activates the National Guard after attacks on state systems. Reports say it is at least the fifth US state emergency this month.",
+   "do": "Report odd state-portal activity quickly.", "src": "BleepingComputer, Associated Press", "art": "art/s4.svg"},
+  {"tag": "India · Banking", "title": "DCB Bank reports a cyber security incident",
+   "body": "The Mumbai lender told exchanges on 31 December it found an incident and began containment. It says no customer account is affected and services run normally; details are undisclosed.",
+   "do": "Check statements; never share an OTP or PIN.", "src": "CNBC-TV18, NDTV Profit", "art": "art/s5.svg"}
+ ],
+ "end": {"headline": "Lock in the basics", "accent": "today.",
+  "checks": ["Update your iPhone to iOS 27.3", "Patch self-hosted tools fast", "Ask vendors about post-quantum plans", "Never share an OTP or PIN"]},
+ "post": {
+  "hook": "Saturday cyber briefing 🔐 Five stories worth your two minutes 👇",
+  "lines": [
+   "Two new exploit kits target iPhones on iOS 27.0 to 27.2.1 via hacked sites; update to 27.3",
+   "NSA and White House cyber office: AI advances raise urgency to move off elliptic curve cryptography",
+   "CISA lists the HaloPSA flaw CVE-2026-160777 as exploited; self-hosted users should patch",
+   "Virginia declares a 45-day cyber emergency and activates the National Guard",
+   "India: DCB Bank reports a cyber incident, says customer accounts are unaffected"
+  ],
+  "closer": "Save this and send it to someone who still delays updates. 📲",
+  "hashtags": ["cybersecurity","infosec","technews","ios","iphone","exploit","zeroday","cisa","nsa","ai","aisecurity","encryption","postquantum","halopsa","virginia","dcbbank","indiacyber","databreach","securitynews","bytenbreach","cyberawareness"]
+ }
+}
