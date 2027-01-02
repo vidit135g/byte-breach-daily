@@ -1,0 +1,21 @@
+{
+ "id": "plaud-recordings-breach",
+ "title": "Plaud breach: recordings were accessed",
+ "caption": "Plaud, maker of AI note-taking recorders, says an unauthorized actor accessed certain recordings, transcriptions and AI summaries belonging to a subset of customers.\n\nIt found the activity in part of its AWS cloud storage on 15 December and identified the affected files' customers on 31 December. It says its devices remain secure and it has no evidence of misuse. It has not said how many customers are affected, and affected users cannot yet see which files were involved.\n\nIf you use it: check your email (real notices come from no-reply@plaud.ai), turn on two-step verification, and never share a password or code with anyone who contacts you about this.\n\nFor auditors: find out which meetings in your organisation go to AI note takers, how long the audio is kept, and what the vendor's breach notice terms say.\n\nSource: Plaud security notice of 31 December 2026; 9to5Mac.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#cybersecurity #plaud #databreach #ainotetaker #privacy #cloudsecurity #infosec #vendorrisk #itaudit #technews",
+ "sources": [
+  "https://security.plaud.ai/notice",
+  "https://9to5mac.com/2027/01/01/plaud-discloses-data-breach-says-recordings-transcriptions-and-ai-summaries-were-accessed/"
+ ],
+ "beats": [
+  {"say": "Do you let an A I gadget record your meetings? Listen to this.", "show": "Do you let an AI gadget record your meetings? Listen to this.", "scene": {"type": "hook", "headline": "AI RECORDER MAKER BREACHED", "punch": "Some recordings were accessed", "art_file": "../art/2027-01-02-2-plaud-recordings/hook.svg"}},
+  {"say": "Plaud, which makes A I note taking recorders, says an intruder got into part of its cloud storage.", "show": "Plaud, which makes AI note-taking recorders, says an intruder got into part of its cloud storage.", "scene": {"type": "illustration", "file": "../art/2027-01-02-2-plaud-recordings/cloud.svg", "title": "Into the cloud", "note": "Part of Plaud's AWS storage"}},
+  {"say": "Certain recordings, transcripts and A I summaries of some customers were accessed.", "show": "Certain recordings, transcripts and AI summaries of some customers were accessed.", "scene": {"type": "illustration", "file": "../art/2027-01-02-2-plaud-recordings/files.svg", "title": "What was opened", "note": "Audio, text and summaries"}},
+  {"say": "The activity was spotted on December fifteenth.", "show": "The activity was spotted on December 15.", "scene": {"type": "date", "day": "15", "month": "DECEMBER"}},
+  {"say": "Plaud identified the affected customers sixteen days later, on December thirty first.", "show": "Plaud identified the affected customers 16 days later, on December 31.", "scene": {"type": "counter", "kicker": "SPOTTED TO IDENTIFIED", "value": 16, "suffix": "days", "label": "15 to 31 December"}},
+  {"say": "The company says its devices are still secure, and it has no evidence the data was misused.", "scene": {"type": "illustration", "file": "../art/2027-01-02-2-plaud-recordings/device.svg", "title": "Devices secure", "note": "No misuse seen, Plaud says"}},
+  {"say": "How many people are affected? It has not said. And users cannot yet see which files were opened.", "scene": {"type": "cutouts", "tags": [{"small": "customers hit", "text": "Not disclosed", "style": "dark"}, {"small": "which files", "text": "Not shown yet", "style": "yellow"}]}},
+  {"say": "Watch for fake emails about this breach. Plaud says it will never ask for your password or verification code.", "scene": {"type": "illustration", "file": "../art/2027-01-02-2-plaud-recordings/lure.svg", "title": "Expect fake emails", "note": "Never share a code"}},
+  {"say": "Auditors, check which meetings go to A I note takers, and how long that audio is kept.", "show": "Auditors, check which meetings go to AI note takers, and how long that audio is kept.", "scene": {"type": "illustration", "file": "../art/2027-01-02-2-plaud-recordings/audit.svg", "title": "Check the recorders", "note": "Who records, how long kept"}},
+  {"say": "Would you want your last meeting replayed?", "scene": {"type": "closer", "line": "Would you want it replayed?", "tag": "PRIVACY CHECK", "art_file": "../art/2027-01-02-2-plaud-recordings/closer.svg"}}
+ ]
+}

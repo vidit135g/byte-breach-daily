@@ -20,3 +20,4 @@
 - 2027-01-01 slot 1: Zapier analytics tool accessed through a team member's account (bulletin of 31 December; keys typed into Zaps to be treated as exposed)
 - 2027-01-01 slot 2: Foxit Admin Console breach, customer Entra ID secrets and SSO credentials accessed (notice of 31 December)
 - 2027-01-02 slot 1: Lithuania e-government gateway breach (data of 2.9 million platform users taken; VSSA statement of 1 January)
+- 2027-01-02 slot 2: Plaud AI recorder breach (customer recordings, transcripts and AI summaries accessed; notice of 31 December)
