@@ -1,0 +1,22 @@
+{
+ "id": "lithuania-egov-gateway-breach",
+ "title": "Lithuania's e-government gateway breach",
+ "caption": "Lithuania's State Digital Solutions Agency (VSSA) says data on 2.9 million users of the Electronic Government Gateway, people and legal entities, was taken in a cyberattack detected on 31 December.\n\nTaken: names, dates of birth, personal codes, and company names and codes. Bank account numbers, phone numbers and emails may also have been accessed where users had added them. VSSA says this data alone is not enough to log in to online banking or the gateway.\n\nPreliminary findings: the way in was the Lithuanian Geological Survey's normal connection to the gateway. The attack lasted up to 30 minutes and specialists suspect heavy use of automated AI tools. Who did it is not yet known.\n\nFor auditors: treat every partner data link as an entry point. Check what each one can pull, cap the volume and alert on unusual requests.\n\nSource: VSSA statement of 1 January 2027; LRT; Cybernews.\n\nFollow @theabsolutecorporation for daily tech and security news.\n\n#cybersecurity #lithuania #databreach #egovernment #infosec #dataprotection #thirdpartyrisk #itaudit #aisecurity #technews",
+ "sources": [
+  "https://vssa.lrv.lt/lt/naujienos/naujausia-informacija-apie-kibernetini-incidenta-valstybes-informaciniu-istekliu-saveikos-platformoje-4yR",
+  "https://www.lrt.lt/naujienos/mokslas-ir-it/11/3162109/per-30-min-ataka-pavoge-2-9-mln-naudotoju-duomenu-paaiskino-ko-nedaryti-gyventojams",
+  "https://cybernews.com/security/lithuania-e-government-hack-security-meeting/"
+ ],
+ "beats": [
+  {"say": "A trusted side door was used to pull data on millions from Lithuania's government portal.", "scene": {"type": "hook", "headline": "LITHUANIA'S STATE PORTAL BREACHED", "punch": "Data on 2.9 million users taken", "art_file": "../art/2027-01-02-1-lithuania-gateway/hook.svg"}},
+  {"say": "The state digital agency detected the attack on December thirty first.", "show": "The state digital agency detected the attack on December 31.", "scene": {"type": "date", "day": "31", "month": "DECEMBER"}},
+  {"say": "It says data on two point nine million platform users, both people and companies, was taken.", "show": "It says data on 2.9 million platform users, both people and companies, was taken.", "scene": {"type": "counter", "kicker": "USERS' DATA TAKEN", "value": 2.9, "decimals": 1, "suffix": "million", "label": "people and companies"}},
+  {"say": "That includes names, birth dates and personal I D codes. Bank account numbers, phones and emails may also be exposed.", "show": "That includes names, birth dates and personal ID codes. Bank account numbers, phones and emails may also be exposed.", "scene": {"type": "illustration", "file": "../art/2027-01-02-1-lithuania-gateway/record.svg", "title": "What left", "note": "Names, birth dates, ID codes"}},
+  {"say": "Early findings say the way in was the Geological Survey's normal link to the gateway.", "scene": {"type": "illustration", "file": "../art/2027-01-02-1-lithuania-gateway/bridge.svg", "title": "The side door", "note": "A partner agency's link"}},
+  {"say": "The attack lasted no more than thirty minutes. Specialists suspect automated A I tools did much of the work.", "show": "The attack lasted no more than 30 minutes. Specialists suspect automated AI tools did much of the work.", "scene": {"type": "illustration", "file": "../art/2027-01-02-1-lithuania-gateway/speed.svg", "title": "Up to 30 minutes", "note": "AI tools suspected"}},
+  {"say": "Who did it is still unknown.", "scene": {"type": "cutouts", "tags": [{"small": "attacker", "text": "Not identified", "style": "dark"}, {"small": "inquiry", "text": "Continuing", "style": "yellow"}]}},
+  {"say": "The agency warns of convincing scam calls and messages that quote your real details. Do not approve anything you did not start.", "scene": {"type": "illustration", "file": "../art/2027-01-02-1-lithuania-gateway/call.svg", "title": "Expect scams", "note": "Real details, fake caller"}},
+  {"say": "For auditors, list every partner link, cap what each can pull, and alert on unusual volume.", "scene": {"type": "illustration", "file": "../art/2027-01-02-1-lithuania-gateway/gate.svg", "title": "Audit the links", "note": "Limit, log and alert"}},
+  {"say": "Which partner link would you check first?", "scene": {"type": "closer", "line": "Which partner link worries you?", "tag": "ACCESS AUDIT", "art_file": "../art/2027-01-02-1-lithuania-gateway/closer.svg"}}
+ ]
+}

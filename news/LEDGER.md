@@ -19,3 +19,4 @@
 - 2026-12-31 slot 2: US agencies speed up the move off older public-key cryptography (joint statement of 30 December; NIST P-256 and Ed25519 timeline)
 - 2027-01-01 slot 1: Zapier analytics tool accessed through a team member's account (bulletin of 31 December; keys typed into Zaps to be treated as exposed)
 - 2027-01-01 slot 2: Foxit Admin Console breach, customer Entra ID secrets and SSO credentials accessed (notice of 31 December)
+- 2027-01-02 slot 1: Lithuania e-government gateway breach (data of 2.9 million platform users taken; VSSA statement of 1 January)
